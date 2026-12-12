@@ -13,7 +13,8 @@ Spec: PROJECT_SPEC.md v1.1.1 (frozen). Current stage: **H1 backend complete (API
 | A5 approval | blocked on A1–A4 |
 | H0 | open: CI not yet run on GitHub; Adaption V3 pending (RLS tests run locally ✔) |
 | H1 | backend + API E2E done (`tests/e2e/demo.api.spec.ts`, mock); UI pending founder reference |
-| H2–H5 | not started |
+| H2 | live ai& verified via API: analysis, two-pass evaluation and generation (`E2E_AI_PROVIDER=aiand`); UI pending |
+| H3–H5 | not started |
 
 ## Phase 0 tasks
 
@@ -69,6 +70,7 @@ Statuses: `todo`, `in_progress`, `review`, `done`, `blocked`, `deferred (HCT)`, 
 
 ## Daily log
 
+- 2026-12-12 (late): Live ai& runs: thin slice passed live (analysis 12.8 s / $0.0012, valid first attempt, JLPT flagged; 6 evaluation passes 2–5 s); live generation (customer-support JD) 42 s / $0.0044 after one repair round, publishable. CI enabled on `dev`.
 - 2026-12-12 (evening): A4 recorded (D-20261212-6). Docker up: migrations applied, pgTAP 89/89. Migration 0004 (§16.7 workflow functions + atomic AI writers). H1 backend: contracts, prompt modules (analysis, generation, evaluation, katakana), mock fixtures, T-H.01 template, ~40 API routes. `demo.api.spec.ts` passes end to end with mock AI. Unit tests 59 pass.
 
 - 2026-12-12 (pm): A1 passed. D-20261212-3 exception recorded. Foundation built: monorepo, migrations + pgTAP (pending Docker), auth/authz/security, identity-kit, ai& adapter. Unit tests 47 pass (5 contracts, 18 identity, 24 web); `next build` passes.
