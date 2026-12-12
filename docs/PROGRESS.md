@@ -65,11 +65,14 @@ Spec: PROJECT_SPEC.md v1.1.1 (frozen). Current stage: **H1 backend complete (API
 | T-5.05/06/08 | done (HCT, API) | FR-REV-01..10 | API 38–43, 53–56; per-competency review, individual confirmation, attestation, gating |
 | T-5.07 | done (HCT, API) | FR-RES-01/02 | API 36–37, released by RLS after review |
 | T-4.01 | in_progress (HCT) | FR-ID-01..10 | API 4–6 (preview, save, katakana suggestion); UI pending |
+| T-7.0x demo reset | done (HCT, API) | FR-ADM-01/02, §35.2 | `demo_reset()` + API 51 + `pnpm demo:reset`: 0.37 s, repeatable; §35.2 orgs/users/opportunities, 3 pre-built applications evaluated after reset; admin AI-usage (API 47) and dataset-version card APIs |
 | UI (T-1.03, T-2.04, T-3.03, T-4.04, T-5.05 UI …) | waiting | — | Founder UI reference (D-20261212-3) |
 
 Statuses: `todo`, `in_progress`, `review`, `done`, `blocked`, `deferred (HCT)`, `cut (Cn)`.
 
 ## Daily log
+
+- 2026-12-13 (early): Demo reset (FR-ADM-02) 0.37 s. Fixed: plain `pnpm dev` failed without shell env (app `.env` symlink); applicant list ignored evaluations (one-to-one PostgREST embed). pgTAP 90/90, unit 61, E2E (mock) pass, build passes.
 
 - 2026-12-13: A2 passed (adapt estimate after rate-limit window; total 3 credits). A3 budget proposed (50 credits). Generation reliability on demo JD: 1/3 → 3/5 → 2/5 (overcorrection) → **5/5** with a deterministic item plan. pgTAP tests isolated (TRUNCATE inside rolled-back transaction).
 
