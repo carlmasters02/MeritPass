@@ -1,0 +1,67 @@
+{
+  "common": {
+    "appName": "MeritPass",
+    "tagline": "能力で、壁を越える。",
+    "skipToContent": "本文へスキップ",
+    "language": "言語",
+    "signIn": "ログイン",
+    "signUp": "アカウント作成",
+    "signOut": "ログアウト",
+    "demoBadge": "デモ環境 — 架空のデータのみ",
+    "loading": "読み込み中…",
+    "submit": "送信",
+    "save": "保存"
+  },
+  "landing": {
+    "headline": "出身ではなく、できることを示そう。",
+    "body": "MeritPassは、日本の企業が留学生を実際の業務スキルで評価できるよう支援します。すべての結果は人が確認します。",
+    "forStudents": "学生の方",
+    "forEmployers": "企業の方"
+  },
+  "auth": {
+    "email": "メールアドレス",
+    "password": "パスワード",
+    "passwordHint": "10文字以上で入力してください。",
+    "accountType": "アカウントの種類",
+    "student": "学生",
+    "employer": "企業",
+    "signUpTitle": "MeritPassアカウントを作成",
+    "signInTitle": "MeritPassにログイン",
+    "checkEmail": "確認メールを送信しました。メールのリンクで確認後、ログインしてください。",
+    "noAccount": "アカウントをお持ちでない方",
+    "haveAccount": "すでにアカウントをお持ちの方",
+    "accountTypeLocked": "アカウントの種類は後から変更できません。"
+  },
+  "org": {
+    "createTitle": "組織を作成",
+    "createBody": "あなたがオーナーになります。会社情報は後から編集できます。",
+    "name": "組織名（英語）",
+    "nameJa": "組織名（日本語・任意）",
+    "website": "ウェブサイト（https://、任意）",
+    "create": "組織を作成"
+  },
+  "dashboard": {
+    "studentTitle": "あなたの応募",
+    "studentEmpty": "企業から届いた応募リンクを開いて始めましょう。",
+    "employerTitle": "募集一覧",
+    "employerEmpty": "既存の求人票を貼り付けて、最初の募集を作成しましょう。",
+    "adminTitle": "管理"
+  },
+  "errors": {
+    "BAD_REQUEST": "リクエストを読み取れませんでした。",
+    "UNAUTHENTICATED": "ログインしてください。",
+    "FORBIDDEN": "アクセス権限がありません。",
+    "NOT_FOUND": "見つかりません。",
+    "INVALID_STATE": "現在この操作は利用できません。",
+    "CONFLICT": "他のユーザーが変更しました。再読み込みしてください。",
+    "DEADLINE_PASSED": "制限時間を過ぎました。",
+    "ALREADY_EXISTS": "すでに存在します。",
+    "VALIDATION_FAILED": "入力内容を確認してください。",
+    "RATE_LIMITED": "試行回数が多すぎます。しばらくしてから再度お試しください。",
+    "AI_OUTPUT_INVALID": "AIの結果を利用できませんでした。もう一度お試しください。",
+    "AI_UNAVAILABLE": "AIサービスが一時的に利用できません。",
+    "AI_BUDGET_EXCEEDED": "本日のAI利用上限に達しました。",
+    "INTERNAL": "エラーが発生しました。もう一度お試しください。",
+    "INVALID_CREDENTIALS": "メールアドレスまたはパスワードが正しくないか、メールが未確認です。"
+  }
+}

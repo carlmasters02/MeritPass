@@ -1,0 +1,29 @@
+@import 'tailwindcss';
+@import './tokens.css';
+
+@theme inline {
+  --color-ink-900: var(--mp-ink-900);
+  --color-ink-700: var(--mp-ink-700);
+  --color-text: var(--mp-text);
+  --color-muted: var(--mp-text-muted);
+  --color-border: var(--mp-border);
+  --color-border-strong: var(--mp-border-strong);
+  --color-bg: var(--mp-bg);
+  --color-surface: var(--mp-surface);
+  --color-primary: var(--mp-teal-700);
+  --color-primary-hover: var(--mp-teal-600);
+  --color-primary-50: var(--mp-teal-50);
+  --color-success: var(--mp-success);
+  --color-warning: var(--mp-warning);
+  --color-warning-50: var(--mp-warning-50);
+  --color-danger: var(--mp-danger);
+  --color-info: var(--mp-info);
+  --font-sans: var(--mp-font-sans);
+  --font-mono: var(--mp-font-mono);
+}
+
+html { background: var(--mp-bg); color: var(--mp-text); font-family: var(--mp-font-sans); font-size: 15px; line-height: 1.6; }
+html[lang='ja'] { line-height: 1.75; word-break: auto-phrase; overflow-wrap: anywhere; }
+:focus-visible { outline: 3px solid var(--mp-teal-700); outline-offset: 2px; }
+.skip-link { position: absolute; left: -9999px; }
+.skip-link:focus { left: 1rem; top: 1rem; z-index: 50; background: var(--mp-surface); padding: 0.5rem 1rem; }
