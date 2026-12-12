@@ -32,8 +32,11 @@ export const jobAnalysisModule: PromptModule<JobAnalysisInput, JobAnalysisOutput
   jsonSchema: () => toStrictJsonSchema(JobAnalysisOutput),
   build(input, exemplars) {
     const jd = untrustedBlock('job_description', input.descriptionRedacted);
+    // Exemplars are reviewed requirement-classification examples (dataset exemplars-requirement_classification).
     const ex = exemplars.length
-      ? `Reviewed examples of good analyses (style reference only):\n${exemplars.map((e) => JSON.stringify(e.payload)).join('\n')}\n\n`
+      ? `Reviewed examples of how single requirements are classified (labeling reference only; do not copy their content):\n${exemplars
+          .map((e, i) => { const p = e.payload as { prompt?: string; completion?: string }; return `Example ${i + 1}:\n${p.prompt ?? ''}\nAnswer: ${p.completion ?? ''}`; })
+          .join('\n\n')}\n\n`
       : '';
     const user = [
       'Analyze the job description below into duties, requirements and competencies following the task rules.',

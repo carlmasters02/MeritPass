@@ -31,6 +31,7 @@ Spec: PROJECT_SPEC.md v1.1.1 (frozen). Current stage: **H1 backend complete (API
 | T-0.09 | deferred | — | — | §12 | Tokens defined; visual design waits for founder UI reference (D-20261212-3) |
 | T-0.10 | done | Claude | — | §17 | `packages/contracts` (enums, errors, auth/org inputs); 5 tests |
 | T-0.11 | todo | DATA | — | — | — |
+| T-6.0x (subset) | in_progress | Claude | — | §21.5–21.7 | Adaption export imported (v0.1, 20 groups, group split); exemplars seeded (9 reviewed); preliminary benchmark rc-2026-12-12-a recorded; held-out set + fairness suite + V4 pending |
 | T-0.12 | in_progress | Claude | — | §26 | `docs/security-checklist.md` |
 | T-0.13 | done | Claude | — | §32 | DEVIATIONS.md added |
 
@@ -69,6 +70,8 @@ Spec: PROJECT_SPEC.md v1.1.1 (frozen). Current stage: **H1 backend complete (API
 Statuses: `todo`, `in_progress`, `review`, `done`, `blocked`, `deferred (HCT)`, `cut (Cn)`.
 
 ## Daily log
+
+- 2026-12-12 (night): Adaption export integrated (D-20261212-7). V1/V2 pass; V3: translate + localize estimates pass (1 credit each), adapt estimate hit Adaption launch rate limit (429) after a column-mapping fix — retry scheduled. Preliminary benchmark: no measurable difference (B0 F1 0.978, B1/B2 1.000; CIs include 0). Live analysis with reviewed exemplars passes the thin slice.
 
 - 2026-12-12 (late): Live ai& runs: thin slice passed live (analysis 12.8 s / $0.0012, valid first attempt, JLPT flagged; 6 evaluation passes 2–5 s); live generation (customer-support JD) 42 s / $0.0044 after one repair round, publishable. CI enabled on `dev`.
 - 2026-12-12 (evening): A4 recorded (D-20261212-6). Docker up: migrations applied, pgTAP 89/89. Migration 0004 (§16.7 workflow functions + atomic AI writers). H1 backend: contracts, prompt modules (analysis, generation, evaluation, katakana), mock fixtures, T-H.01 template, ~40 API routes. `demo.api.spec.ts` passes end to end with mock AI. Unit tests 59 pass.
