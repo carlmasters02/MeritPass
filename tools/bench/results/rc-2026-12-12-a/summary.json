@@ -1,0 +1,195 @@
+{
+  "benchmarkId": "rc-2026-12-12-a",
+  "config": {
+    "_comment": "Pre-registered before the first run (2026-12-12). Changing any field requires a new benchmark id and a note in docs/benchmark.md.",
+    "benchmarkId": "rc-2026-12-12-a",
+    "task": "requirement_classification",
+    "dataset": "tools/dataset/data/requirement_classification/v0.1",
+    "model": "google/gemma-4-31b-it",
+    "baseUrl": "https://api.aiand.com/v1",
+    "temperature": 0.2,
+    "seeds": [
+      1,
+      2,
+      3
+    ],
+    "k": 3,
+    "concurrency": 4,
+    "maxOutputTokens": 800,
+    "arms": {
+      "B0": {
+        "exemplars": "none"
+      },
+      "B1": {
+        "exemplars": "dev split, team-authored English originals only"
+      },
+      "B2": {
+        "exemplars": "dev split, team-authored originals + Adaption translations (ja, vi)"
+      }
+    },
+    "exemplarSelection": "same role family first, then same language as the target, then remaining pool; ties broken by SHA-256(seed:targetId:exemplarId); exactly k exemplars in every exemplar arm",
+    "metrics": {
+      "primary": "reviewSuggested F1 (positive class = true) over eval records, mean over seeds",
+      "secondary": [
+        "classification accuracy",
+        "category accuracy",
+        "reviewSuggested accuracy",
+        "first-attempt schema validity",
+        "cross-language consistency: share of eval groups with translations whose variants all receive the same reviewSuggested prediction",
+        "per-language reviewSuggested accuracy (en, ja, vi)"
+      ],
+      "operational": [
+        "latency p50/p95",
+        "provider-reported cost"
+      ]
+    },
+    "inference": "paired cluster bootstrap over eval groups (original + translations resampled together), 2000 resamples, 95% percentile CI, seed 20261212",
+    "decisionRule": "An arm is described as better on a metric only if the 95% CI of the difference excludes zero; otherwise 'no measurable difference at this sample size'."
+  },
+  "dataset": {
+    "version": "0.1.0",
+    "files": {
+      "records.jsonl": "45a0beabe02504eadb8bfab585bb7fc974ac15fb83a38772638a54c11cc2614d",
+      "dev.jsonl": "a9bc590c34c8a159b48a50477c66031ba37af5a18dc9eb206ca3c71e1ec670e1",
+      "eval.jsonl": "0b1a4acde2af0a1e12aaac910d0841a79b496ea8ebb3b4399260c03003125d1c"
+    },
+    "counts": {
+      "all": {
+        "records": 30,
+        "groups": 20,
+        "byLang": {
+          "en": 20,
+          "ja": 5,
+          "vi": 5
+        },
+        "reviewSuggestedTrue": 13
+      },
+      "dev": {
+        "records": 13,
+        "groups": 9,
+        "byLang": {
+          "en": 9,
+          "ja": 2,
+          "vi": 2
+        },
+        "reviewSuggestedTrue": 5
+      },
+      "eval": {
+        "records": 17,
+        "groups": 11,
+        "byLang": {
+          "en": 11,
+          "ja": 3,
+          "vi": 3
+        },
+        "reviewSuggestedTrue": 8
+      }
+    }
+  },
+  "arms": {
+    "B0": {
+      "reviewSuggestedF1": 0.9777777777777779,
+      "classificationAccuracy": 0.9215686274509803,
+      "categoryAccuracy": 0.823529411764706,
+      "reviewSuggestedAccuracy": 0.9803921568627452,
+      "schemaValidity": 1,
+      "crossLanguageConsistency": 1,
+      "byLangReviewAccuracy": {
+        "en": 0.9696969696969697,
+        "ja": 1,
+        "vi": 1
+      },
+      "latencyP50": 1535,
+      "latencyP95": 2654,
+      "costUsdTotal": 0,
+      "calls": 51
+    },
+    "B1": {
+      "reviewSuggestedF1": 1,
+      "classificationAccuracy": 0.9411764705882352,
+      "categoryAccuracy": 0.8627450980392156,
+      "reviewSuggestedAccuracy": 1,
+      "schemaValidity": 1,
+      "crossLanguageConsistency": 1,
+      "byLangReviewAccuracy": {
+        "en": 1,
+        "ja": 1,
+        "vi": 1
+      },
+      "latencyP50": 1548,
+      "latencyP95": 2150,
+      "costUsdTotal": 0,
+      "calls": 51
+    },
+    "B2": {
+      "reviewSuggestedF1": 1,
+      "classificationAccuracy": 0.9411764705882352,
+      "categoryAccuracy": 0.8627450980392156,
+      "reviewSuggestedAccuracy": 1,
+      "schemaValidity": 1,
+      "crossLanguageConsistency": 1,
+      "byLangReviewAccuracy": {
+        "en": 1,
+        "ja": 1,
+        "vi": 1
+      },
+      "latencyP50": 1521,
+      "latencyP95": 2149,
+      "costUsdTotal": 0,
+      "calls": 51
+    }
+  },
+  "diffs": {
+    "B2-B0": {
+      "reviewSuggestedF1": {
+        "point": 0.022222222222222143,
+        "lo": 0,
+        "hi": 0.20000000000000007
+      },
+      "classificationAccuracy": {
+        "point": 0.019607843137254832,
+        "lo": 0,
+        "hi": 0.06666666666666676
+      },
+      "categoryAccuracy": {
+        "point": 0.039215686274509665,
+        "lo": -0.052631578947368474,
+        "hi": 0.1578947368421053
+      }
+    },
+    "B2-B1": {
+      "reviewSuggestedF1": {
+        "point": 0,
+        "lo": 0,
+        "hi": 0
+      },
+      "classificationAccuracy": {
+        "point": 0,
+        "lo": 0,
+        "hi": 0
+      },
+      "categoryAccuracy": {
+        "point": 0,
+        "lo": -0.052631578947368474,
+        "hi": 0.05263157894736836
+      }
+    },
+    "B1-B0": {
+      "reviewSuggestedF1": {
+        "point": 0.022222222222222143,
+        "lo": 0,
+        "hi": 0.20000000000000007
+      },
+      "classificationAccuracy": {
+        "point": 0.019607843137254832,
+        "lo": 0,
+        "hi": 0.06666666666666676
+      },
+      "categoryAccuracy": {
+        "point": 0.039215686274509665,
+        "lo": 0,
+        "hi": 0.10526315789473695
+      }
+    }
+  }
+}

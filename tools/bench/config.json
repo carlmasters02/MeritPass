@@ -1,0 +1,31 @@
+{
+  "_comment": "Pre-registered before the first run (2026-12-12). Changing any field requires a new benchmark id and a note in docs/benchmark.md.",
+  "benchmarkId": "rc-2026-12-12-a",
+  "task": "requirement_classification",
+  "dataset": "tools/dataset/data/requirement_classification/v0.1",
+  "model": "google/gemma-4-31b-it",
+  "baseUrl": "https://api.aiand.com/v1",
+  "temperature": 0.2,
+  "seeds": [1, 2, 3],
+  "k": 3,
+  "concurrency": 4,
+  "maxOutputTokens": 800,
+  "arms": {
+    "B0": { "exemplars": "none" },
+    "B1": { "exemplars": "dev split, team-authored English originals only" },
+    "B2": { "exemplars": "dev split, team-authored originals + Adaption translations (ja, vi)" }
+  },
+  "exemplarSelection": "same role family first, then same language as the target, then remaining pool; ties broken by SHA-256(seed:targetId:exemplarId); exactly k exemplars in every exemplar arm",
+  "metrics": {
+    "primary": "reviewSuggested F1 (positive class = true) over eval records, mean over seeds",
+    "secondary": [
+      "classification accuracy", "category accuracy", "reviewSuggested accuracy",
+      "first-attempt schema validity",
+      "cross-language consistency: share of eval groups with translations whose variants all receive the same reviewSuggested prediction",
+      "per-language reviewSuggested accuracy (en, ja, vi)"
+    ],
+    "operational": ["latency p50/p95", "provider-reported cost"]
+  },
+  "inference": "paired cluster bootstrap over eval groups (original + translations resampled together), 2000 resamples, 95% percentile CI, seed 20261212",
+  "decisionRule": "An arm is described as better on a metric only if the 95% CI of the difference excludes zero; otherwise 'no measurable difference at this sample size'."
+}

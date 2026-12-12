@@ -94,6 +94,8 @@ def main() -> int:
     ap.add_argument("--offline-sdk-check", action="store_true")
     ap.add_argument("--dataset-id")
     ap.add_argument("--budget-credits", type=float, help="Proposed D-07 budget; compared with the total estimate")
+    ap.add_argument("--prompt-column", default="prompt", help="Source column holding the prompt (Adaption outputs use original_prompt)")
+    ap.add_argument("--completion-column", default="completion", help="Source column holding the completion")
     args = ap.parse_args()
     run = Run()
 
@@ -156,7 +158,7 @@ def main() -> int:
         est("localize estimate (JP/ja; sample_rate 0.25)",
             lambda: client.datasets.localize(ds, pairs=[{"country": "JP", "language": "ja"}], sample_rate=0.25, estimate=True)),
         est("adapt estimate (dedup + rephrase)",
-            lambda: client.datasets.adapt(ds, estimate=True, column_mapping={"prompt": "prompt", "completion": "completion"},
+            lambda: client.datasets.adapt(ds, estimate=True, column_mapping={"prompt": args.prompt_column, "completion": args.completion_column},
                                           recipe_specification={"recipes": {"deduplication": True, "prompt_rephrase": True,
                                                                             "reasoning_traces": False}})),
     ])

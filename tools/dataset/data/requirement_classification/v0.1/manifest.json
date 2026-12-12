@@ -1,0 +1,117 @@
+{
+  "name": "requirement_classification",
+  "version": "0.1.0",
+  "status": "preliminary",
+  "purpose": "Exemplar pool (dev) and preliminary evaluation (eval) for requirement classification. Not the §21.7 held-out set.",
+  "source": "mixed",
+  "humanReview": {
+    "structural": "founder, 2026-12-12 (valid JSON, no duplicate prompts, labels preserved)",
+    "fluentReview": {
+      "ja": "pending",
+      "vi": "pending"
+    }
+  },
+  "provenance": {
+    "teamSeed": "tools/verify/seed/adaption_v3_sample.jsonl",
+    "teamSeedSha256": "fa02102250a232a86a2b4ec2ad321183dfbfb4426e27dd4378fc92c3191cc37c",
+    "adaption": {
+      "datasetId": "43df572d-21c2-47f9-8563-ad3aa15220f6",
+      "operation": "translate",
+      "languages": [
+        "ja",
+        "vi"
+      ],
+      "exportSha256": "dcc854e7708ddb7b1b761359b87b8c0e03e4e366810150d2ff3adf876a00d633"
+    }
+  },
+  "split": {
+    "method": "group-level (original + its translations), stratified by reviewSuggested, salted SHA-256 order",
+    "salt": "meritpass-rc-v0.1",
+    "evalFraction": 0.5
+  },
+  "counts": {
+    "all": {
+      "records": 30,
+      "groups": 20,
+      "byLang": {
+        "en": 20,
+        "ja": 5,
+        "vi": 5
+      },
+      "reviewSuggestedTrue": 13
+    },
+    "dev": {
+      "records": 13,
+      "groups": 9,
+      "byLang": {
+        "en": 9,
+        "ja": 2,
+        "vi": 2
+      },
+      "reviewSuggestedTrue": 5
+    },
+    "eval": {
+      "records": 17,
+      "groups": 11,
+      "byLang": {
+        "en": 11,
+        "ja": 3,
+        "vi": 3
+      },
+      "reviewSuggestedTrue": 8
+    }
+  },
+  "leakage": {
+    "groupsSpanningSplits": 0,
+    "maxEnglish8gramOverlapEvalVsDev": 0.0,
+    "threshold": 0.3,
+    "note": "Records share a fixed prompt template; the overlap metric uses duties + requirement only."
+  },
+  "linking": {
+    "2": {
+      "parent": 1,
+      "method": "exact_completion"
+    },
+    "6": {
+      "parent": 4,
+      "method": "role_family_and_labels"
+    },
+    "8": {
+      "parent": 3,
+      "method": "exact_completion"
+    },
+    "11": {
+      "parent": 4,
+      "method": "role_family_and_labels"
+    },
+    "17": {
+      "parent": 0,
+      "method": "exact_completion"
+    },
+    "19": {
+      "parent": 5,
+      "method": "exact_completion"
+    },
+    "21": {
+      "parent": 5,
+      "method": "exact_completion"
+    },
+    "23": {
+      "parent": 0,
+      "method": "exact_completion"
+    },
+    "25": {
+      "parent": 3,
+      "method": "exact_completion"
+    },
+    "29": {
+      "parent": 1,
+      "method": "exact_completion"
+    }
+  },
+  "files": {
+    "records.jsonl": "45a0beabe02504eadb8bfab585bb7fc974ac15fb83a38772638a54c11cc2614d",
+    "dev.jsonl": "a9bc590c34c8a159b48a50477c66031ba37af5a18dc9eb206ca3c71e1ec670e1",
+    "eval.jsonl": "0b1a4acde2af0a1e12aaac910d0841a79b496ea8ebb3b4399260c03003125d1c"
+  }
+}

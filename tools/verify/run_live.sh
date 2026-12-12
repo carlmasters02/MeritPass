@@ -14,6 +14,8 @@ if [[ "$target" == adaption || "$target" == all ]]; then
   echo "== A2: Adaption smoke =="
   args=(); [ -n "${ADAPTION_DATASET_ID:-}" ] && args=(--dataset-id "$ADAPTION_DATASET_ID")
   [ -n "${ADAPTION_BUDGET_CREDITS:-}" ] && args+=(--budget-credits "$ADAPTION_BUDGET_CREDITS")
+  [ -n "${ADAPTION_PROMPT_COLUMN:-}" ] && args+=(--prompt-column "$ADAPTION_PROMPT_COLUMN")
+  [ -n "${ADAPTION_COMPLETION_COLUMN:-}" ] && args+=(--completion-column "$ADAPTION_COMPLETION_COLUMN")
   .venv/bin/python tools/verify/adaption_smoke.py "${args[@]}"; b=$?; echo "adaption exit code: $b"; (( b )) && rc=$b
 fi
 exit $rc
