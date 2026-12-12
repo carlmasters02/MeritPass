@@ -1,0 +1,7 @@
+# Gitleaks configuration: default rules plus a narrow allowlist for test-only placeholder values.
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Unit-test environment placeholders (no real credentials; values start with 'test-' or 'sk-test')"
+paths = ['''apps/web/tests/unit/setup-env\.ts''']
