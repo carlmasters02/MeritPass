@@ -215,7 +215,8 @@ export function checkConstraints(value: string, profile: ConstraintProfile): { o
     const re = CHARSET_TEST[profile.charset];
     chars.forEach((ch, i) => { if (!re.test(ch)) failures.push({ code: `charset_violation:${ch}`, char: ch, position: i + 1 }); });
   }
-  const parts = value.split(/[ 　]+/u).filter(Boolean);
+  // Katakana names conventionally separate parts with 「・」; Latin names with spaces.
+  const parts = value.split(profile.charset === 'fw_katakana' ? /[ 　・]+/u : /[ 　]+/u).filter(Boolean);
   if (profile.splitRequired && parts.length < 2) failures.push({ code: 'split_required_missing' });
   if (profile.perPart) parts.forEach((p, i) => { if (Array.from(p).length > profile.maxLength) failures.push({ code: 'too_long', part: i + 1, limit: profile.maxLength }); });
   else if (chars.length > profile.maxLength) failures.push({ code: 'too_long', limit: profile.maxLength });
@@ -229,7 +230,10 @@ export interface Representation { kind: string; value: string; status: 'suggeste
  * would be needed. Mononyms get a neutral explanation of common workarounds — never a fabricated name part (§24.6).
  */
 export function fitProfile(identity: { legalName: string; representations: Representation[] }, profile: ConstraintProfile) {
-  const candidates = [{ kind: 'legal_name', value: identity.legalName }, ...identity.representations.filter((r) => r.status === 'approved')];
+  const approved = identity.representations.filter((r) => r.status === 'approved');
+  // Capital-letter forms are a fixed, lossless transform of an approved Latin form (common in Japanese systems).
+  const upper = profile.uppercase ? approved.filter((r) => r.kind === 'ascii_folded').map((r) => ({ kind: 'ascii_folded_upper', value: r.value.toUpperCase() })) : [];
+  const candidates = [{ kind: 'legal_name', value: identity.legalName }, ...approved, ...upper];
   const results = candidates.map((c) => ({ kind: c.kind, value: c.value, ...checkConstraints(c.value, profile) }));
   const fits = results.filter((r) => r.ok).map(({ kind, value }) => ({ kind, value }));
   const notes: string[] = [];

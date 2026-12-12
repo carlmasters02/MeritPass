@@ -3,6 +3,9 @@ import { useState } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
 import { apiPost } from '@/lib/api';
 import { Field, FormError } from './field';
+import { Button } from '@/components/ui/primitives';
+import { cn } from '@/lib/cn';
+import { Building2, GraduationCap, MailCheck } from 'lucide-react';
 
 export function SignUpForm({ initialType }: { initialType: 'student' | 'employer' }) {
   const t = useTranslations('auth');
@@ -19,31 +22,32 @@ export function SignUpForm({ initialType }: { initialType: 'student' | 'employer
     setPending(true);
     setError(undefined);
     const f = new FormData(e.currentTarget);
-    const r = await apiPost('/auth/sign-up', { email: f.get('email'), password: f.get('password'), accountType, locale });
+    const r = await apiPost('/auth/sign-up', { email: f.get('email'), password: f.get('password'), accountType, locale: accountType === 'employer' ? 'ja' : locale === 'ja' ? 'ja' : 'en' });
     setPending(false);
     if (r.ok) setDone(true);
     else setError(te(r.code as never));
   }
 
-  if (done) return <p role="status" className="rounded-[var(--mp-radius-md)] bg-primary-50 p-4 text-ink-900">{t('checkEmail')}</p>;
+  if (done) return <p role="status" className="flex gap-3 rounded-card bg-positive-tint p-4 text-positive-ink"><MailCheck aria-hidden className="size-5 shrink-0" />{t('checkEmail')}</p>;
   return (
-    <form onSubmit={onSubmit} className="max-w-md space-y-4" noValidate>
+    <form onSubmit={onSubmit} className="space-y-5" noValidate>
       <FormError message={error} />
       <fieldset className="space-y-2">
-        <legend className="text-[13px] font-medium text-ink-900">{t('accountType')}</legend>
-        {(['student', 'employer'] as const).map((v) => (
-          <label key={v} className="mr-6 inline-flex items-center gap-2">
-            <input type="radio" name="accountType" value={v} checked={accountType === v} onChange={() => setAccountType(v)} />
-            {t(v)}
-          </label>
-        ))}
-        <p className="text-[13px] text-muted">{t('accountTypeLocked')}</p>
+        <legend className="mb-2 text-sm font-semibold text-ink">{t('accountType')}</legend>
+        <div className="grid grid-cols-2 gap-2">
+          {(['student', 'employer'] as const).map((v) => (
+            <label key={v} className={cn('flex cursor-pointer flex-col items-center gap-2 rounded-card p-4 text-sm font-semibold text-ink', accountType === v ? 'bg-primary-tint outline-ink' : 'bg-canvas hover:bg-primary-wash')}>
+              <input type="radio" name="accountType" value={v} checked={accountType === v} onChange={() => setAccountType(v)} className="sr-only" />
+              {v === 'student' ? <GraduationCap aria-hidden className="size-6" /> : <Building2 aria-hidden className="size-6" />}
+              {t(v)}
+            </label>
+          ))}
+        </div>
+        <p className="text-xs text-muted">{t('accountTypeLocked')}</p>
       </fieldset>
       <Field id="email" name="email" type="email" autoComplete="email" required label={t('email')} />
       <Field id="password" name="password" type="password" autoComplete="new-password" minLength={10} required label={t('password')} hint={t('passwordHint')} />
-      <button type="submit" disabled={pending} className="rounded-[var(--mp-radius-md)] bg-primary px-4 py-2 text-white hover:bg-primary-hover disabled:opacity-60">
-        {pending ? tc('loading') : tc('signUp')}
-      </button>
+      <Button type="submit" variant="primary" className="w-full" disabled={pending}>{pending ? tc('loading') : tc('signUp')}</Button>
     </form>
   );
 }

@@ -7,7 +7,7 @@ const L = (en: string, ja: string) => ({ en, ja });
 
 export const ASANOHA_JD = `Security Operations Intern — Asanoha Cyber Co., Ltd. (fictional)
 You will monitor alerts in our SIEM, triage suspicious emails reported by staff, review authentication logs, and escalate incidents to the on-call analyst following our runbook. You will write short incident notes in our ticketing system and attend a weekly team meeting.
-Requirements: Basic knowledge of networking and common attack techniques. Familiarity with Linux command line. JLPT N2 or above. Ability to work 3 days/week for 6 months.
+Requirements: Basic knowledge of networking and common attack techniques. Familiarity with Linux command line. JLPT N2 or above. Ability to work 3 days/week for 6 months. Résumés must be submitted in Japanese.
 Preferred: Experience with Splunk or Elastic. CTF participation.`;
 
 export const KITANOUMI_JD = `Customer Support Associate (Logistics) — Kitanoumi Logistics (fictional)
@@ -55,6 +55,11 @@ export const ASANOHA_ANALYSIS = {
       ['Helpful for SIEM monitoring (d1); listed as preferred.', 'SIEM監視（d1）に役立ちます。歓迎要件として記載されています。']),
     req(ASANOHA_JD, 'r6', 'CTF participation.', 'experience', 'preferred', [],
       ['Shows practice with attack techniques; listed as preferred.', '攻撃手法の実践経験を示します。歓迎要件として記載されています。']),
+    req(ASANOHA_JD, 'r7', 'Résumés must be submitted in Japanese.', 'language', 'unclear', ['possible_proxy_requirement', 'needs_clarification'],
+      ['The application document language is not one of the listed duties. Writing a résumé in Japanese tests document conventions rather than the abilities the role uses; the Japanese the job needs is already assessed through the runbook tasks. Please confirm whether a Japanese résumé is needed for another reason.',
+       '応募書類の言語は記載された業務には含まれていません。日本語の履歴書作成は職務で使う能力よりも書式の慣習を問うものであり、業務に必要な日本語力は手順書の課題で評価されます。日本語の履歴書が他の理由で必要かどうかをご確認ください。'],
+      ['Accept résumés in English or Japanese; assess workplace Japanese directly in the assessment.', '英語または日本語の履歴書を受け付け、業務上の日本語力は評価課題で直接確認する。'],
+      ['Is a Japanese résumé needed for a reason other than the listed duties?', '記載された業務以外の理由で日本語の履歴書が必要ですか？'], 'medium'),
   ],
   competencies: [
     comp('phishing_recognition', 'technical', 'Recognizing phishing', 'フィッシングの見極め', 'Identifies indicators of phishing in reported emails.', '報告されたメールからフィッシングの兆候を見つけられる。', true, 4, ['r1']),

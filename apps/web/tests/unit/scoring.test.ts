@@ -71,6 +71,17 @@ describe('§23.7 aggregation', () => {
 
 describe('§22.5 analysis fallbacks', () => {
   const jd = 'You will monitor alerts in our SIEM. JLPT N2 or above. Applicants must be under 30 years old. Male only.';
+  it('a detected barrier inside an AI requirement is flagged by code (ANL-R2 guarantee)', () => {
+    const jd2 = 'You will triage alerts. Résumés must be submitted in Japanese. Python skills.';
+    const out = mapAnalysis(
+      { opportunityId: '00000000-0000-0000-0000-000000000000', title: 't', employmentType: 'internship', roleFamily: 'general', descriptionRedacted: jd2, descriptionLang: 'en' },
+      { summary: { en: 's', ja: '要約' }, duties: [{ id: 'd1', text: { en: 'Triage', ja: '対応' }, sourceQuote: 'You will triage alerts.', communicationContext: 'none' }],
+        requirements: [{ id: 'r1', originalText: 'Résumés must be submitted in Japanese.', category: 'technical_skill', classification: 'essential', flags: [], reviewSuggested: false,
+          supportingDutyIds: [], rationale: { en: 'r', ja: '理由' }, suggestedAssessmentMethod: null, clarificationQuestion: null, confidence: 'high' }],
+        competencies: [] as never });
+    expect(out.requirements[0]!.flags).toEqual(expect.arrayContaining(['possible_proxy_requirement', 'needs_clarification']));
+    expect(out.requirements[0]!.category).toBe('language');
+  });
   it('detectors find language gates and fair-recruitment terms', () => {
     expect(detectLanguageGates(jd).length).toBeGreaterThan(0);
     expect(detectFairRecruitment(jd).map((h) => h.label)).toEqual(expect.arrayContaining(['age_limit', 'gender']));
@@ -113,9 +124,13 @@ describe('T-H.01 template', () => {
     const out = { ...draft, sections: draft.sections.map((s) => ({ ...s, items: s.items.map(({ points: _p, ...i }) => i) })) };
     expect(assessmentRuleChecks(input, out)).toEqual([]);
   });
-  it('covers essential competencies that the template does not know', () => {
-    const draft = buildTemplateDraft([...comps, { key: 'customer_empathy', type: 'communication', is_essential: true, required_language: null, name: { en: 'Customer empathy', ja: '顧客への共感' } }]);
+  it('covers essential competencies that the template does not know, still passing ASM rules', () => {
+    const extra = [...comps, { key: 'customer_empathy', type: 'communication', is_essential: true, required_language: null, name: { en: 'Customer empathy', ja: '顧客への共感' } }];
+    const draft = buildTemplateDraft(extra);
     expect(draft.sections.flatMap((s) => s.items).some((i) => i.competencyKey === 'customer_empathy')).toBe(true);
+    const input = { title: 't', roleFamily: 'security_ops', targetMinutes: 35, competencies: extra.map((c) => ({ key: c.key, type: c.type, isEssential: c.is_essential, requiredLanguage: c.required_language, name: c.name, description: {} })) };
+    const out = { ...draft, sections: draft.sections.map((s) => ({ ...s, items: s.items.map(({ points: _p, ...i }) => i) })) };
+    expect(assessmentRuleChecks(input, out)).toEqual([]);
   });
 });
 

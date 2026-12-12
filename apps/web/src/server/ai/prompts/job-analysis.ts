@@ -131,10 +131,19 @@ export function mapAnalysis(input: JobAnalysisInput, out: JobAnalysisOutput) {
     let rationale = r.rationale;
     if (BANNED_RATIONALE.test(rationale.en) || BANNED_RATIONALE.test(rationale.ja)) { rationale = NEUTRAL_RATIONALE; confidence = 'low'; }
     if (s >= 0 && fair.some((h) => h.start < s + text.length && h.end > s)) flags.add('potential_fair_recruitment_risk');
+    // ANL-R2 guarantee: a detected language barrier inside this requirement is always flagged for review, even if the
+    // AI classified it as an ordinary requirement (code, not AI, decides that barriers are surfaced).
+    let category = r.category;
+    const gates = s >= 0 ? detectLanguageGates(jd).filter((h) => h.start < s + text.length && h.end > s) : [];
+    for (const g of gates) {
+      flags.add(g.label === 'japanese_only_application' ? 'possible_proxy_requirement' : g.label === 'native_japanese' ? 'native_level_language' : 'language_certificate_gate');
+      flags.add('needs_clarification');
+      category = 'language';
+    }
     if (r.reviewSuggested && ![...flags].some((f) => f !== 'vague_requirement')) flags.add('needs_clarification');
     return {
       id: r.id, originalText: text.slice(0, 1000), spanStart: s >= 0 ? s : null, spanEnd: s >= 0 ? s + text.length : null,
-      category: r.category, classification: r.classification, flags: [...flags].slice(0, 9), rationale, confidence,
+      category, classification: gates.length && r.classification === 'essential' ? 'unclear' as const : r.classification, flags: [...flags].slice(0, 9), rationale, confidence,
       suggestedAssessmentMethod: r.suggestedAssessmentMethod, clarificationQuestion: r.clarificationQuestion, origin: 'ai',
     };
   });
@@ -149,7 +158,8 @@ export function mapAnalysis(input: JobAnalysisInput, out: JobAnalysisOutput) {
     requirements.push({
       id: `r${n}`, originalText: sentence, spanStart: st >= 0 ? st : null, spanEnd: st >= 0 ? st + sentence.length : null,
       category: h.kind === 'language_gate' ? 'language' : 'other', classification: 'unclear',
-      flags: h.kind === 'language_gate' ? ['language_certificate_gate', 'needs_clarification'] : ['potential_fair_recruitment_risk'],
+      flags: h.kind !== 'language_gate' ? ['potential_fair_recruitment_risk']
+        : h.label === 'japanese_only_application' ? ['possible_proxy_requirement', 'needs_clarification'] : ['language_certificate_gate', 'needs_clarification'],
       rationale: {
         en: 'Added by MeritPass rules: this passage was detected in the job description and needs an employer decision.',
         ja: 'MeritPassのルールにより追加：この記載が求人票で検出されたため、採用担当者の判断が必要です。',

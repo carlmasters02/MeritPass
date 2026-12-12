@@ -18,6 +18,7 @@ const securityHeaders = [
 ];
 
 const config: NextConfig = {
+  devIndicators: false,
   reactStrictMode: true,
   poweredByHeader: false,
   transpilePackages: ['@meritpass/contracts', '@meritpass/identity-kit'],

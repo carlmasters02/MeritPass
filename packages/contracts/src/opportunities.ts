@@ -8,6 +8,7 @@ export const CreateOpportunityInput = z
     title: SafeText(160).pipe(z.string().trim().min(2)),
     employmentType: EmploymentType,
     roleFamily: RoleFamily,
+    department: SafeText(120).optional(),
     locationText: SafeText(160).optional(),
     workStyle: WorkStyle.optional(),
     compensationText: SafeText(300).optional(),

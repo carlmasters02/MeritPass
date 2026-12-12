@@ -1,0 +1,372 @@
+{
+  "_meta": {
+    "machineTranslated": true,
+    "model": "google/gemma-4-31b-it",
+    "source": "en",
+    "reviewed": false,
+    "generated": "2026-12-12",
+    "note": "Machine-translated with ai&; native review pending. Missing keys fall back to English."
+  },
+  "common": {
+    "appName": "MeritPass",
+    "tagline": "장벽을 넘어 능력으로.",
+    "skipToContent": "본문 바로가기",
+    "language": "언어",
+    "signIn": "로그인",
+    "signUp": "계정 만들기",
+    "signOut": "로그아웃",
+    "demoBadge": "데모 환경 — 가상 데이터만 포함됨",
+    "loading": "로딩 중…",
+    "submit": "제출",
+    "save": "저장"
+  },
+  "shell": {
+    "primaryNav": "메인",
+    "navOpportunities": "채용 공고",
+    "navApplications": "지원 현황",
+    "navName": "내 이름",
+    "navUsage": "AI 사용량",
+    "navDatasets": "데이터셋",
+    "navDemo": "데모",
+    "navHome": "홈",
+    "signOut": "로그아웃",
+    "signIn": "로그인",
+    "openApp": "MeritPass 열기",
+    "workspace": "워크스페이스",
+    "demo": "데모 · 합성 데이터",
+    "newOpportunity": "새 공고 등록",
+    "navDashboard": "대시보드",
+    "navApplicants": "지원자",
+    "navAssessments": "평가",
+    "navCompany": "회사 프로필",
+    "search": "검색",
+    "searchPlaceholder": "채용 공고 또는 지원자 검색",
+    "language": "언어"
+  },
+  "auth": {
+    "email": "이메일",
+    "password": "비밀번호",
+    "passwordHint": "최소 10자 이상 입력해 주세요.",
+    "accountType": "계정 유형",
+    "student": "학생",
+    "employer": "기업",
+    "signUpTitle": "계정 만들기",
+    "signInTitle": "로그인",
+    "checkEmail": "이메일을 확인하여 계정을 인증한 후 로그인해 주세요.",
+    "noAccount": "아직 계정이 없으신가요?",
+    "haveAccount": "이미 계정이 있으신가요?",
+    "accountTypeLocked": "계정 유형은 나중에 변경할 수 없습니다."
+  },
+  "landing": {
+    "headline": "출신이 아닌, 당신의 능력을 보여주세요.",
+    "body": "MeritPass는 직무 기술서를 짧고 실용적인 평가로 변환합니다. 일본의 기업들은 실제 능력의 증거를 확인하며, 모든 결정은 사람이 직접 내립니다.",
+    "forStudents": "학생입니다",
+    "forEmployers": "기업 담당자입니다",
+    "doors": "MeritPass 이용 방법 선택",
+    "studentsBody": "기업의 링크를 통해 지원하고, 이름은 적힌 그대로 유지하며, 당신의 기술을 당신만의 언어로 보여주세요.",
+    "studentsCta": "학생 계정 만들기",
+    "employersBody": "이미 사용 중인 직무 기술서를 붙여넣으세요. 어떤 요구 사항이 유능한 인재를 걸러내고 있는지 확인하고, 대신 능력을 평가하세요.",
+    "employersCta": "기업 계정 만들기",
+    "stepN": "단계 {n}",
+    "how": {
+      "analyze": {
+        "title": "직무 내용 기반 요구 사항 검토",
+        "body": "각 요구 사항을 실제 업무 내용과 비교합니다. 잠재적인 장벽을 표시하고 설명하며, 최종 결정은 기업이 내립니다."
+      },
+      "assess": {
+        "title": "실무 중심의 직무별 과제",
+        "body": "승인된 각 능력에 대해 짧은 업무 샘플을 제공합니다. 언어 능력은 업무에 꼭 필요한 경우에만 요구됩니다."
+      },
+      "evidence": {
+        "title": "사람이 검토하는 증거",
+        "body": "결과물은 각 지원자가 무엇을 증명했는지 보여주며, 지원자가 직접 작성한 내용이 증거가 됩니다. 종합 점수나 자동화된 결정은 없습니다."
+      }
+    },
+    "principle": "자격을 갖춘 사람은 능력을 증명할 기회를 가질 자격이 있으며, 기업은 그 능력에 대한 신뢰할 수 있는 증거를 얻을 자격이 있습니다."
+  },
+  "pub": {
+    "type": {
+      "internship": "인턴십",
+      "new_graduate": "신입",
+      "full_time": "정규직",
+      "part_time": "아르바이트",
+      "contract": "계약직"
+    },
+    "style": {
+      "onsite": "현장 근무",
+      "hybrid": "하이브리드",
+      "remote": "원격 근무"
+    },
+    "showTitle": "보여줄 내용",
+    "showBody": "이 직무를 바탕으로 짧은 업무 과제를 수행하게 됩니다. 고용주는 단일 점수가 아닌 각 능력에 대한 증거를 확인합니다.",
+    "requirementsTitle": "고용주 요구 사항",
+    "required": "필수 사항",
+    "preferred": "우대 사항",
+    "assessmentTitle": "평가",
+    "minutes": "약 {n}분 소요",
+    "tasks": "{n, plural, one {#개의 과제} other {#개의 과제}}",
+    "apply": "MeritPass로 지원하기",
+    "haveAccount": "이미 계정이 있습니다",
+    "employerView": "고용주 계정으로 로그인하셨습니다. 지원자는 이 페이지에서 지원합니다.",
+    "privacy": "작성하신 답변은 해당 고용주에게만 전달되며, 모든 결과는 담당자가 직접 검토합니다.",
+    "contentLanguage": "평가 내용은 영어와 일본어로 작성되어 있습니다. 일본어가 필요한 과제에는 별도로 표시되어 있습니다."
+  },
+  "player": {
+    "timeLeft": "{m}분 남음",
+    "answered": "{total}개 중 {n}개 답변 완료",
+    "saving": "저장 중…",
+    "saved": "모든 답변이 저장되었습니다",
+    "saveError": "저장되지 않았습니다. 연결 상태를 확인해 주세요. 계속 시도하겠습니다.",
+    "finish": "마치고 제출하기",
+    "expiredTitle": "시간이 종료되었습니다",
+    "expiredBody": "저장된 답변이 제출되었습니다. 계속해서 지원 절차를 진행해 주세요.",
+    "confirmTitle": "답변을 제출하시겠습니까?",
+    "confirmUnanswered": "{n, plural, one {#개의 질문에 답변하지 않았습니다.} other {#개의 질문에 답변하지 않았습니다.}} 제출 후에는 답변을 수정할 수 없습니다.",
+    "confirmAll": "모든 질문에 답변했습니다. 제출 후에는 답변을 수정할 수 없습니다.",
+    "submitting": "제출 중…",
+    "submit": "답변 제출",
+    "keepWorking": "계속 작성하기",
+    "section": "파트 {n}: {title}",
+    "material": {
+      "none": "자료",
+      "log": "로그 발췌",
+      "email": "이메일",
+      "document": "문서",
+      "chat": "채팅",
+      "table": "표"
+    },
+    "q": "질문 {n}",
+    "shows": "평가 항목: {competency}",
+    "answerJa": "일본어로 답변해 주세요",
+    "selectAll": "해당하는 항목을 모두 선택하세요",
+    "yourAnswer": "본인의 답변",
+    "chars": "{n} / {max}",
+    "fiveMinutes": "5분 남았습니다.",
+    "oneMinute": "1분 남았습니다."
+  },
+  "levels": {
+    "demonstrated": "입증됨",
+    "partially_demonstrated": "부분적으로 입증됨",
+    "not_demonstrated": "입증되지 않음",
+    "insufficient_evidence": "증거 부족"
+  },
+  "results": {
+    "title": "결과 확인",
+    "back": "지원서로 돌아가기",
+    "notYetTitle": "아직 결과를 확인할 수 없습니다",
+    "notYetBody": "기업 담당자가 증빙 자료 검토를 마친 후 결과가 표시됩니다.",
+    "released": "{date}에 기업 담당자가 검토 완료함",
+    "byCompetency": "입증한 역량",
+    "intro": "각 역량은 기업 담당자가 직접 검토했습니다. 종합 점수는 없습니다.",
+    "yourWords": "답변을 통해 입증된 내용",
+    "choiceOnly": "이 역량은 객관식 질문으로 평가되었습니다.",
+    "meaningTitle": "평가 단계의 의미",
+    "meaning": {
+      "demonstrated": "답변을 통해 해당 역량이 명확하게 입증되었습니다.",
+      "partially_demonstrated": "답변을 통해 해당 역량의 일부가 입증되었습니다.",
+      "not_demonstrated": "이번 평가에서는 해당 역량이 입증되지 않았습니다. 면접 등 다른 단계에서 입증될 수 있습니다.",
+      "insufficient_evidence": "답변이 누락되는 등 판단을 내리기에 증빙 자료가 부족했습니다."
+    },
+    "limits": "이 단계는 이번 짧은 평가 결과만을 설명합니다. 지원자 개인에 대한 전체적인 판단이 아닙니다.",
+    "requestOpen": "재검토 요청 중",
+    "requestOpenBody": "기업 담당자가 요청 내용을 확인하고 있습니다.",
+    "requestTitle": "재검토 요청하기",
+    "requestBody": "내용이 잘못 읽혔다고 생각하신다면 기업 담당자에게 재검토를 요청하세요. 담당자가 요청 사유를 직접 읽게 됩니다.",
+    "resolved": "기업 담당자의 답변",
+    "request": "재검토 요청",
+    "reason": "어떤 부분을 다시 확인해야 하나요?",
+    "reasonHint": "최소 10자 이상 작성해 주세요. 모든 언어 가능합니다.",
+    "send": "요청 보내기"
+  },
+  "provenance": {
+    "ai": "AI",
+    "live": "ai&가 생성함",
+    "mock": "시뮬레이션 결과 (테스트 제공자)",
+    "recorded": "녹화된 ai& 결과",
+    "template": "템플릿"
+  },
+  "errors": {
+    "BAD_REQUEST": "요청을 읽을 수 없습니다.",
+    "UNAUTHENTICATED": "로그인해 주세요.",
+    "FORBIDDEN": "이 항목에 접근할 권한이 없습니다.",
+    "NOT_FOUND": "찾을 수 없습니다.",
+    "INVALID_STATE": "지금은 이 작업을 수행할 수 없습니다.",
+    "CONFLICT": "다른 사용자가 내용을 변경했습니다. 다시 불러온 후 시도해 주세요.",
+    "DEADLINE_PASSED": "제한 시간이 지났습니다.",
+    "ALREADY_EXISTS": "이미 존재합니다.",
+    "VALIDATION_FAILED": "일부 항목을 확인해 주세요.",
+    "RATE_LIMITED": "시도 횟수가 너무 많습니다. 잠시 후 다시 시도해 주세요.",
+    "AI_OUTPUT_INVALID": "AI가 사용할 수 없는 결과를 반환했습니다. 다시 시도해 주세요.",
+    "AI_UNAVAILABLE": "AI 서비스를 일시적으로 사용할 수 없습니다.",
+    "AI_BUDGET_EXCEEDED": "오늘의 AI 사용 한도를 모두 소진했습니다.",
+    "INTERNAL": "문제가 발생했습니다. 다시 시도해 주세요.",
+    "INVALID_CREDENTIALS": "이메일 또는 비밀번호가 틀렸거나, 아직 이메일 인증이 완료되지 않았습니다."
+  },
+  "student": {
+    "optional": "선택 사항",
+    "save": "저장",
+    "saved": "저장됨",
+    "status": {
+      "draft": "진행 중"
+    },
+    "dash": {
+      "title": "지원 현황",
+      "subtitle": "기업의 링크를 통해 지원하세요. 진행 상황은 자동으로 저장됩니다.",
+      "nameTitle": "이름 한 번만 등록하기",
+      "nameBody": "법적 이름은 입력하신 그대로 유지됩니다. 일본 지원 시스템에 적합한 이름 형식도 승인하실 수 있습니다.",
+      "nameCta": "이름 등록하기",
+      "emptyTitle": "아직 지원 내역이 없습니다",
+      "emptyBody": "기업이 MeritPass 링크를 공유하면, 링크를 열어 직무를 확인하고 지원하세요.",
+      "submittedOn": "{date}에 제출됨",
+      "started": "{date}에 시작함",
+      "resultsReady": "결과 준비 완료",
+      "inReview": "검토 중",
+      "next": {
+        "continue": "계속하기",
+        "continueAssessment": "평가 계속하기",
+        "results": "결과 보기",
+        "view": "보기"
+      }
+    },
+    "hub": {
+      "back": "뒤로",
+      "submittedTitle": "지원서 제출 완료",
+      "submittedAt": "{date}에 제출됨",
+      "next": {
+        "scored": {
+          "title": "답변 채점 완료",
+          "body": "객관식 답변은 자동으로 채점되며, 서술형 답변은 루브릭에 따라 두 번 채점됩니다."
+        },
+        "human": {
+          "title": "전문가 검토",
+          "body": "최종 결정 전, 담당자가 각 역량과 플래그가 지정된 모든 점수를 검토합니다."
+        },
+        "results": {
+          "title": "결과 확인",
+          "body": "검토가 완료되는 즉시 이곳에 결과가 표시됩니다."
+        }
+      },
+      "seeResults": "결과 확인하기",
+      "waiting": "기업의 검토가 아직 완료되지 않았습니다. 별도로 하실 일은 없습니다.",
+      "step": {
+        "name": "이름",
+        "about": "본인 소개",
+        "assessment": "역량 평가",
+        "submit": "동의 및 제출"
+      },
+      "legalName": "법적 이름",
+      "editName": "수정",
+      "nameBody": "서류에 기재된 법적 이름을 입력해 주세요. 이름은 변경되거나 축약되지 않습니다.",
+      "addName": "이름 등록하기",
+      "motivation": "이 직무에 지원하신 이유는 무엇인가요?",
+      "motivationHint": "언어 상관없이 몇 문장으로 작성해 주세요. 최대 1,000자까지 가능합니다.",
+      "minutes": "{n}분",
+      "extra": "(+{pct}% 추가 시간)",
+      "assessmentDone": "평가 제출 완료",
+      "continueAssessment": "평가 계속하기",
+      "start": "평가 시작하기",
+      "startNote": "시작 버튼을 누르면 타이머가 작동합니다. 답변은 자동으로 저장됩니다.",
+      "consentIntro": "제출 전 다음 내용을 읽고 동의해 주세요.",
+      "submit": "지원서 제출하기",
+      "fairTitle": "평가의 공정성 안내",
+      "fair": {
+        "noCamera": "카메라, 마이크 또는 화면 모니터링을 하지 않습니다.",
+        "humans": "모든 결과는 사람이 검토합니다. AI가 단독으로 결정하지 않습니다.",
+        "language": "일본어는 일본어 능력이 필요한 과제에만 요구됩니다.",
+        "review": "결과에 대해 사람에 의한 재검토를 요청할 수 있습니다."
+      }
+    },
+    "consent": {
+      "terms": {
+        "label": "이용 약관에 동의합니다",
+        "hint": "버전 2026-12."
+      },
+      "privacy": {
+        "label": "개인정보 처리방침에 동의합니다",
+        "hint": "데이터는 아래 설명된 AI 단계 외에는 일본 내 호스팅 서비스에 저장됩니다."
+      },
+      "share_with_employer": {
+        "label": "이 기업에 내 지원서 공유하기",
+        "hint": "이름, 프로필 및 답변은 해당 기업에만 전달됩니다."
+      },
+      "ai_assisted_evaluation": {
+        "label": "서술형 답변의 AI 보조 채점에 동의합니다",
+        "hint": "AI 서비스가 루브릭에 따라 점수를 제안하고, 사람이 이를 검토합니다. 전송 전 연락처 정보는 제거됩니다."
+      }
+    },
+    "id": {
+      "title": "이름",
+      "subtitle": "법적 이름은 입력하신 그대로 저장됩니다. 다른 형식은 별도로 관리되며, 귀하가 승인한 경우에만 사용됩니다.",
+      "legalTitle": "법적 이름",
+      "legalLabel": "서류에 기재된 법적 이름",
+      "legalHint": "어떤 문자로든 작성 가능합니다. 저희는 이를 변경, 축약 또는 번역하지 않습니다.",
+      "preferred": "선호하는 이름",
+      "preferredHint": "사람들이 불러주길 원하는 이름입니다.",
+      "mononym": "이름이 하나인 경우에도 완전히 지원됩니다. 누락된 부분에 임의의 이름을 넣지 않습니다.",
+      "formsTitle": "일본 시스템용 이름 형식",
+      "formsBody": "일부 일본 시스템은 특정 문자만 허용합니다. 이 형식들은 정해진 규칙에 따라 귀하의 이름으로 생성됩니다. 사용 가능한 형식을 선택해 승인해 주세요.",
+      "needsInput": "귀하의 이름은 규칙에 따라 자동 변환할 수 없는 문자를 포함하고 있습니다. 시스템에서 요구하는 경우 직접 입력해 주세요.",
+      "kind": {
+        "nfc": "표준 인코딩",
+        "fullwidth": "전각 문자",
+        "halfwidth": "반각 문자",
+        "ascii_folded": "라틴 문자 전용",
+        "katakana": "가타카나 읽기",
+        "hiragana": "히라가나 읽기",
+        "custom": "기타 형식",
+        "legal_name": "법적 이름",
+        "ascii_folded_upper": "라틴 대문자"
+      },
+      "explain": {
+        "nfc": "모양은 같지만, 많은 시스템이 기대하는 표준 인코딩으로 저장됩니다.",
+        "fullwidth": "많은 일본 서식에서 사용되는 넓은 문자입니다.",
+        "halfwidth": "좁은 문자입니다.",
+        "ascii_folded": "{n, plural, =0 {문장 부호가 정규화되었습니다.} one {#개의 액센트가 제거되었습니다.} other {#개의 액센트가 제거되었습니다.}}"
+      },
+      "kanaTitle": "가타카나 읽기",
+      "kanaLabel": "이름의 발음을 가타카나로 입력",
+      "kanaHint": "히라가나는 자동으로 변환됩니다. 성과 이름 사이는 공백이나 ・로 구분해 주세요.",
+      "kanaInvalid": "가타카나, 히라가나, ・ 또는 ー만 사용 가능합니다.",
+      "kanaConverted": "{value}(으)로 저장됩니다",
+      "suggestTitle": "어떻게 써야 할지 모르시겠나요?",
+      "suggest": "읽기 제안받기",
+      "suggestNote": "제안된 내용이 틀릴 수 있습니다. 본인의 이름 발음과 일치하는 경우에만 선택하세요.",
+      "suggestSaveFirst": "제안을 받으려면 먼저 법적 이름을 저장해 주세요.",
+      "suggestFailed": "제안할 수 있는 내용이 없습니다. 직접 입력해 주세요.",
+      "aiSuggested": "AI 제안 (틀릴 수 있음)",
+      "save": "저장",
+      "saveContinue": "저장 후 계속하기",
+      "compatTitle": "호환성 확인",
+      "compatBody": "승인하신 이름 형식을 사용하여 일본 서식에서 흔히 발생하는 제약 사항을 시뮬레이션합니다.",
+      "compatEmpty": "확인하려면 법적 이름을 입력하세요.",
+      "fitsWith": "{kind} 형식과 일치함: {value}",
+      "doesNotFit": "아직 일치하는 승인 형식이 없습니다.",
+      "compatDisclaimer": "이것은 시뮬레이션입니다. 특정 시스템에서 반드시 허용된다고 보장할 수 없으므로, 불확실한 경우 기업에 확인하시기 바랍니다.",
+      "employerSees": "기업에 표시되는 내용",
+      "preset": {
+        "fw_katakana_20_split": "전각 가타카나, 성/이름 각각 20자 이하",
+        "hw_upper_latin_30": "라틴 대문자, 30자 이하",
+        "sjis_any_30": "Shift_JIS 문자, 30자 이하",
+        "latin_split_required": "라틴 문자, 성/이름 필수 입력"
+      },
+      "note": {
+        "mononym_split_workarounds_confirm_with_employer": "이름이 하나인 경우, 일부 시스템에서는 성(family-name) 필드에 입력하는 것을 허용합니다. 기업에 확인해 주세요.",
+        "needs_approved_katakana_reading": "가타카나 읽기를 추가하고 승인해 주세요.",
+        "needs_approved_ascii_representation": "라틴 문자 형식을 승인해 주세요.",
+        "shorter_form_may_be_needed_confirm_with_employer": "더 짧은 형식이 필요할 수 있습니다. 기업에 확인해 주세요."
+      },
+      "err": {
+        "empty": "법적 이름을 입력해 주세요.",
+        "too_long": "최대 200자까지 입력 가능합니다.",
+        "control_character": "{position}번째 문자는 숨겨진 제어 문자입니다.",
+        "unassigned": "{position}번째 문자는 유효한 문자가 아닙니다.",
+        "private_use": "{position}번째 문자는 사적 사용 영역(private-use) 기호입니다.",
+        "char_not_allowed": "{position}번째 문자({char})는 이름에 사용할 수 없습니다."
+      },
+      "warn": {
+        "contains_digits": "이름에 숫자가 포함되어 있습니다. 사용 가능하지만, 정확한지 확인해 주세요.",
+        "not_nfc": "이름에 일반적이지 않은 인코딩이 사용되었습니다. 아래에서 표준 형식을 제공합니다."
+      }
+    }
+  }
+}

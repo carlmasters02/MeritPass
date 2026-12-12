@@ -1,0 +1,372 @@
+{
+  "_meta": {
+    "machineTranslated": true,
+    "model": "google/gemma-4-31b-it",
+    "source": "en",
+    "reviewed": false,
+    "generated": "2026-12-12",
+    "note": "Machine-translated with ai&; native review pending. Missing keys fall back to English."
+  },
+  "common": {
+    "appName": "MeritPass",
+    "tagline": "Habilidade além das barreiras.",
+    "skipToContent": "Ir para o conteúdo principal",
+    "language": "Idioma",
+    "signIn": "Entrar",
+    "signUp": "Criar conta",
+    "signOut": "Sair",
+    "demoBadge": "Ambiente de demonstração — apenas dados sintéticos",
+    "loading": "Carregando…",
+    "submit": "Enviar",
+    "save": "Salvar"
+  },
+  "shell": {
+    "primaryNav": "Principal",
+    "navOpportunities": "Oportunidades",
+    "navApplications": "Candidaturas",
+    "navName": "Meu nome",
+    "navUsage": "Uso de IA",
+    "navDatasets": "Conjuntos de dados",
+    "navDemo": "Demo",
+    "navHome": "Início",
+    "signOut": "Sair",
+    "signIn": "Entrar",
+    "openApp": "Abrir MeritPass",
+    "workspace": "Espaço de trabalho",
+    "demo": "Demo · dados sintéticos",
+    "newOpportunity": "Nova oportunidade",
+    "navDashboard": "Painel",
+    "navApplicants": "Candidatos",
+    "navAssessments": "Avaliações",
+    "navCompany": "Perfil da empresa",
+    "search": "Buscar",
+    "searchPlaceholder": "Buscar por uma oportunidade ou candidato",
+    "language": "Idioma"
+  },
+  "auth": {
+    "email": "E-mail",
+    "password": "Senha",
+    "passwordHint": "Pelo menos 10 caracteres.",
+    "accountType": "Tipo de conta",
+    "student": "Estudante",
+    "employer": "Empregador",
+    "signUpTitle": "Crie sua conta",
+    "signInTitle": "Entrar",
+    "checkEmail": "Verifique seu e-mail para confirmar sua conta e, em seguida, faça o login.",
+    "noAccount": "Ainda não tem uma conta?",
+    "haveAccount": "Já tem uma conta?",
+    "accountTypeLocked": "O tipo de conta não poderá ser alterado posteriormente."
+  },
+  "landing": {
+    "headline": "Mostre o que você consegue fazer, não de onde você vem.",
+    "body": "O MeritPass transforma a descrição de uma vaga em uma avaliação curta e prática. Empregadores no Japão veem evidências de habilidades reais, e cada decisão continua sendo tomada por uma pessoa.",
+    "forStudents": "Sou estudante",
+    "forEmployers": "Sou empregador",
+    "doors": "Escolha como usar o MeritPass",
+    "studentsBody": "Candidate-se através do link do empregador, mantenha seu nome exatamente como está escrito e mostre suas habilidades com suas próprias palavras.",
+    "studentsCta": "Criar conta de estudante",
+    "employersBody": "Cole uma descrição de vaga que você já utiliza. Veja quais requisitos podem excluir pessoas capacitadas e avalie a habilidade em vez disso.",
+    "employersCta": "Criar conta de empregador",
+    "stepN": "Passo {n}",
+    "how": {
+      "analyze": {
+        "title": "Requisitos verificados em relação às funções",
+        "body": "Cada requisito é comparado com o que o trabalho envolve. Possíveis barreiras são sinalizadas e explicadas; o empregador decide."
+      },
+      "assess": {
+        "title": "Tarefas práticas e específicas para a vaga",
+        "body": "Amostras curtas de trabalho para cada habilidade aprovada. O idioma é exigido apenas onde o trabalho realmente necessita."
+      },
+      "evidence": {
+        "title": "Evidências revisadas por pessoas",
+        "body": "Os resultados mostram o que cada candidato demonstrou, com suas próprias palavras como evidência. Sem pontuação geral, sem decisões automatizadas."
+      }
+    },
+    "principle": "Pessoas qualificadas merecem a oportunidade de demonstrar suas habilidades, e empregadores merecem evidências confiáveis dessas habilidades."
+  },
+  "pub": {
+    "type": {
+      "internship": "Estágio",
+      "new_graduate": "Recém-formado",
+      "full_time": "Tempo integral",
+      "part_time": "Meio período",
+      "contract": "Contrato"
+    },
+    "style": {
+      "onsite": "Presencial",
+      "hybrid": "Híbrido",
+      "remote": "Remoto"
+    },
+    "showTitle": "O que você irá demonstrar",
+    "showBody": "Você completará pequenas tarefas de trabalho baseadas nesta função. O empregador verá a evidência de cada habilidade, não apenas uma pontuação única.",
+    "requirementsTitle": "Requisitos do empregador",
+    "required": "Obrigatório",
+    "preferred": "Preferencial",
+    "assessmentTitle": "A avaliação",
+    "minutes": "Cerca de {n} minutos",
+    "tasks": "{n, plural, one {# tarefa} other {# tarefas}}",
+    "apply": "Candidatar-se com MeritPass",
+    "haveAccount": "Eu já tenho uma conta",
+    "employerView": "Você está conectado como empregador. Os candidatos se candidatam através desta página.",
+    "privacy": "Suas respostas serão enviadas apenas para este empregador, e cada resultado é revisado por uma pessoa.",
+    "contentLanguage": "O conteúdo da avaliação está escrito em inglês e japonês. As tarefas que exigem japonês estão marcadas."
+  },
+  "levels": {
+    "demonstrated": "Demonstrado",
+    "partially_demonstrated": "Parcialmente demonstrado",
+    "not_demonstrated": "Não demonstrado",
+    "insufficient_evidence": "Evidências insuficientes"
+  },
+  "player": {
+    "timeLeft": "{m} minutos restantes",
+    "answered": "{n} de {total} respondidas",
+    "saving": "Salvando…",
+    "saved": "Todas as respostas foram salvas",
+    "saveError": "Não foi salvo. Verifique sua conexão; continuaremos tentando.",
+    "finish": "Finalizar e enviar",
+    "expiredTitle": "O tempo acabou",
+    "expiredBody": "Suas respostas salvas foram enviadas. Você pode continuar com sua candidatura.",
+    "confirmTitle": "Enviar suas respostas?",
+    "confirmUnanswered": "{n, plural, one {# pergunta não foi respondida.} other {# perguntas não foram respondidas.}} Você não poderá alterar as respostas após o envio.",
+    "confirmAll": "Todas as perguntas foram respondidas. Você não poderá alterar as respostas após o envio.",
+    "submitting": "Enviando…",
+    "submit": "Enviar respostas",
+    "keepWorking": "Continuar trabalhando",
+    "section": "Parte {n}: {title}",
+    "material": {
+      "none": "Material",
+      "log": "Trecho do log",
+      "email": "E-mail",
+      "document": "Documento",
+      "chat": "Chat",
+      "table": "Tabela"
+    },
+    "q": "P{n}",
+    "shows": "Mostra: {competency}",
+    "answerJa": "Responda em japonês",
+    "selectAll": "Selecione todas as opções aplicáveis",
+    "yourAnswer": "Sua resposta",
+    "chars": "{n} / {max}",
+    "fiveMinutes": "Faltam cinco minutos.",
+    "oneMinute": "Falta um minuto."
+  },
+  "provenance": {
+    "ai": "IA",
+    "live": "Gerado por ai&",
+    "mock": "Resultado simulado (provedor de teste)",
+    "recorded": "Resultado de ai& gravado",
+    "template": "Modelo"
+  },
+  "errors": {
+    "BAD_REQUEST": "A solicitação não pôde ser lida.",
+    "UNAUTHENTICATED": "Por favor, faça login.",
+    "FORBIDDEN": "Você não tem acesso a isso.",
+    "NOT_FOUND": "Não encontrado.",
+    "INVALID_STATE": "Esta ação não está disponível no momento.",
+    "CONFLICT": "Isso foi alterado por outra pessoa. Recarregue e tente novamente.",
+    "DEADLINE_PASSED": "O tempo limite expirou.",
+    "ALREADY_EXISTS": "Isso já existe.",
+    "VALIDATION_FAILED": "Alguns campos precisam de atenção.",
+    "RATE_LIMITED": "Muitas tentativas. Por favor, aguarde e tente novamente.",
+    "AI_OUTPUT_INVALID": "A IA retornou um resultado inutilizável. Por favor, tente novamente.",
+    "AI_UNAVAILABLE": "O serviço de IA está temporariamente indisponível.",
+    "AI_BUDGET_EXCEEDED": "O limite de IA de hoje foi atingido.",
+    "INTERNAL": "Algo deu errado. Por favor, tente novamente.",
+    "INVALID_CREDENTIALS": "O e-mail ou a senha estão incorretos, ou o e-mail ainda não foi confirmado."
+  },
+  "results": {
+    "title": "Seus resultados",
+    "back": "Voltar para a candidatura",
+    "notYetTitle": "Os resultados ainda não estão disponíveis",
+    "notYetBody": "Eles aparecerão depois que o empregador terminar de revisar suas evidências.",
+    "released": "Revisado pelo empregador em {date}",
+    "byCompetency": "O que você demonstrou",
+    "intro": "Cada habilidade foi revisada por uma pessoa da empresa. Não há uma pontuação geral.",
+    "yourWords": "Evidências de suas respostas",
+    "choiceOnly": "Esta habilidade foi avaliada com perguntas de múltipla escolha.",
+    "meaningTitle": "O que os níveis significam",
+    "meaning": {
+      "demonstrated": "Suas respostas mostraram claramente esta habilidade.",
+      "partially_demonstrated": "Suas respostas mostraram parte desta habilidade.",
+      "not_demonstrated": "Esta avaliação não mostrou esta habilidade. Ela ainda pode ser demonstrada em outro momento, como em uma entrevista.",
+      "insufficient_evidence": "Não houve informações suficientes para julgar, por exemplo, porque uma resposta ficou em branco."
+    },
+    "limits": "Esses níveis descrevem apenas esta avaliação curta. Eles não são um julgamento sobre você como pessoa.",
+    "requestOpen": "Revisão solicitada",
+    "requestOpenBody": "O empregador analisará sua solicitação.",
+    "requestTitle": "Pedir uma segunda análise",
+    "requestBody": "Se você acha que algo foi interpretado incorretamente, peça ao empregador para revisar novamente. Uma pessoa lerá o seu motivo.",
+    "resolved": "Resposta do empregador",
+    "request": "Solicitar revisão",
+    "reason": "O que deve ser analisado novamente?",
+    "reasonHint": "No mínimo 10 caracteres. Qualquer idioma.",
+    "send": "Enviar solicitação"
+  },
+  "student": {
+    "optional": "Opcional",
+    "save": "Salvar",
+    "saved": "Salvo",
+    "status": {
+      "draft": "Em andamento"
+    },
+    "dash": {
+      "title": "Suas candidaturas",
+      "subtitle": "Candidate-se através do link de um empregador. Seu progresso é salvo.",
+      "nameTitle": "Adicione seu nome uma vez",
+      "nameBody": "Seu nome legal é mantido exatamente como você o escreve. Você também pode aprovar formatos que se adaptem aos sistemas de candidatura japoneses.",
+      "nameCta": "Adicionar meu nome",
+      "emptyTitle": "Nenhuma candidatura ainda",
+      "emptyBody": "Quando um empregador compartilhar um link do MeritPass, abra-o para ver a vaga e se candidatar.",
+      "submittedOn": "Enviado em {date}",
+      "started": "Iniciado em {date}",
+      "resultsReady": "Resultados prontos",
+      "inReview": "Em revisão",
+      "next": {
+        "continue": "Continuar",
+        "continueAssessment": "Continuar avaliação",
+        "results": "Ver resultados",
+        "view": "Visualizar"
+      }
+    },
+    "hub": {
+      "back": "Voltar",
+      "submittedTitle": "Candidatura enviada",
+      "submittedAt": "Enviado em {date}",
+      "next": {
+        "scored": {
+          "title": "Suas respostas foram pontuadas",
+          "body": "Respostas de múltipla escolha são pontuadas automaticamente; respostas escritas são pontuadas duas vezes com base em uma rubrica."
+        },
+        "human": {
+          "title": "Uma pessoa revisa as evidências",
+          "body": "O empregador revisa cada habilidade e cada pontuação sinalizada antes de qualquer decisão."
+        },
+        "results": {
+          "title": "Você vê seus resultados",
+          "body": "Os resultados aparecerão aqui assim que a revisão for concluída."
+        }
+      },
+      "seeResults": "Ver seus resultados",
+      "waiting": "O empregador ainda não terminou a revisão. Você não precisa fazer nada.",
+      "step": {
+        "name": "Seu nome",
+        "about": "Sobre você",
+        "assessment": "Avaliação",
+        "submit": "Consentimento e envio"
+      },
+      "legalName": "Nome legal",
+      "editName": "Editar",
+      "nameBody": "Adicione seu nome legal conforme aparece em seus documentos. Nada será alterado ou abreviado.",
+      "addName": "Adicionar meu nome",
+      "motivation": "Por que você está interessado nesta vaga?",
+      "motivationHint": "Algumas frases em qualquer idioma. Até 1.000 caracteres.",
+      "minutes": "{n} minutos",
+      "extra": "(+{pct}% de tempo extra)",
+      "assessmentDone": "Avaliação enviada",
+      "continueAssessment": "Continuar a avaliação",
+      "start": "Iniciar a avaliação",
+      "startNote": "O cronômetro começa quando você pressiona iniciar. Suas respostas são salvas automaticamente.",
+      "consentIntro": "Por favor, leia e concorde com o seguinte antes de enviar.",
+      "submit": "Enviar candidatura",
+      "fairTitle": "Como esta avaliação trata você",
+      "fair": {
+        "noCamera": "Sem câmera, microfone ou monitoramento de tela.",
+        "humans": "Uma pessoa revisa cada resultado. A IA nunca toma a decisão.",
+        "language": "O japonês é exigido apenas para tarefas marcadas como necessárias.",
+        "review": "Você pode solicitar que outra pessoa revise seus resultados."
+      }
+    },
+    "consent": {
+      "terms": {
+        "label": "Eu concordo com os Termos de Uso",
+        "hint": "Versão 2026-12."
+      },
+      "privacy": {
+        "label": "Eu concordo com a Política de Privacidade",
+        "hint": "Seus dados permanecem em serviços hospedados no Japão, exceto a etapa de IA descrita abaixo."
+      },
+      "share_with_employer": {
+        "label": "Compartilhar minha candidatura com este empregador",
+        "hint": "Seu nome, perfil e respostas vão apenas para este empregador."
+      },
+      "ai_assisted_evaluation": {
+        "label": "Permitir a pontuação assistida por IA de minhas respostas escritas",
+        "hint": "Um serviço de IA sugere pontuações com base em uma rubrica; uma pessoa as revisa. Detalhes de contato são removidos antes do envio."
+      }
+    },
+    "id": {
+      "title": "Seu nome",
+      "subtitle": "Seu nome legal é armazenado exatamente como você o escreve. Outros formatos são separados e usados apenas se você os aprovar.",
+      "legalTitle": "Nome legal",
+      "legalLabel": "Nome legal, como escrito em seus documentos",
+      "legalHint": "Qualquer escrita é bem-vinda. Nós nunca alteramos, abreviamos ou traduzimos.",
+      "preferred": "Nome preferido",
+      "preferredHint": "Como as pessoas devem chamar você.",
+      "mononym": "Você tem apenas um nome. Isso é totalmente suportado; nada será inventado para preencher partes ausentes.",
+      "formsTitle": "Formatos para sistemas japoneses",
+      "formsBody": "Alguns formulários japoneses aceitam apenas certos caracteres. Esses formatos são criados a partir do seu nome por regras fixas. Aprove os que você se sente confortável em usar.",
+      "needsInput": "Seu nome usa uma escrita que não pode ser convertida por regra. Digite um formato manualmente se o sistema exigir.",
+      "kind": {
+        "nfc": "Codificação padrão",
+        "fullwidth": "Largura total (Full-width)",
+        "halfwidth": "Meia largura (Half-width)",
+        "ascii_folded": "Apenas letras latinas",
+        "katakana": "Leitura em Katakana",
+        "hiragana": "Leitura em Hiragana",
+        "custom": "Outro formato",
+        "legal_name": "Nome legal",
+        "ascii_folded_upper": "Latinas maiúsculas"
+      },
+      "explain": {
+        "nfc": "Parece igual; armazenado na codificação padrão que muitos sistemas esperam.",
+        "fullwidth": "Caracteres largos usados em muitos formulários japoneses.",
+        "halfwidth": "Caracteres estreitos.",
+        "ascii_folded": "{n, plural, =0 {Pontuação normalizada.} one {# acento removido.} other {# acentos removidos.}}"
+      },
+      "kanaTitle": "Leitura em Katakana",
+      "kanaLabel": "Como seu nome soa, em katakana",
+      "kanaHint": "O hiragana é convertido automaticamente. Separe as partes com um espaço ou ・.",
+      "kanaInvalid": "Use apenas katakana, hiragana, ・ ou ー.",
+      "kanaConverted": "Será salvo como {value}",
+      "suggestTitle": "Não sabe como escrever?",
+      "suggest": "Sugerir leituras",
+      "suggestNote": "As sugestões podem estar erradas. Escolha uma apenas se corresponder à forma como você diz seu nome.",
+      "suggestSaveFirst": "Salve seu nome legal primeiro para obter sugestões.",
+      "suggestFailed": "Nenhuma sugestão desta vez. Você pode digitar sua leitura manualmente.",
+      "aiSuggested": "Sugestões de IA (podem estar erradas)",
+      "save": "Salvar",
+      "saveContinue": "Salvar e continuar",
+      "compatTitle": "Verificação de compatibilidade",
+      "compatBody": "Simulações de restrições comuns em formulários japoneses, usando apenas seus formatos aprovados.",
+      "compatEmpty": "Insira seu nome legal para verificar.",
+      "fitsWith": "Compatível com seu {kind}: {value}",
+      "doesNotFit": "Nenhum de seus formatos aprovados é compatível ainda.",
+      "compatDisclaimer": "Estas são simulações. Não podemos prometer que qualquer sistema específico aceitará um formato; verifique com o empregador se tiver dúvidas.",
+      "employerSees": "O que o empregador vê",
+      "preset": {
+        "fw_katakana_20_split": "Katakana largura total, sobrenome e nome, ≤ 20 cada",
+        "hw_upper_latin_30": "Letras latinas maiúsculas, ≤ 30",
+        "sjis_any_30": "Caracteres Shift_JIS, ≤ 30",
+        "latin_split_required": "Letras latinas, sobrenome e nome obrigatórios"
+      },
+      "note": {
+        "mononym_split_workarounds_confirm_with_employer": "Para um nome único, alguns sistemas o aceitam no campo de sobrenome. Por favor, confirme com o empregador.",
+        "needs_approved_katakana_reading": "Adicione e aprove uma leitura em katakana.",
+        "needs_approved_ascii_representation": "Aprove o formato em letras latinas.",
+        "shorter_form_may_be_needed_confirm_with_employer": "Um formato mais curto pode ser necessário. Por favor, confirme com o empregador."
+      },
+      "err": {
+        "empty": "Insira seu nome legal.",
+        "too_long": "Use no máximo 200 caracteres.",
+        "control_character": "O caractere na posição {position} é um caractere de controle oculto.",
+        "unassigned": "O caractere na posição {position} não é um caractere válido.",
+        "private_use": "O caractere na posição {position} é um símbolo de uso privado.",
+        "char_not_allowed": "O caractere na posição {position} ({char}) não pode ser usado em um nome."
+      },
+      "warn": {
+        "contains_digits": "Seu nome contém dígitos. Isso é permitido; por favor, verifique se está correto.",
+        "not_nfc": "Seu nome usa uma codificação incomum. Um formato padrão é oferecido abaixo."
+      }
+    }
+  }
+}

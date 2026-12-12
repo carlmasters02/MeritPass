@@ -149,3 +149,13 @@ describe('additional invariants', () => {
     ]);
   });
 });
+
+describe('compatibility presets (UI findings)', () => {
+  it('katakana with 「・」 counts as split for fw_katakana_20_split', () => {
+    expect(checkConstraints('チャン・ミン・アイン', PRESETS.fw_katakana_20_split!).ok).toBe(true);
+  });
+  it('an approved Latin form fits the capitals preset in upper case', () => {
+    const r = fitProfile({ legalName: 'Trần Minh Anh', representations: [{ kind: 'ascii_folded', value: 'Tran Minh Anh', status: 'approved' }] }, PRESETS.hw_upper_latin_30!);
+    expect(r.fits).toEqual([{ kind: 'ascii_folded_upper', value: 'TRAN MINH ANH' }]);
+  });
+});

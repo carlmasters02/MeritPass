@@ -231,10 +231,16 @@ export function buildTemplateDraft(competencies: CompetencyRef[]) {
             `「${name.ja}」を使った具体的な場面（授業、プロジェクト、仕事など）を説明してください。何をして、どのような結果になりましたか？`,
           ),
           options: null, correctOptionIds: null, keyExplanation: null, responseLanguagePolicy: policy,
-          rubric: [textRubric('specific_evidence', `Gives specific, relevant evidence of ${name.en}`, `${name.ja}について具体的で関連性のある根拠を示している`, [
-            ['No relevant evidence', '関連する根拠がない'], ['General statements only', '一般的な記述のみ'],
-            ['One specific relevant example', '具体的で関連する例が1つある'], ['Specific example with actions and outcome', '行動と結果を含む具体例がある'],
-          ])],
+          rubric: [
+            textRubric('specific_evidence', `Gives specific, relevant evidence of ${name.en}`, `${name.ja}について具体的で関連性のある根拠を示している`, [
+              ['No relevant evidence', '関連する根拠がない'], ['General statements only', '一般的な記述のみ'],
+              ['One specific relevant example', '具体的で関連する例が1つある'], ['Specific example with actions and outcome', '行動と結果を含む具体例がある'],
+            ]),
+            textRubric('own_contribution', 'Makes clear what the candidate did personally and why', '本人が何をなぜ行ったかが明確である', [
+              ['Not stated', '記載がない'], ['Unclear whose actions they were', '誰の行動か不明確'],
+              ['Own actions stated', '本人の行動が記載されている'], ['Own actions and reasoning stated clearly', '本人の行動と理由が明確に記載されている'],
+            ]),
+          ],
         };
       }),
     });

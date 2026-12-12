@@ -545,14 +545,14 @@ isOneToOne: false
                   ]
                 },"opportunities": {
                   Row: {
-                    "compensation_text": string | null,"conditions_text": string | null,"created_at": string,"created_by": string,"current_assessment_version_id": string | null,"current_requirement_set_id": string | null,"description_lang": string | null,"description_raw": string,"employment_type": string,"id": string,"location_text": string | null,"org_id": string,"role_family": string,"status": Database["public"]['Enums']["opportunity_status"],"title": string,"updated_at": string,"work_style": string | null
+                    "compensation_text": string | null,"conditions_text": string | null,"created_at": string,"created_by": string,"current_assessment_version_id": string | null,"current_requirement_set_id": string | null,"department": string | null,"description_lang": string | null,"description_raw": string,"employment_type": string,"id": string,"location_text": string | null,"org_id": string,"role_family": string,"status": Database["public"]['Enums']["opportunity_status"],"title": string,"updated_at": string,"work_style": string | null
                   }
                   ComputedFields: never
                   Insert: {
-                    "compensation_text"?: string | null,"conditions_text"?: string | null,"created_at"?: string,"created_by": string,"current_assessment_version_id"?: string | null,"current_requirement_set_id"?: string | null,"description_lang"?: string | null,"description_raw": string,"employment_type": string,"id"?: string,"location_text"?: string | null,"org_id": string,"role_family"?: string,"status"?: Database["public"]['Enums']["opportunity_status"],"title": string,"updated_at"?: string,"work_style"?: string | null
+                    "compensation_text"?: string | null,"conditions_text"?: string | null,"created_at"?: string,"created_by": string,"current_assessment_version_id"?: string | null,"current_requirement_set_id"?: string | null,"department"?: string | null,"description_lang"?: string | null,"description_raw": string,"employment_type": string,"id"?: string,"location_text"?: string | null,"org_id": string,"role_family"?: string,"status"?: Database["public"]['Enums']["opportunity_status"],"title": string,"updated_at"?: string,"work_style"?: string | null
                   }
                   Update: {
-                    "compensation_text"?: string | null,"conditions_text"?: string | null,"created_at"?: string,"created_by"?: string,"current_assessment_version_id"?: string | null,"current_requirement_set_id"?: string | null,"description_lang"?: string | null,"description_raw"?: string,"employment_type"?: string,"id"?: string,"location_text"?: string | null,"org_id"?: string,"role_family"?: string,"status"?: Database["public"]['Enums']["opportunity_status"],"title"?: string,"updated_at"?: string,"work_style"?: string | null
+                    "compensation_text"?: string | null,"conditions_text"?: string | null,"created_at"?: string,"created_by"?: string,"current_assessment_version_id"?: string | null,"current_requirement_set_id"?: string | null,"department"?: string | null,"description_lang"?: string | null,"description_raw"?: string,"employment_type"?: string,"id"?: string,"location_text"?: string | null,"org_id"?: string,"role_family"?: string,"status"?: Database["public"]['Enums']["opportunity_status"],"title"?: string,"updated_at"?: string,"work_style"?: string | null
                   }
                   Relationships: [
                     {

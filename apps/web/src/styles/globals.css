@@ -2,28 +2,78 @@
 @import './tokens.css';
 
 @theme inline {
-  --color-ink-900: var(--mp-ink-900);
-  --color-ink-700: var(--mp-ink-700);
+  --color-paper: var(--mp-paper);
+  --color-canvas: var(--mp-canvas);
+  --color-line: var(--mp-line);
+  --color-line-strong: var(--mp-line-strong);
+  --color-ink: var(--mp-ink);
   --color-text: var(--mp-text);
-  --color-muted: var(--mp-text-muted);
-  --color-border: var(--mp-border);
-  --color-border-strong: var(--mp-border-strong);
-  --color-bg: var(--mp-bg);
-  --color-surface: var(--mp-surface);
-  --color-primary: var(--mp-teal-700);
-  --color-primary-hover: var(--mp-teal-600);
-  --color-primary-50: var(--mp-teal-50);
-  --color-success: var(--mp-success);
-  --color-warning: var(--mp-warning);
-  --color-warning-50: var(--mp-warning-50);
-  --color-danger: var(--mp-danger);
-  --color-info: var(--mp-info);
-  --font-sans: var(--mp-font-sans);
-  --font-mono: var(--mp-font-mono);
+  --color-muted: var(--mp-muted);
+  --color-primary: var(--mp-primary);
+  --color-primary-strong: var(--mp-primary-strong);
+  --color-primary-tint: var(--mp-primary-tint);
+  --color-primary-wash: var(--mp-primary-wash);
+  --color-on-primary: var(--mp-on-primary);
+  --color-positive-tint: var(--mp-positive-tint);
+  --color-positive-ink: var(--mp-positive-ink);
+  --color-caution-tint: var(--mp-caution-tint);
+  --color-caution-ink: var(--mp-caution-ink);
+  --color-attention-tint: var(--mp-attention-tint);
+  --color-attention-wash: var(--mp-attention-wash);
+  --color-attention-ink: var(--mp-attention-ink);
+  --radius-control: var(--mp-radius-control);
+  --radius-card: var(--mp-radius-card);
+  --radius-panel: var(--mp-radius-panel);
+  --font-sans: var(--mp-font-latin);
+  --text-xs: var(--mp-text-xs);
+  --text-sm: var(--mp-text-sm);
+  --text-base: var(--mp-text-base);
+  --text-md: var(--mp-text-md);
+  --text-lg: var(--mp-text-lg);
+  --text-xl: var(--mp-text-xl);
+  --text-2xl: var(--mp-text-2xl);
 }
 
-html { background: var(--mp-bg); color: var(--mp-text); font-family: var(--mp-font-sans); font-size: 15px; line-height: 1.6; }
-html[lang='ja'] { line-height: 1.75; word-break: auto-phrase; overflow-wrap: anywhere; }
-:focus-visible { outline: 3px solid var(--mp-teal-700); outline-offset: 2px; }
+html {
+  background: var(--mp-paper);
+  color: var(--mp-text);
+  font-family: var(--mp-font-latin);
+  font-size: 100%;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+/* Japanese: Latin glyphs from Urbanist, kana/kanji from Zen Kaku Gothic New; looser leading, phrase-aware breaks. */
+html[lang='ja'] { font-family: var(--mp-font-latin), var(--mp-font-ja); line-height: 1.8; word-break: auto-phrase; overflow-wrap: anywhere; }
+html[lang='en'] body { font-family: var(--mp-font-latin), var(--mp-font-ja); }
+html[lang='vi'] body { font-family: var(--font-be-vietnam), var(--mp-font-latin), sans-serif; }
+/* Other scripts (Han, Hangul, Thai, Devanagari, Myanmar, Sinhala, Bengali, Cyrillic) use the platform's fonts via the fallback stack. */
+html:is([lang='zh'],[lang='ko'],[lang='th'],[lang='ne'],[lang='my'],[lang='si'],[lang='bn']) { line-height: 1.75; }
+body { font-size: var(--mp-text-base); font-weight: 500; } /* Urbanist 400 renders thinner than the reference body text */
+h1, h2, h3 { color: var(--mp-ink); line-height: 1.25; text-wrap: balance; }
+p { text-wrap: pretty; }
+
+/* Focus: always visible, never color-only (ink ring + offset). */
+:focus-visible { outline: 2px solid var(--mp-ink); outline-offset: 3px; border-radius: 4px; }
+
 .skip-link { position: absolute; left: -9999px; }
-.skip-link:focus { left: 1rem; top: 1rem; z-index: 50; background: var(--mp-surface); padding: 0.5rem 1rem; }
+.skip-link:focus { left: 1rem; top: 1rem; z-index: 50; background: var(--mp-paper); padding: 0.5rem 1rem; border: var(--mp-stamp-border); border-radius: var(--mp-radius-control); }
+
+/* ---------- The stamp ---------- */
+@layer components {
+  .stamp {
+    border: var(--mp-stamp-border);
+    box-shadow: var(--mp-stamp-shadow);
+  }
+  .stamp-press { transition: transform 80ms ease-out, box-shadow 80ms ease-out; }
+  .stamp-press:active:not(:disabled) { transform: translateY(2px); box-shadow: var(--mp-stamp-shadow-pressed); }
+  .outline-ink { border: var(--mp-stamp-border); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .stamp-press { transition: none; }
+  .stamp-press:active:not(:disabled) { transform: none; }
+}
+
+/* Candidate-written text and stimuli preserve line breaks; never rendered as HTML. */
+.prose-plain { white-space: pre-wrap; overflow-wrap: anywhere; }
+.mono-log { font-family: ui-monospace, 'SFMono-Regular', Menlo, monospace; font-size: 0.8125rem; line-height: 1.6; white-space: pre-wrap; overflow-x: auto; }

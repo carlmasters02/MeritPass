@@ -1,0 +1,372 @@
+{
+  "_meta": {
+    "machineTranslated": true,
+    "model": "google/gemma-4-31b-it",
+    "source": "en",
+    "reviewed": false,
+    "generated": "2026-12-12",
+    "note": "Machine-translated with ai&; native review pending. Missing keys fall back to English."
+  },
+  "common": {
+    "appName": "MeritPass",
+    "tagline": "Năng lực vượt mọi rào cản.",
+    "skipToContent": "Chuyển đến nội dung chính",
+    "language": "Ngôn ngữ",
+    "signIn": "Đăng nhập",
+    "signUp": "Tạo tài khoản",
+    "signOut": "Đăng xuất",
+    "demoBadge": "Môi trường Demo — chỉ sử dụng dữ liệu giả lập",
+    "loading": "Đang tải…",
+    "submit": "Gửi",
+    "save": "Lưu"
+  },
+  "auth": {
+    "email": "Email",
+    "password": "Mật khẩu",
+    "passwordHint": "Ít nhất 10 ký tự.",
+    "accountType": "Loại tài khoản",
+    "student": "Sinh viên",
+    "employer": "Nhà tuyển dụng",
+    "signUpTitle": "Tạo tài khoản của bạn",
+    "signInTitle": "Đăng nhập",
+    "checkEmail": "Vui lòng kiểm tra email để xác nhận tài khoản, sau đó đăng nhập.",
+    "noAccount": "Bạn chưa có tài khoản?",
+    "haveAccount": "Bạn đã có tài khoản?",
+    "accountTypeLocked": "Loại tài khoản không thể thay đổi sau này."
+  },
+  "shell": {
+    "primaryNav": "Chính",
+    "navOpportunities": "Cơ hội",
+    "navApplications": "Đơn ứng tuyển",
+    "navName": "Tên của tôi",
+    "navUsage": "Sử dụng AI",
+    "navDatasets": "Bộ dữ liệu",
+    "navDemo": "Demo",
+    "navHome": "Trang chủ",
+    "signOut": "Đăng xuất",
+    "signIn": "Đăng nhập",
+    "openApp": "Mở MeritPass",
+    "workspace": "Không gian làm việc",
+    "demo": "Demo · dữ liệu tổng hợp",
+    "newOpportunity": "Cơ hội mới",
+    "navDashboard": "Bảng điều khiển",
+    "navApplicants": "Ứng viên",
+    "navAssessments": "Đánh giá",
+    "navCompany": "Hồ sơ công ty",
+    "search": "Tìm kiếm",
+    "searchPlaceholder": "Tìm kiếm cơ hội hoặc ứng viên",
+    "language": "Ngôn ngữ"
+  },
+  "pub": {
+    "type": {
+      "internship": "Thực tập",
+      "new_graduate": "Sinh viên mới tốt nghiệp",
+      "full_time": "Toàn thời gian",
+      "part_time": "Bán thời gian",
+      "contract": "Hợp đồng"
+    },
+    "style": {
+      "onsite": "Tại văn phòng",
+      "hybrid": "Kết hợp (Hybrid)",
+      "remote": "Từ xa"
+    },
+    "showTitle": "Những gì bạn sẽ thể hiện",
+    "showBody": "Bạn sẽ hoàn thành các tác vụ công việc ngắn dựa trên vai trò này. Nhà tuyển dụng sẽ xem minh chứng cho từng năng lực, thay vì một điểm số duy nhất.",
+    "requirementsTitle": "Yêu cầu từ nhà tuyển dụng",
+    "required": "Yêu cầu",
+    "preferred": "Ưu tiên",
+    "assessmentTitle": "Bài đánh giá",
+    "minutes": "Khoảng {n} phút",
+    "tasks": "{n, plural, one {# tác vụ} other {# tác vụ}}",
+    "apply": "Ứng tuyển với MeritPass",
+    "haveAccount": "Tôi đã có tài khoản",
+    "employerView": "Bạn đang đăng nhập với tư cách nhà tuyển dụng. Ứng viên sẽ ứng tuyển từ trang này.",
+    "privacy": "Câu trả lời của bạn chỉ được gửi đến nhà tuyển dụng này và mọi kết quả đều được con người xem xét.",
+    "contentLanguage": "Nội dung đánh giá được viết bằng tiếng Anh và tiếng Nhật. Các tác vụ yêu cầu tiếng Nhật sẽ được đánh dấu."
+  },
+  "landing": {
+    "headline": "Hãy thể hiện năng lực của bạn, thay vì nơi bạn đến.",
+    "body": "MeritPass chuyển đổi mô tả công việc thành một bài đánh giá ngắn gọn và thực tế. Các nhà tuyển dụng tại Nhật Bản sẽ thấy minh chứng về năng lực thực sự, và mọi quyết định cuối cùng đều do con người đưa ra.",
+    "forStudents": "Tôi là sinh viên",
+    "forEmployers": "Tôi là nhà tuyển dụng",
+    "doors": "Chọn cách bạn sử dụng MeritPass",
+    "studentsBody": "Ứng tuyển thông qua liên kết của nhà tuyển dụng, giữ nguyên tên của bạn và thể hiện kỹ năng bằng ngôn ngữ của chính mình.",
+    "studentsCta": "Tạo tài khoản sinh viên",
+    "employersBody": "Dán mô tả công việc bạn đang sử dụng. Xem yêu cầu nào có thể vô tình loại bỏ những ứng viên tiềm năng và đánh giá năng lực thực tế thay thế.",
+    "employersCta": "Tạo tài khoản nhà tuyển dụng",
+    "stepN": "Bước {n}",
+    "how": {
+      "analyze": {
+        "title": "Kiểm tra yêu cầu dựa trên nhiệm vụ",
+        "body": "Mỗi yêu cầu được so sánh với những công việc thực tế. Các rào cản tiềm ẩn sẽ được gắn cờ và giải thích; nhà tuyển dụng sẽ là người quyết định."
+      },
+      "assess": {
+        "title": "Các bài tập thực tế, đặc thù cho công việc",
+        "body": "Các bài mẫu công việc ngắn cho mỗi năng lực được phê duyệt. Ngôn ngữ chỉ được yêu cầu khi công việc thực sự cần đến."
+      },
+      "evidence": {
+        "title": "Minh chứng, được xem xét bởi con người",
+        "body": "Kết quả hiển thị những gì mỗi ứng viên đã thể hiện, với lời văn của chính họ làm minh chứng. Không có điểm tổng kết, không có quyết định tự động."
+      }
+    },
+    "principle": "Những người có năng lực xứng đáng có cơ hội thể hiện khả năng của mình, và nhà tuyển dụng xứng đáng có những minh chứng đáng tin cậy về những khả năng đó."
+  },
+  "results": {
+    "title": "Kết quả của bạn",
+    "back": "Quay lại đơn ứng tuyển",
+    "notYetTitle": "Kết quả hiện chưa có sẵn",
+    "notYetBody": "Kết quả sẽ xuất hiện sau khi nhà tuyển dụng hoàn tất việc xem xét các minh chứng của bạn.",
+    "released": "Đã được nhà tuyển dụng xem xét vào ngày {date}",
+    "byCompetency": "Những gì bạn đã thể hiện",
+    "intro": "Mỗi năng lực được xem xét bởi một nhân sự tại công ty tuyển dụng. Không có điểm số tổng quát.",
+    "yourWords": "Minh chứng từ câu trả lời của bạn",
+    "choiceOnly": "Năng lực này được đánh giá thông qua các câu hỏi trắc nghiệm.",
+    "meaningTitle": "Ý nghĩa của các mức độ",
+    "meaning": {
+      "demonstrated": "Câu trả lời của bạn thể hiện rõ ràng năng lực này.",
+      "partially_demonstrated": "Câu trả lời của bạn thể hiện một phần năng lực này.",
+      "not_demonstrated": "Đánh giá này không cho thấy năng lực này. Tuy nhiên, bạn vẫn có thể thể hiện nó ở nơi khác, ví dụ như trong buổi phỏng vấn.",
+      "insufficient_evidence": "Không có đủ thông tin để đánh giá, ví dụ như do câu trả lời bị bỏ trống."
+    },
+    "limits": "Các mức độ này chỉ mô tả cho bài đánh giá ngắn này. Đây không phải là đánh giá về con người bạn.",
+    "requestOpen": "Đã yêu cầu xem xét lại",
+    "requestOpenBody": "Nhà tuyển dụng sẽ xem xét yêu cầu của bạn.",
+    "requestTitle": "Yêu cầu xem xét lại",
+    "requestBody": "Nếu bạn nghĩ có điều gì đó bị hiểu nhầm, hãy yêu cầu nhà tuyển dụng xem xét lại. Sẽ có người đọc lý do của bạn.",
+    "resolved": "Phản hồi từ nhà tuyển dụng",
+    "request": "Yêu cầu xem xét lại",
+    "reason": "Nội dung nào cần được xem xét lại?",
+    "reasonHint": "Ít nhất 10 ký tự. Bất kỳ ngôn ngữ nào.",
+    "send": "Gửi yêu cầu"
+  },
+  "levels": {
+    "demonstrated": "Đã thể hiện",
+    "partially_demonstrated": "Thể hiện một phần",
+    "not_demonstrated": "Chưa thể hiện",
+    "insufficient_evidence": "Không đủ minh chứng"
+  },
+  "player": {
+    "timeLeft": "Còn {m} phút",
+    "answered": "Đã trả lời {n} trên {total} câu",
+    "saving": "Đang lưu…",
+    "saved": "Đã lưu tất cả câu trả lời",
+    "saveError": "Không lưu được. Vui lòng kiểm tra kết nối; chúng tôi sẽ tiếp tục thử lại.",
+    "finish": "Hoàn tất và nộp bài",
+    "expiredTitle": "Hết giờ",
+    "expiredBody": "Các câu trả lời đã lưu của bạn đã được nộp. Bạn có thể tiếp tục với đơn ứng tuyển của mình.",
+    "confirmTitle": "Nộp câu trả lời của bạn?",
+    "confirmUnanswered": "{n, plural, one {# câu hỏi chưa được trả lời.} other {# câu hỏi chưa được trả lời.}} Bạn không thể thay đổi câu trả lời sau khi nộp.",
+    "confirmAll": "Tất cả câu hỏi đã được trả lời. Bạn không thể thay đổi câu trả lời sau khi nộp.",
+    "submitting": "Đang nộp…",
+    "submit": "Nộp câu trả lời",
+    "keepWorking": "Tiếp tục làm bài",
+    "section": "Phần {n}: {title}",
+    "material": {
+      "none": "Tài liệu",
+      "log": "Trích xuất nhật ký (log)",
+      "email": "Email",
+      "document": "Tài liệu",
+      "chat": "Chat",
+      "table": "Bảng"
+    },
+    "q": "Câu {n}",
+    "shows": "Hiển thị: {competency}",
+    "answerJa": "Trả lời bằng tiếng Nhật",
+    "selectAll": "Chọn tất cả các đáp án đúng",
+    "yourAnswer": "Câu trả lời của bạn",
+    "chars": "{n} / {max}",
+    "fiveMinutes": "Còn năm phút.",
+    "oneMinute": "Còn một phút."
+  },
+  "provenance": {
+    "ai": "AI",
+    "live": "Được tạo bởi ai&",
+    "mock": "Kết quả mô phỏng (nhà cung cấp thử nghiệm)",
+    "recorded": "Kết quả ai& đã ghi âm",
+    "template": "Mẫu"
+  },
+  "errors": {
+    "BAD_REQUEST": "Không thể đọc yêu cầu này.",
+    "UNAUTHENTICATED": "Vui lòng đăng nhập.",
+    "FORBIDDEN": "Bạn không có quyền truy cập vào nội dung này.",
+    "NOT_FOUND": "Không tìm thấy.",
+    "INVALID_STATE": "Hành động này hiện không khả dụng.",
+    "CONFLICT": "Nội dung này đã được thay đổi bởi người khác. Vui lòng tải lại và thử lại.",
+    "DEADLINE_PASSED": "Đã hết thời gian giới hạn.",
+    "ALREADY_EXISTS": "Nội dung này đã tồn tại.",
+    "VALIDATION_FAILED": "Một số trường cần được kiểm tra lại.",
+    "RATE_LIMITED": "Quá nhiều lần thử. Vui lòng đợi và thử lại sau.",
+    "AI_OUTPUT_INVALID": "AI đã trả về kết quả không sử dụng được. Vui lòng thử lại.",
+    "AI_UNAVAILABLE": "Dịch vụ AI tạm thời không khả dụng.",
+    "AI_BUDGET_EXCEEDED": "Đã hết hạn mức sử dụng AI cho ngày hôm nay.",
+    "INTERNAL": "Đã xảy ra lỗi. Vui lòng thử lại.",
+    "INVALID_CREDENTIALS": "Email hoặc mật khẩu không chính xác, hoặc email chưa được xác nhận."
+  },
+  "student": {
+    "optional": "Không bắt buộc",
+    "save": "Lưu",
+    "saved": "Đã lưu",
+    "status": {
+      "draft": "Đang thực hiện"
+    },
+    "dash": {
+      "title": "Đơn ứng tuyển của bạn",
+      "subtitle": "Ứng tuyển thông qua liên kết của nhà tuyển dụng. Tiến trình của bạn sẽ được lưu lại.",
+      "nameTitle": "Thêm tên của bạn một lần duy nhất",
+      "nameBody": "Tên pháp lý của bạn sẽ được giữ nguyên chính xác như bạn viết. Bạn cũng có thể phê duyệt các định dạng phù hợp với hệ thống ứng tuyển của Nhật Bản.",
+      "nameCta": "Thêm tên của tôi",
+      "emptyTitle": "Chưa có đơn ứng tuyển nào",
+      "emptyBody": "Khi nhà tuyển dụng chia sẻ liên kết MeritPass, hãy mở liên kết đó để xem vị trí công việc và ứng tuyển.",
+      "submittedOn": "Đã nộp ngày {date}",
+      "started": "Đã bắt đầu ngày {date}",
+      "resultsReady": "Đã có kết quả",
+      "inReview": "Đang được xem xét",
+      "next": {
+        "continue": "Tiếp tục",
+        "continueAssessment": "Tiếp tục bài đánh giá",
+        "results": "Xem kết quả",
+        "view": "Xem"
+      }
+    },
+    "hub": {
+      "back": "Quay lại",
+      "submittedTitle": "Đơn ứng tuyển đã được nộp",
+      "submittedAt": "Đã nộp ngày {date}",
+      "next": {
+        "scored": {
+          "title": "Câu trả lời của bạn đã được chấm điểm",
+          "body": "Các câu trả lời trắc nghiệm được chấm tự động; các câu trả lời tự luận được chấm hai lần dựa trên tiêu chí đánh giá."
+        },
+        "human": {
+          "title": "Con người sẽ xem xét minh chứng",
+          "body": "Nhà tuyển dụng sẽ xem xét từng năng lực và mọi điểm số bị đánh dấu trước khi đưa ra quyết định."
+        },
+        "results": {
+          "title": "Bạn xem kết quả của mình",
+          "body": "Kết quả sẽ xuất hiện tại đây ngay sau khi quá trình xem xét hoàn tất."
+        }
+      },
+      "seeResults": "Xem kết quả của bạn",
+      "waiting": "Nhà tuyển dụng vẫn chưa hoàn tất việc xem xét. Bạn không cần phải làm gì thêm.",
+      "step": {
+        "name": "Tên của bạn",
+        "about": "Về bạn",
+        "assessment": "Đánh giá",
+        "submit": "Đồng ý và nộp đơn"
+      },
+      "legalName": "Tên pháp lý",
+      "editName": "Chỉnh sửa",
+      "nameBody": "Thêm tên pháp lý của bạn chính xác như trên giấy tờ. Tên sẽ không bị thay đổi hoặc viết tắt.",
+      "addName": "Thêm tên của tôi",
+      "motivation": "Tại sao bạn quan tâm đến vị trí này?",
+      "motivationHint": "Một vài câu bằng bất kỳ ngôn ngữ nào. Tối đa 1.000 ký tự.",
+      "minutes": "{n} phút",
+      "extra": "(+{pct}% thời gian thêm)",
+      "assessmentDone": "Đã nộp bài đánh giá",
+      "continueAssessment": "Tiếp tục bài đánh giá",
+      "start": "Bắt đầu bài đánh giá",
+      "startNote": "Đồng hồ bấm giờ sẽ bắt đầu khi bạn nhấn bắt đầu. Câu trả lời của bạn sẽ được lưu tự động.",
+      "consentIntro": "Vui lòng đọc và đồng ý với các điều khoản sau trước khi nộp đơn.",
+      "submit": "Nộp đơn ứng tuyển",
+      "fairTitle": "Cách bài đánh giá này đối xử với bạn",
+      "fair": {
+        "noCamera": "Không dùng camera, micro hoặc theo dõi màn hình.",
+        "humans": "Con người xem xét mọi kết quả. AI không bao giờ đưa ra quyết định cuối cùng.",
+        "language": "Tiếng Nhật chỉ bắt buộc đối với các tác vụ được đánh dấu là cần thiết.",
+        "review": "Bạn có thể yêu cầu một người khác xem xét lại kết quả của mình."
+      }
+    },
+    "consent": {
+      "terms": {
+        "label": "Tôi đồng ý với Điều khoản sử dụng",
+        "hint": "Phiên bản 2026-12."
+      },
+      "privacy": {
+        "label": "Tôi đồng ý với Chính sách bảo mật",
+        "hint": "Dữ liệu của bạn được lưu trữ tại các dịch vụ đặt tại Nhật Bản, ngoại trừ bước AI được mô tả bên dưới."
+      },
+      "share_with_employer": {
+        "label": "Chia sẻ đơn ứng tuyển của tôi với nhà tuyển dụng này",
+        "hint": "Tên, hồ sơ và câu trả lời của bạn chỉ được gửi đến nhà tuyển dụng này."
+      },
+      "ai_assisted_evaluation": {
+        "label": "Cho phép AI hỗ trợ chấm điểm các câu trả lời tự luận",
+        "hint": "Một dịch vụ AI sẽ đề xuất điểm số dựa trên tiêu chí; sau đó con người sẽ xem xét lại. Thông tin liên hệ sẽ được xóa trước khi gửi."
+      }
+    },
+    "id": {
+      "title": "Tên của bạn",
+      "subtitle": "Tên pháp lý của bạn được lưu chính xác như bạn viết. Các định dạng khác là riêng biệt và chỉ được sử dụng nếu bạn phê duyệt.",
+      "legalTitle": "Tên pháp lý",
+      "legalLabel": "Tên pháp lý, như được viết trên giấy tờ của bạn",
+      "legalHint": "Chúng tôi chấp nhận mọi loại chữ viết. Chúng tôi không bao giờ thay đổi, viết tắt hoặc dịch tên của bạn.",
+      "preferred": "Tên thường gọi",
+      "preferredHint": "Tên mà mọi người thường gọi bạn.",
+      "mononym": "Bạn chỉ có một tên. Điều này được hỗ trợ đầy đủ; chúng tôi sẽ không tự ý thêm phần tên còn thiếu.",
+      "formsTitle": "Định dạng cho các hệ thống Nhật Bản",
+      "formsBody": "Một số biểu mẫu Nhật Bản chỉ chấp nhận một số ký tự nhất định. Các định dạng này được tạo từ tên của bạn theo các quy tắc cố định. Hãy phê duyệt những định dạng bạn thấy thoải mái khi sử dụng.",
+      "needsInput": "Tên của bạn sử dụng hệ chữ viết không thể chuyển đổi theo quy tắc. Hãy tự nhập định dạng nếu hệ thống yêu cầu.",
+      "kind": {
+        "nfc": "Mã hóa tiêu chuẩn",
+        "fullwidth": "Chiều rộng đầy đủ (Full-width)",
+        "halfwidth": "Chiều rộng một nửa (Half-width)",
+        "ascii_folded": "Chỉ chữ cái Latinh",
+        "katakana": "Cách đọc Katakana",
+        "hiragana": "Cách đọc Hiragana",
+        "custom": "Định dạng khác",
+        "legal_name": "Tên pháp lý",
+        "ascii_folded_upper": "Chữ Latinh viết hoa"
+      },
+      "explain": {
+        "nfc": "Hiển thị giống nhau; được lưu bằng mã hóa tiêu chuẩn mà nhiều hệ thống yêu cầu.",
+        "fullwidth": "Các ký tự rộng được sử dụng trong nhiều biểu mẫu Nhật Bản.",
+        "halfwidth": "Các ký tự hẹp.",
+        "ascii_folded": "{n, plural, =0 {Dấu câu đã được chuẩn hóa.} one {# dấu nhấn đã được loại bỏ.} other {# dấu nhấn đã được loại bỏ.}}"
+      },
+      "kanaTitle": "Cách đọc Katakana",
+      "kanaLabel": "Tên bạn phát âm như thế nào, bằng chữ katakana",
+      "kanaHint": "Chữ Hiragana sẽ được chuyển đổi tự động. Ngăn cách các phần bằng dấu cách hoặc dấu ・.",
+      "kanaInvalid": "Chỉ sử dụng katakana, hiragana, ・ hoặc ー.",
+      "kanaConverted": "Sẽ được lưu là {value}",
+      "suggestTitle": "Bạn không chắc cách viết?",
+      "suggest": "Gợi ý cách đọc",
+      "suggestNote": "Các gợi ý có thể sai. Chỉ chọn nếu nó khớp với cách bạn phát âm tên mình.",
+      "suggestSaveFirst": "Hãy lưu tên pháp lý trước để nhận gợi ý.",
+      "suggestFailed": "Hiện không có gợi ý nào. Bạn có thể tự nhập cách đọc của mình.",
+      "aiSuggested": "AI gợi ý (có thể sai)",
+      "save": "Lưu",
+      "saveContinue": "Lưu và tiếp tục",
+      "compatTitle": "Kiểm tra tính tương thích",
+      "compatBody": "Mô phỏng các ràng buộc phổ biến trong biểu mẫu Nhật Bản, chỉ sử dụng các định dạng bạn đã phê duyệt.",
+      "compatEmpty": "Nhập tên pháp lý của bạn để kiểm tra.",
+      "fitsWith": "Phù hợp với {kind} của bạn: {value}",
+      "doesNotFit": "Hiện chưa có định dạng nào bạn phê duyệt phù hợp.",
+      "compatDisclaimer": "Đây là các mô phỏng. Chúng tôi không đảm bảo mọi hệ thống cụ thể đều chấp nhận định dạng này; hãy xác nhận với nhà tuyển dụng nếu không chắc chắn.",
+      "employerSees": "Nhà tuyển dụng sẽ thấy gì",
+      "preset": {
+        "fw_katakana_20_split": "Katakana toàn chiều rộng, họ và tên, mỗi phần ≤ 20 ký tự",
+        "hw_upper_latin_30": "Chữ Latinh viết hoa, ≤ 30 ký tự",
+        "sjis_any_30": "Ký tự Shift_JIS, ≤ 30 ký tự",
+        "latin_split_required": "Chữ Latinh, yêu cầu phải có họ và tên"
+      },
+      "note": {
+        "mononym_split_workarounds_confirm_with_employer": "Đối với tên đơn, một số hệ thống chấp nhận nhập vào trường họ. Vui lòng xác nhận với nhà tuyển dụng.",
+        "needs_approved_katakana_reading": "Hãy thêm và phê duyệt cách đọc katakana.",
+        "needs_approved_ascii_representation": "Hãy phê duyệt định dạng chữ Latinh.",
+        "shorter_form_may_be_needed_confirm_with_employer": "Có thể cần một định dạng ngắn hơn. Vui lòng xác nhận với nhà tuyển dụng."
+      },
+      "err": {
+        "empty": "Vui lòng nhập tên pháp lý của bạn.",
+        "too_long": "Sử dụng tối đa 200 ký tự.",
+        "control_character": "Ký tự tại vị trí {position} là ký tự điều khiển ẩn.",
+        "unassigned": "Ký tự tại vị trí {position} không phải là ký tự hợp lệ.",
+        "private_use": "Ký tự tại vị trí {position} là ký hiệu sử dụng riêng.",
+        "char_not_allowed": "Ký tự tại vị trí {position} ({char}) không được phép sử dụng trong tên."
+      },
+      "warn": {
+        "contains_digits": "Tên của bạn có chứa chữ số. Điều này được cho phép; vui lòng kiểm tra xem đã chính xác chưa.",
+        "not_nfc": "Tên của bạn sử dụng mã hóa không phổ biến. Một định dạng tiêu chuẩn được đề xuất bên dưới."
+      }
+    }
+  }
+}

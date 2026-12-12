@@ -24,3 +24,5 @@ export const OrganizationCreateInput = z
   })
   .strict();
 export type OrganizationCreateInput = z.infer<typeof OrganizationCreateInput>;
+
+export const UpdateMeInput = z.object({ uiLocale: z.enum(['en', 'ja']) }).strict();

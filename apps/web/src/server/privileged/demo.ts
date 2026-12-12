@@ -24,11 +24,11 @@ export async function runDemoReset(actor: string | 'system', password: string, a
     seedVersion: SEED_VERSION,
     users: [
       { key: 'sato', id: ID(1), email: 'sato.haruka@asanoha.example.jp', type: 'employer', displayName: 'Sato Haruka', locale: 'ja' },
-      { key: 'kitanoumi', id: ID(2), email: 'hr@kitanoumi.example.jp', type: 'employer', displayName: 'Kitanoumi HR' },
+      { key: 'kitanoumi', id: ID(2), email: 'hr@kitanoumi.example.jp', type: 'employer', displayName: 'Kitanoumi HR', locale: 'ja' },
       { key: 'anh', id: ID(11), email: 'anh@students.example.jp', type: 'student', displayName: 'Anh' },
       { key: 'kalinda', id: ID(12), email: 'kalinda@students.example.jp', type: 'student', displayName: 'Kalinda' },
       { key: 'maria', id: ID(13), email: 'maria@students.example.jp', type: 'student', displayName: 'María José' },
-      { key: 'admin', id: ID(99), email: 'admin@meritpass.example.jp', type: 'admin', displayName: 'Demo admin' },
+      { key: 'admin', id: ID(99), email: 'admin@meritpass.example.jp', type: 'admin', displayName: 'Demo admin', locale: 'ja' },
     ],
     orgs: [
       { key: 'asanoha', owner: 'sato', name: 'Asanoha Cyber Co., Ltd.', nameJa: '麻の葉サイバー株式会社', website: 'https://asanoha.example.jp', industry: 'Security services', sizeBand: '50-249', description: 'Fictional security services company (demo).' },
@@ -37,7 +37,7 @@ export async function runDemoReset(actor: string | 'system', password: string, a
     opportunities: [
       { key: 'asanoha-live', org: 'asanoha', title: 'Security Operations Intern', employmentType: 'internship', roleFamily: 'security_ops', locationText: 'Tokyo (Shibuya)', workStyle: 'hybrid', compensationText: '¥1,500 / hour', descriptionRaw: ASANOHA_JD },
       { key: 'asanoha-prebuilt', org: 'asanoha', title: 'Security Operations Intern — Spring intake', employmentType: 'internship', roleFamily: 'security_ops', locationText: 'Tokyo (Shibuya)', workStyle: 'hybrid', compensationText: '¥1,500 / hour', descriptionRaw: ASANOHA_JD,
-        analysis: ASANOHA_ANALYSIS, decisions: [{ ord: 3, decision: 'assess_instead' }], approve: true,
+        analysis: ASANOHA_ANALYSIS, decisions: [{ ord: 3, decision: 'assess_instead' }, { ord: 7, decision: 'remove', note: 'We accept résumés in English or Japanese; Japanese is assessed in the runbook tasks.' }], approve: true,
         assessment: asanohaAssessment(), timeLimit: 35, publish: true, shareCodeHash: hashShareCode(prebuiltCode), shareCodeHint: prebuiltCode.slice(-4) },
       { key: 'kitanoumi-support', org: 'kitanoumi', title: 'Customer Support Associate', employmentType: 'full_time', roleFamily: 'customer_support', locationText: 'Osaka', workStyle: 'onsite', descriptionRaw: KITANOUMI_JD,
         analysis: KITANOUMI_ANALYSIS, approve: true },

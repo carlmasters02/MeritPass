@@ -8,6 +8,8 @@ const LANGUAGE_GATES: [string, RegExp][] = [
   ['bjt', /\bBJT\b|ビジネス日本語能力テスト/gi],
   ['native_japanese', /native(?:-level)?\s+(?:level\s+)?japanese|japanese\s+native|ネイティブ|母語/gi],
   ['toeic', /TOEIC\s*\d{3}|TOEIC/gi],
+  // Design brief: "Japanese-only application" barriers (application documents or process only in Japanese).
+  ['japanese_only_application', /(?:apply|applications?|résumés?|resumes?|CVs?|documents?)\s+(?:must be\s+)?(?:submitted\s+)?(?:written\s+)?(?:in|only in)\s+Japanese(?:\s+only)?|Japanese[- ]only\s+(?:application|applicants|résumé|resume)|日本語のみ(?:で|の)?(?:応募|受付|履歴書)?|履歴書[^。\n]{0,12}日本語|日本語[^。\n]{0,8}履歴書/gi],
 ];
 
 const FAIR_RECRUITMENT: [string, RegExp][] = [

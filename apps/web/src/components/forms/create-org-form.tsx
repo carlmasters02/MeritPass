@@ -4,6 +4,7 @@ import { useTranslations } from 'next-intl';
 import { useRouter } from '@/i18n/navigation';
 import { apiPost } from '@/lib/api';
 import { Field, FormError } from './field';
+import { Button } from '@/components/ui/primitives';
 
 export function CreateOrgForm() {
   const t = useTranslations('org');
@@ -21,12 +22,12 @@ export function CreateOrgForm() {
     if (r.ok) { router.push('/employer'); router.refresh(); } else setError(te(r.code as never));
   }
   return (
-    <form onSubmit={onSubmit} className="max-w-md space-y-4" noValidate>
+    <form onSubmit={onSubmit} className="space-y-5" noValidate>
       <FormError message={error} />
       <Field id="name" name="name" required maxLength={160} label={t('name')} />
       <Field id="nameJa" name="nameJa" maxLength={160} label={t('nameJa')} />
       <Field id="website" name="website" type="url" label={t('website')} />
-      <button type="submit" disabled={pending} className="rounded-[var(--mp-radius-md)] bg-primary px-4 py-2 text-white hover:bg-primary-hover disabled:opacity-60">{t('create')}</button>
+      <Button type="submit" variant="primary" className="w-full" disabled={pending}>{t('create')}</Button>
     </form>
   );
 }

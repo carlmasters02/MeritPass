@@ -1,26 +1,57 @@
-/* Design tokens (§12.2). Provisional: the founder's UI reference may restyle — keep components on tokens only. */
+/* MeritPass design tokens — derived from the design team's reference screen (2026-12-13).
+   Values were read from a screenshot at an assumed ×0.59 capture scale (1440px design); see docs/design-system.md.
+   Components use these tokens only (no raw hex in components). Contrast pairs are measured in docs/design-system.md. */
 :root {
-  --mp-ink-900: #0b1f3a;
-  --mp-ink-700: #1c3557;
-  --mp-text: #3a4657;
-  --mp-text-muted: #5a6676;
-  --mp-text-disabled: #7a8595;
-  --mp-border: #d6dce3;
-  --mp-border-strong: #7f8a9b;
-  --mp-bg: #f6f7f9;
-  --mp-surface: #ffffff;
-  --mp-teal-700: #0b6b65;
-  --mp-teal-600: #0e7c74;
-  --mp-teal-50: #e7f3f1;
-  --mp-success: #17663f;
-  --mp-warning: #8a4b08;
-  --mp-warning-50: #fdf3e3;
-  --mp-danger: #a8241c;
-  --mp-info: #1f56a3;
-  --mp-radius-sm: 4px;
-  --mp-radius-md: 6px;
-  --mp-radius-lg: 8px;
-  --mp-shadow-1: 0 1px 2px rgba(11, 31, 58, 0.06);
-  --mp-font-sans: 'IBM Plex Sans', 'IBM Plex Sans JP', 'Hiragino Sans', 'Yu Gothic UI', 'Noto Sans JP', system-ui, sans-serif;
-  --mp-font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+  /* Surfaces */
+  --mp-paper: #ffffff;            /* cards, app shell */
+  --mp-canvas: #f7f6fb;           /* reference panels and sidebar */
+  --mp-line: #e7e6f2;             /* hairline dividers inside cards */
+  --mp-line-strong: #bcbad8;      /* input borders (reference tab border) */
+
+  /* Ink and text */
+  --mp-ink: #1b1a2e;              /* headings, stamp outlines (violet-black, from primary) */
+  --mp-text: #3a394b;             /* body (reference #464647, cooled) */
+  --mp-muted: #5b5a6e;            /* labels and meta (reference #6d6d6d, cooled; 6.2:1 on canvas) */
+
+  /* Primary */
+  --mp-primary: #6462f1;          /* reference periwinkle: primary actions, data bars */
+  --mp-primary-strong: #4f4ce0;   /* primary as small text and links (6.1:1) */
+  --mp-primary-tint: #cecded;     /* selected nav / tab fill (always paired with an ink outline) */
+  --mp-primary-wash: #eeedfb;     /* hover fill */
+  --mp-on-primary: #ffffff;       /* 4.6:1 on primary */
+
+  /* Signals (pastel tint + readable ink; never color alone — always icon or text) */
+  --mp-positive-tint: #ddfcdb;
+  --mp-positive-ink: #1e6b2e;
+  --mp-caution-tint: #fffac0;
+  --mp-caution-ink: #7a5b00;
+  --mp-attention-tint: #fabacd;
+  --mp-attention-wash: #fde7ee;
+  --mp-attention-ink: #8e1f45;
+
+  /* Shape: hierarchy by radius (panel > card > control) */
+  --mp-radius-control: 10px;
+  --mp-radius-card: 14px;
+  --mp-radius-panel: 20px;
+  --mp-radius-pill: 999px;
+
+  /* The stamp (判子): ink outline + hard offset shadow. Reserved for primary actions, selection and decisions. */
+  --mp-stamp-border: 1.5px solid var(--mp-ink);
+  --mp-stamp-shadow: 0 3px 0 0 var(--mp-ink);
+  --mp-stamp-shadow-pressed: 0 1px 0 0 var(--mp-ink);
+
+  /* Type */
+  --mp-font-latin: var(--font-urbanist), 'Urbanist', system-ui, sans-serif;
+  --mp-font-ja: var(--font-zen-kaku), 'Zen Kaku Gothic New', 'Hiragino Sans', 'Yu Gothic UI', 'Noto Sans JP', sans-serif;
+  --mp-text-xs: 0.8125rem;   /* 13px labels */
+  --mp-text-sm: 0.875rem;    /* 14px meta */
+  --mp-text-base: 0.9375rem; /* 15px body */
+  --mp-text-md: 1.0625rem;   /* 17px card titles */
+  --mp-text-lg: 1.25rem;     /* 20px section titles */
+  --mp-text-xl: 1.75rem;     /* 28px page titles (reference "Conclusions") */
+  --mp-text-2xl: 2.5rem;     /* 40px public page headline */
+
+  /* Layout */
+  --mp-sidebar-width: 11rem;   /* reference ≈181px at design scale */
+  --mp-content-max: 80rem;
 }

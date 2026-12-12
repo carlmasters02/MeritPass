@@ -13,10 +13,31 @@
     "save": "保存"
   },
   "landing": {
-    "headline": "出身ではなく、できることを示そう。",
-    "body": "MeritPassは、日本の企業が留学生を実際の業務スキルで評価できるよう支援します。すべての結果は人が確認します。",
+    "headline": "出身ではなく、できることを示す。",
+    "body": "MeritPassは求人票を短く実践的な評価に変換します。日本の企業は実際の能力の根拠を確認でき、判断は常に人が行います。",
     "forStudents": "学生の方",
-    "forEmployers": "企業の方"
+    "forEmployers": "企業の方",
+    "doors": "MeritPassの使い方を選択",
+    "studentsBody": "企業のリンクから応募し、氏名は書かれたとおりに保ち、自分の言葉でスキルを示せます。",
+    "studentsCta": "学生アカウントを作成",
+    "employersBody": "お使いの求人票を貼り付けてください。能力のある人材を不要に除外しうる要件を確認し、能力そのものを評価できます。",
+    "employersCta": "企業アカウントを作成",
+    "stepN": "ステップ{n}",
+    "how": {
+      "analyze": {
+        "title": "要件を業務内容と照合",
+        "body": "各要件を業務内容と比較し、障壁となりうる要件にフラグと説明を付けます。判断は企業が行います。"
+      },
+      "assess": {
+        "title": "職務に即した実践課題",
+        "body": "承認された能力ごとの短い実務課題。言語は業務に必要な場合のみ求めます。"
+      },
+      "evidence": {
+        "title": "人が確認する根拠",
+        "body": "結果は各応募者が示した能力を、本人の言葉を根拠として表示します。総合点も自動判断もありません。"
+      }
+    },
+    "principle": "能力のある人には能力を示す機会があり、企業にはその能力の確かな根拠が届くべきです。"
   },
   "auth": {
     "email": "メールアドレス",
@@ -25,8 +46,8 @@
     "accountType": "アカウントの種類",
     "student": "学生",
     "employer": "企業",
-    "signUpTitle": "MeritPassアカウントを作成",
-    "signInTitle": "MeritPassにログイン",
+    "signUpTitle": "アカウントを作成",
+    "signInTitle": "ログイン",
     "checkEmail": "確認メールを送信しました。メールのリンクで確認後、ログインしてください。",
     "noAccount": "アカウントをお持ちでない方",
     "haveAccount": "すでにアカウントをお持ちの方",
@@ -63,5 +84,835 @@
     "AI_BUDGET_EXCEEDED": "本日のAI利用上限に達しました。",
     "INTERNAL": "エラーが発生しました。もう一度お試しください。",
     "INVALID_CREDENTIALS": "メールアドレスまたはパスワードが正しくないか、メールが未確認です。"
+  },
+  "shell": {
+    "primaryNav": "メイン",
+    "navOpportunities": "募集",
+    "navApplications": "応募",
+    "navName": "氏名",
+    "navUsage": "AI利用状況",
+    "navDatasets": "データセット",
+    "navDemo": "デモ",
+    "navHome": "ホーム",
+    "signOut": "ログアウト",
+    "signIn": "ログイン",
+    "openApp": "MeritPassを開く",
+    "workspace": "ワークスペース",
+    "demo": "デモ・合成データ",
+    "newOpportunity": "新しい募集",
+    "navDashboard": "ダッシュボード",
+    "navApplicants": "応募者",
+    "navAssessments": "評価",
+    "navCompany": "会社情報",
+    "search": "検索",
+    "searchPlaceholder": "募集または応募者を検索",
+    "language": "言語"
+  },
+  "levels": {
+    "demonstrated": "発揮できている",
+    "partially_demonstrated": "一部発揮",
+    "not_demonstrated": "確認できず",
+    "insufficient_evidence": "根拠不足"
+  },
+  "flags": {
+    "scorer_disagreement": "AI採点が一致しない",
+    "quote_unverified": "引用が回答内に見つからない",
+    "possible_injection": "採点者への指示の可能性",
+    "language_policy_mismatch": "指定外の言語で回答",
+    "ai_unavailable": "AI採点を実行できず",
+    "blank_responses": "未回答あり",
+    "override_present": "担当者が調整",
+    "student_review_request": "応募者から再確認の依頼"
+  },
+  "provenance": {
+    "ai": "AI",
+    "live": "ai&で生成",
+    "mock": "シミュレーション出力（テスト用）",
+    "recorded": "記録済みのai&出力",
+    "template": "テンプレート"
+  },
+  "review": {
+    "title": "根拠の確認",
+    "back": "応募者一覧へ戻る",
+    "role": "職種",
+    "submitted": "提出日",
+    "evidence": "コンピテンシー別の根拠",
+    "progress": "確認の進捗",
+    "reviewedOf": "{total}件中{n}件のコンピテンシーを確認済み",
+    "flagsOpen": "要対応のフラグ付き採点：{n}件",
+    "flagsResolved": "フラグ付き採点はすべて対応済み",
+    "statusLabel": "ステータス",
+    "reviewDone": "担当者による確認が完了",
+    "reviewNotDone": "担当者による確認は未完了",
+    "answers": "回答",
+    "translationNote": "翻訳メモ",
+    "selected": "選択",
+    "key": "正答",
+    "blank": "回答はありません。",
+    "answerNav": "設問ごとの回答",
+    "itemShort": "Q{n}",
+    "assesses": "評価対象",
+    "answered": "回答済み",
+    "competencies": "コンピテンシー",
+    "accommodation": "延長時間",
+    "none": "なし",
+    "attempt": "提出",
+    "expired": "時間切れ",
+    "onTime": "時間内",
+    "reviewArea": "確認",
+    "tab": {
+      "evidence": "根拠",
+      "candidate": "応募者"
+    },
+    "byCompetency": "コンピテンシー別の根拠",
+    "needsReview": "確認が必要な点",
+    "confidence": {
+      "high": "信頼度：高",
+      "medium": "信頼度：中",
+      "low": "信頼度：低"
+    },
+    "optional": "歓迎",
+    "reviewedLabel": "確認済み",
+    "toReview": "未確認",
+    "yourReview": "あなたの確認",
+    "limitations": "レベルはこの評価の回答に基づく根拠の要約です。総合点はありません。順位付けではなく、面接の準備にご活用ください。",
+    "legalName": "氏名（応募者の入力どおり）",
+    "preferredName": "呼ばれたい名前",
+    "rep": {
+      "nfc": "正規化表記",
+      "fullwidth": "全角表記",
+      "halfwidth": "半角表記",
+      "ascii_folded": "ローマ字表記",
+      "katakana": "カタカナ読み（本人承認済み）",
+      "hiragana": "ひらがな読み",
+      "custom": "その他の表記"
+    },
+    "headline": "自己紹介",
+    "motivation": "志望動機",
+    "reviewRequest": "応募者からの再確認依頼",
+    "choiceScore": "選択式の回答",
+    "pointsOf": "{max}点中{n}点",
+    "levelOf": "レベル {n}／{max}",
+    "twoPasses": "独立した2回のAI採点：{a} と {b}",
+    "adjustedFrom": "レベル{n}から調整",
+    "aiRationale": "AIによる理由",
+    "confirmed": "確認済み",
+    "confirmLevel": "このレベルを確定",
+    "adjustLevel": "レベルを調整",
+    "confirmReason": "確定する理由",
+    "reason": {
+      "evidence_supports_level": "根拠がこのレベルを裏付けている",
+      "flag_not_material": "フラグはレベルに影響しない",
+      "other": "その他（説明）"
+    },
+    "note": "メモ",
+    "optionalField": "任意",
+    "confirmThis": "レベルを確定",
+    "newLevel": "新しいレベル",
+    "adjustReason": "調整の理由",
+    "adjustHint": "10文字以上。応募者が再確認を依頼した場合に表示されます。",
+    "saveAdjustment": "調整を保存",
+    "outcome": {
+      "consistent_with_evidence": "レベルは根拠と一致している",
+      "adjusted": "このコンピテンシーの採点を調整した",
+      "evidence_insufficient": "判断するには根拠が足りない"
+    },
+    "adjustFirst": "先に採点を調整してください",
+    "saveReview": "確認を保存",
+    "updateReview": "確認を更新",
+    "decision": "判断",
+    "completeBody": "各コンピテンシーを確認し、フラグ付きの採点にすべて対応してください。その後、確認を完了します。完了後に応募者は結果を閲覧できます。",
+    "summary": "記録用のまとめ",
+    "attest": "各コンピテンシーの根拠を自分で確認しました。判断はAIではなく私が行います。",
+    "complete": "担当者の確認を完了",
+    "released": "結果が応募者に公開されました。次のステップを選んでください。",
+    "decide": {
+      "interview_invited": "面接に招待",
+      "info_requested": "追加情報を依頼",
+      "declined": "見送り"
+    },
+    "lockedNote": "担当者の確認を完了すると判断できるようになります。",
+    "backToReview": "確認中に戻す",
+    "evalPending": "評価を処理中です",
+    "evalFailed": "評価を完了できませんでした",
+    "evalPendingBody": "採点は通常1分以内に終わります。このページを再読み込みして確認してください。",
+    "status": {
+      "draft": "下書き",
+      "submitted": "提出済み",
+      "under_review": "確認中",
+      "info_requested": "追加情報を依頼中",
+      "interview_invited": "面接に招待済み",
+      "declined": "見送り",
+      "withdrawn": "辞退"
+    },
+    "recordingView": "根拠を開いたことを記録しています…"
+  },
+  "employer": {
+    "oppsTitle": "募集",
+    "subtitle": "お使いの求人票を、実務に即した評価に変換します。",
+    "create": "新しい募集",
+    "emptyTitle": "募集はまだありません",
+    "emptyBody": "お使いの求人票を貼り付けてください。MeritPassが各要件を業務内容と照らし合わせ、能力そのものの評価をお手伝いします。",
+    "startFirst": "最初の募集を作成",
+    "updated": "{date}に更新",
+    "applicants": "{n, plural, =0 {応募者なし} other {応募者 #名}}",
+    "status": {
+      "draft": "下書き",
+      "requirements_review": "要件の確認待ち",
+      "requirements_approved": "要件承認済み",
+      "assessment_draft": "評価の下書き",
+      "published": "公開中",
+      "closed": "終了"
+    },
+    "backToList": "募集一覧へ戻る",
+    "steps": {
+      "description": "求人票",
+      "requirements": "要件",
+      "assessment": "評価",
+      "share": "共有",
+      "applicants": "応募者"
+    },
+    "stepsLabel": "募集のステップ",
+    "yourDescription": "お使いの求人票",
+    "viewRequirements": "要件を見る",
+    "descriptionLocked": "要件を承認すると求人票は固定され、分析内容と応募者の評価内容が常に一致します。",
+    "analyze": "要件を分析",
+    "analyzeAgain": "もう一度分析"
+  },
+  "dash": {
+    "welcome": "おかえりなさい",
+    "welcomeName": "{name}さん、おかえりなさい",
+    "welcomeBody": "今日対応が必要な項目です。判断はすべてチームが行い、MeritPassは根拠を準備します。",
+    "qa": {
+      "create": "募集を作成",
+      "analyze": "分析を実行",
+      "review": "応募者を確認"
+    },
+    "attention": "対応が必要",
+    "att": {
+      "reviews": "確認待ちの応募者：{n}名",
+      "requirements": "判断待ちの要件分析：{n}件",
+      "requests": "再確認を依頼した応募者：{n}名",
+      "drafts": "未分析の求人票：{n}件"
+    },
+    "allClear": "現在、対応が必要な項目はありません。",
+    "active": "公開中の募集",
+    "seeAll": "すべて表示",
+    "noActive": "公開中の募集はまだありません。",
+    "recent": "最近の応募者",
+    "noApplicants": "まだ応募はありません。募集リンクを共有して始めましょう。",
+    "reviewed": "確認済み",
+    "readyToReview": "確認可能",
+    "scoring": "採点中",
+    "pendingReq": "判断待ちの要件",
+    "noPendingReq": "判断待ちの分析はありません。",
+    "drafts": "評価の下書き",
+    "noDrafts": "評価の下書きはありません。",
+    "updated": "{date}に更新",
+    "applicants": "{n, plural, =0 {応募者なし} other {応募者 #名}}"
+  },
+  "newOpp": {
+    "title": "新しい募集",
+    "back": "募集一覧へ戻る",
+    "subtitle": "お使いの求人票を貼り付けてください。採用チャネルは変わりません。",
+    "description": "求人票",
+    "descriptionHint": "そのまま貼り付けてください。分析は原文を引用するため、表現は変更しないでください。",
+    "requirements": "応募要件",
+    "requirementsHint": "求人票と別に記載している場合は、1行に1つずつ入力してください。",
+    "length": "{n}文字（200文字以上）",
+    "jobTitle": "職種名",
+    "employmentType": "雇用形態",
+    "type": {
+      "internship": "インターンシップ",
+      "new_graduate": "新卒",
+      "full_time": "正社員",
+      "part_time": "パートタイム",
+      "contract": "契約社員"
+    },
+    "roleFamily": "職種分類",
+    "roleFamilyHint": "分析で参照する確認済みの例を選ぶために使います。",
+    "family": {
+      "security_ops": "セキュリティ運用",
+      "software_dev": "ソフトウェア開発",
+      "data": "データ",
+      "customer_support": "カスタマーサポート",
+      "manufacturing_qa": "製造・品質管理",
+      "hospitality": "ホスピタリティ",
+      "general": "一般"
+    },
+    "department": "部署",
+    "location": "勤務地",
+    "optional": "任意",
+    "workStyle": "勤務形態",
+    "notSpecified": "指定なし",
+    "style": {
+      "onsite": "出社",
+      "hybrid": "ハイブリッド",
+      "remote": "リモート"
+    },
+    "compensation": "給与",
+    "saving": "保存中…",
+    "saveDraft": "下書き保存",
+    "analyzing": "分析を開始しています…",
+    "submit": "要件を分析",
+    "aiNote": "分析にはai&を使用します。本文中の連絡先は送信前に削除されます。"
+  },
+  "req": {
+    "noneTitle": "まだ分析されていません",
+    "noneBody": "分析を実行すると、各要件を業務内容と照らし合わせた結果を確認できます。",
+    "seeded": "デモ用の分析データ",
+    "analysisTitle": "AIによる分析",
+    "original": "元の求人票",
+    "originalHint": "色付きの文は求人票内の要件です。番号付きのものは確認が必要な要件です。",
+    "duties": "業務内容",
+    "flaggedTitle": "{n, plural, =0 {確認が必要な要件はありません} other {確認が必要な要件：#件}}",
+    "flaggedBody": "記載の業務より広い可能性がある要件や、直接評価できる能力の代替指標となっている可能性がある要件です。削除はされません。判断するのはあなたです。",
+    "noneFlagged": "判断が必要な要件はありません。分析を承認できます。",
+    "cat": {
+      "technical_skill": "技術スキル",
+      "communication": "コミュニケーション",
+      "language": "語学",
+      "certification": "資格",
+      "education": "学歴",
+      "experience": "経験",
+      "safety": "安全",
+      "regulatory": "法令",
+      "physical": "身体的条件",
+      "work_condition": "勤務条件",
+      "other": "その他"
+    },
+    "flag": {
+      "language_certificate_gate": "資格を条件にしている",
+      "native_level_language": "ネイティブレベルの言語",
+      "duty_mismatch": "業務より広い要件",
+      "possible_proxy_requirement": "能力の代替指標の可能性",
+      "vague_requirement": "あいまい",
+      "needs_clarification": "確認が必要",
+      "safety_critical": "安全に関わる",
+      "regulatory": "法令・免許",
+      "potential_fair_recruitment_risk": "公正採用の確認"
+    },
+    "systemRow": "求人票内でこの記載が検出されたため、MeritPassのルールにより追加されました。",
+    "why": "フラグの理由",
+    "method": "能力の評価方法の案",
+    "question": "検討事項",
+    "fairTitle": "公正採用に関する注記（固定ルール、AIではありません）",
+    "fairBody": "厚生労働省の公正な採用選考の考え方で、職務との関連が明確でない限り選考基準にしないよう求められている事項が含まれています。法的助言ではありません。",
+    "decisionLegend": "あなたの判断",
+    "decision": {
+      "assess_instead": {
+        "label": "能力を直接評価する",
+        "effect": "応募者には能力として表示し、評価で確認します。"
+      },
+      "keep_as_requirement": {
+        "label": "要件として残す",
+        "effect": "記載どおり応募者に表示します。"
+      },
+      "make_preferred": {
+        "label": "歓迎要件にする",
+        "effect": "必須ではなく歓迎要件として表示します。"
+      },
+      "remove": {
+        "label": "削除する",
+        "effect": "応募者には表示しません。"
+      }
+    },
+    "note": "メモ",
+    "noteRequired": "この判断にはメモが必要です。",
+    "optional": "任意",
+    "othersTitle": "その他の要件",
+    "decisionFor": "「{text}」の判断",
+    "competencies": "評価するコンピテンシー",
+    "competenciesBody": "評価で確認する能力です。あると望ましい程度のものは「必須」のチェックを外してください。",
+    "ctype": {
+      "technical": "技術",
+      "communication": "コミュニケーション",
+      "language": "語学",
+      "judgment": "判断力",
+      "domain": "業界知識"
+    },
+    "inLanguage": "{lang}で",
+    "essential": "必須",
+    "preferred": "歓迎",
+    "decidedOf": "確認が必要な要件{total}件中{n}件を判断済み",
+    "approving": "承認中…",
+    "approve": "要件を承認",
+    "approveNote": "承認はあなたの名前で記録されます。後で再分析しても、承認済みの版は記録に残ります。",
+    "approved": "要件を承認しました",
+    "toAssessment": "評価へ進む"
+  },
+  "asm": {
+    "lockedTitle": "先に要件を承認してください",
+    "lockedBody": "評価は承認したコンピテンシーから作成されます。",
+    "lastFailed": "前回の生成は完了しませんでした。再度お試しいただくか、テンプレートをご利用ください。",
+    "generateTitle": "評価を作成",
+    "generateBody": "承認された各コンピテンシーについて、正答と採点基準付きの短い業務課題を作成します。公開前にすべて確認できます。",
+    "promise": {
+      "practical": "雑学や性格ではなく、この職務に即した実務課題",
+      "language": "日本語の回答は、必要と判断した項目に限定",
+      "rubric": "記述式の回答には4段階の明確な採点基準",
+      "review": "公開前にどの設問も編集・削除が可能"
+    },
+    "starting": "開始しています…",
+    "generate": "AIで作成",
+    "useTemplate": "テンプレートを使う",
+    "templateNote": "テンプレートはセキュリティ運用向けの既成の評価で、「テンプレート」と表示されます。AIの出力ではありません。",
+    "draftTitle": "評価の下書き（{n}問）",
+    "minutes": "{n}分",
+    "section": "セクション{n}：{title}",
+    "stimulus": {
+      "none": "資料",
+      "log": "ログ抜粋",
+      "email": "メール",
+      "document": "文書",
+      "chat": "チャット",
+      "table": "表"
+    },
+    "type": {
+      "single_choice": "単一選択",
+      "multi_choice": "複数選択",
+      "short_text": "短答",
+      "long_text": "記述"
+    },
+    "answerInJa": "日本語で回答",
+    "correct": "正答",
+    "rubric": "採点基準（{n}項目）",
+    "level": "レベル{n}",
+    "editText": "文章を編集",
+    "remove": "削除",
+    "coverage": "コンピテンシーの網羅",
+    "preferred": "歓迎",
+    "items": "{n}問",
+    "noItems": "設問なし",
+    "uncoveredTitle": "設問のない必須コンピテンシーがあります",
+    "uncoveredBody": "公開前に、すべての必須コンピテンシーに1問以上の設問が必要です。",
+    "publish": "評価を公開",
+    "publishNote": "公開した評価は変更できないため、すべての応募者が同じ版を受験します。",
+    "published": "評価を公開しました",
+    "toShare": "共有へ進む",
+    "promptEn": "設問（英語）",
+    "promptJa": "設問（日本語）",
+    "saveText": "文章を保存",
+    "cancel": "キャンセル",
+    "publishedTitle": "評価（{n}問）"
+  },
+  "asmList": {
+    "title": "評価",
+    "subtitle": "各募集の評価の下書きと公開版です。",
+    "emptyTitle": "評価はまだありません",
+    "emptyBody": "募集の要件を承認すると評価を作成できます。",
+    "version": "第{n}版（{date}）",
+    "minutes": "{n}分",
+    "items": "{n}問",
+    "ai": "AIで作成",
+    "template": "テンプレート",
+    "status": {
+      "draft": "下書き",
+      "published": "公開中"
+    }
+  },
+  "share": {
+    "lockedTitle": "先に評価を公開してください",
+    "lockedBody": "評価を公開するとリンクを共有できます。",
+    "title": "自社のチャネルで共有",
+    "body": "リンクを作成し、採用ページ・求人サイト・大学のキャリアセンターなど、普段募集を掲載している場所に投稿してください。応募者がMeritPass上で募集を探す必要はありません。",
+    "newLink": "新しいリンク",
+    "copied": "コピーしました",
+    "copy": "リンクをコピー",
+    "onceNote": "完全なリンクは今だけ表示されます。保存されるのはその指紋（ハッシュ）のみです。",
+    "create": "リンクを作成",
+    "existing": "リンク",
+    "none": "リンクはまだありません。",
+    "endsWith": "末尾が…{hint}のリンク",
+    "created": "{date}に作成",
+    "revoked": "無効",
+    "revoke": "無効にする",
+    "channels": "リンクを変更する場合は、無効にしてから新しく作成してください。"
+  },
+  "applicants": {
+    "title": "応募者",
+    "subtitle": "各募集への応募者（新しい順）。",
+    "emptyTitle": "まだ応募はありません",
+    "emptyBody": "応募者が評価を提出すると、ここに表示されます。",
+    "order": "応募が届いた順に表示しています。順位付けはありません。",
+    "submitted": "{date}に提出",
+    "evidenceFor": "{name}さんの根拠",
+    "scoring": "採点中",
+    "reviewed": "確認済み",
+    "flags": "要対応のフラグ",
+    "notReviewed": "未確認",
+    "request": "再確認の依頼あり"
+  },
+  "ops": {
+    "failed": "AIの処理が完了しませんでした",
+    "error": {
+      "AI_OUTPUT_INVALID": "AIの結果が2回とも検証に通りませんでした。",
+      "AI_UNAVAILABLE": "AIサービスから応答がありませんでした。",
+      "AI_BUDGET_EXCEEDED": "本日のAI利用上限に達しました。",
+      "AI_AUTH": "AIサービスの認証に失敗しました。",
+      "TIMEOUT": "AIの処理に時間がかかりすぎました。",
+      "INTERNAL": "結果の保存中にエラーが発生しました。"
+    },
+    "analysis": {
+      "title": "要件を分析しています",
+      "body": "各要件を記載された業務内容と照らし合わせています。通常10〜30秒かかります。",
+      "stage": {
+        "queued": "待機中",
+        "validating": "読み取り・検証中",
+        "saving": "保存中",
+        "done": "完了"
+      }
+    },
+    "generation": {
+      "title": "評価を作成しています",
+      "body": "各コンピテンシーの業務課題・正答・採点基準を作成しています。通常30〜60秒かかります。",
+      "stage": {
+        "queued": "待機中",
+        "validating": "作成・検証中",
+        "saving": "保存中",
+        "done": "完了"
+      }
+    },
+    "mockNote": "テスト用のシミュレーション出力です（実際のAIではありません）。",
+    "liveNote": "実行中：ai&（{model}）"
+  },
+  "company": {
+    "title": "会社情報",
+    "subtitle": "応募者に表示される組織情報です。",
+    "name": "名称（英語）",
+    "nameJa": "名称（日本語）",
+    "website": "ウェブサイト",
+    "industry": "業種",
+    "size": "規模",
+    "employees": "従業員{band}名",
+    "members": "メンバー",
+    "readOnly": "会社情報の編集はハッカソン版以降に対応予定です。"
+  },
+  "search": {
+    "title": "検索",
+    "resultsFor": "「{q}」の検索結果",
+    "opportunities": "募集",
+    "applicants": "応募者",
+    "none": "該当なし"
+  },
+  "pub": {
+    "type": {
+      "internship": "インターンシップ",
+      "new_graduate": "新卒",
+      "full_time": "正社員",
+      "part_time": "パートタイム",
+      "contract": "契約社員"
+    },
+    "style": {
+      "onsite": "出社",
+      "hybrid": "ハイブリッド",
+      "remote": "リモート"
+    },
+    "showTitle": "示していただくこと",
+    "showBody": "この職務に基づく短い業務課題に取り組みます。企業は単一の点数ではなく、能力ごとの根拠を確認します。",
+    "requirementsTitle": "企業からの応募要件",
+    "required": "必須",
+    "preferred": "歓迎",
+    "assessmentTitle": "評価について",
+    "minutes": "約{n}分",
+    "tasks": "課題{n}問",
+    "apply": "MeritPassで応募",
+    "haveAccount": "アカウントをお持ちの方",
+    "employerView": "企業アカウントでログインしています。応募者はこのページから応募します。",
+    "privacy": "回答はこの企業にのみ共有され、すべての結果を人が確認します。",
+    "contentLanguage": "評価の内容は英語と日本語で書かれています。日本語での回答が必要な課題には表示があります。"
+  },
+  "student": {
+    "optional": "任意",
+    "save": "保存",
+    "saved": "保存しました",
+    "status": {
+      "draft": "作成中"
+    },
+    "dash": {
+      "title": "応募一覧",
+      "subtitle": "企業のリンクから応募できます。進捗は保存されます。",
+      "nameTitle": "氏名を一度登録してください",
+      "nameBody": "氏名は入力どおりに保存されます。日本の応募システムに合う表記も承認できます。",
+      "nameCta": "氏名を登録",
+      "emptyTitle": "応募はまだありません",
+      "emptyBody": "企業からMeritPassのリンクが共有されたら、開いて職務を確認し応募してください。",
+      "submittedOn": "{date}に提出",
+      "started": "{date}に開始",
+      "resultsReady": "結果を確認できます",
+      "inReview": "確認中",
+      "next": {
+        "continue": "続ける",
+        "continueAssessment": "評価を続ける",
+        "results": "結果を見る",
+        "view": "表示"
+      }
+    },
+    "hub": {
+      "back": "戻る",
+      "submittedTitle": "応募を提出しました",
+      "submittedAt": "{date}に提出",
+      "next": {
+        "scored": {
+          "title": "回答が採点されました",
+          "body": "選択式は自動採点、記述式は採点基準に沿って2回採点されます。"
+        },
+        "human": {
+          "title": "担当者が根拠を確認します",
+          "body": "企業は判断の前に、能力ごと・フラグ付きの採点ごとに確認します。"
+        },
+        "results": {
+          "title": "結果を確認できます",
+          "body": "確認が完了すると、ここに結果が表示されます。"
+        }
+      },
+      "seeResults": "結果を見る",
+      "waiting": "企業の確認はまだ完了していません。特に対応は必要ありません。",
+      "step": {
+        "name": "氏名",
+        "about": "自己紹介",
+        "assessment": "評価",
+        "submit": "同意と提出"
+      },
+      "legalName": "氏名",
+      "editName": "編集",
+      "nameBody": "書類に記載されている氏名を入力してください。変更・短縮はしません。",
+      "addName": "氏名を登録",
+      "motivation": "この職務に関心を持った理由",
+      "motivationHint": "どの言語でも数文で構いません。1,000文字まで。",
+      "minutes": "{n}分",
+      "extra": "（延長+{pct}%）",
+      "assessmentDone": "評価を提出済み",
+      "continueAssessment": "評価を続ける",
+      "start": "評価を開始",
+      "startNote": "開始を押すとタイマーが始まります。回答は自動保存されます。",
+      "consentIntro": "提出前に以下をご確認のうえ同意してください。",
+      "submit": "応募を提出",
+      "fairTitle": "この評価について",
+      "fair": {
+        "noCamera": "カメラ・マイク・画面の監視はありません。",
+        "humans": "すべての結果を人が確認します。AIが判断することはありません。",
+        "language": "日本語が必要な課題にのみ日本語での回答を求めます。",
+        "review": "結果について担当者に再確認を依頼できます。"
+      }
+    },
+    "consent": {
+      "terms": {
+        "label": "利用規約に同意します",
+        "hint": "バージョン 2026-12"
+      },
+      "privacy": {
+        "label": "プライバシーポリシーに同意します",
+        "hint": "下記のAI処理を除き、データは日本国内のサービスに保存されます。"
+      },
+      "share_with_employer": {
+        "label": "この企業に応募内容を共有します",
+        "hint": "氏名・プロフィール・回答はこの企業にのみ共有されます。"
+      },
+      "ai_assisted_evaluation": {
+        "label": "記述回答のAIによる採点支援を許可します",
+        "hint": "AIサービスが採点基準に沿って点数を提案し、担当者が確認します。連絡先は送信前に削除されます。"
+      }
+    },
+    "id": {
+      "title": "氏名",
+      "subtitle": "氏名は入力どおりに保存されます。その他の表記は別に保存され、承認したものだけが使われます。",
+      "legalTitle": "氏名",
+      "legalLabel": "書類に記載されている氏名",
+      "legalHint": "どの文字体系でも入力できます。変更・短縮・翻訳は一切しません。",
+      "preferred": "呼ばれたい名前",
+      "preferredHint": "普段呼ばれている名前。",
+      "mononym": "名前が一つの方も問題ありません。存在しない部分を作ることはありません。",
+      "formsTitle": "日本のシステム向けの表記",
+      "formsBody": "日本の応募フォームには使える文字が限られているものがあります。以下の表記は固定ルールで作成されています。使ってよいものを承認してください。",
+      "needsInput": "この文字体系はルールで変換できません。必要な場合はご自身で表記を入力してください。",
+      "kind": {
+        "nfc": "標準エンコーディング",
+        "fullwidth": "全角表記",
+        "halfwidth": "半角表記",
+        "ascii_folded": "ローマ字表記",
+        "katakana": "カタカナ読み",
+        "hiragana": "ひらがな読み",
+        "custom": "その他の表記",
+        "legal_name": "氏名",
+        "ascii_folded_upper": "ローマ字（大文字）"
+      },
+      "explain": {
+        "nfc": "見た目は同じで、多くのシステムが想定する標準形式で保存されます。",
+        "fullwidth": "多くの日本のフォームで使われる全角文字です。",
+        "halfwidth": "半角文字です。",
+        "ascii_folded": "{n, plural, =0 {記号を標準化しました。} other {アクセント記号を#個取り除きました。}}"
+      },
+      "kanaTitle": "カタカナ読み",
+      "kanaLabel": "名前の読み方（カタカナ）",
+      "kanaHint": "ひらがなは自動で変換されます。区切りにはスペースか「・」を使ってください。",
+      "kanaInvalid": "カタカナ・ひらがな・「・」「ー」のみ使用できます。",
+      "kanaConverted": "{value} として保存されます",
+      "suggestTitle": "書き方がわからない場合",
+      "suggest": "読み方の候補",
+      "suggestNote": "候補は間違っている可能性があります。ご自身の発音に合う場合のみ選んでください。",
+      "suggestSaveFirst": "候補を表示するには先に氏名を保存してください。",
+      "suggestFailed": "今回は候補が表示できませんでした。ご自身で入力できます。",
+      "aiSuggested": "AIによる候補（間違っている可能性あり）",
+      "save": "保存",
+      "saveContinue": "保存して続ける",
+      "compatTitle": "互換性チェック",
+      "compatBody": "日本のフォームでよくある制約のシミュレーションです。承認済みの表記のみを使います。",
+      "compatEmpty": "氏名を入力するとチェックできます。",
+      "fitsWith": "{kind}で対応できます：{value}",
+      "doesNotFit": "承認済みの表記ではまだ対応できません。",
+      "compatDisclaimer": "これはシミュレーションです。特定のシステムで使えることは保証できません。不明な場合は企業にご確認ください。",
+      "employerSees": "企業に表示される内容",
+      "preset": {
+        "fw_katakana_20_split": "全角カタカナ・姓名別・各20文字以内",
+        "hw_upper_latin_30": "半角英大文字・30文字以内",
+        "sjis_any_30": "Shift_JIS文字・30文字以内",
+        "latin_split_required": "英字・姓名とも必須"
+      },
+      "note": {
+        "mononym_split_workarounds_confirm_with_employer": "名前が一つの場合、姓の欄に入力できるシステムもあります。企業にご確認ください。",
+        "needs_approved_katakana_reading": "カタカナ読みを入力して承認してください。",
+        "needs_approved_ascii_representation": "ローマ字表記を承認してください。",
+        "shorter_form_may_be_needed_confirm_with_employer": "短い表記が必要な場合があります。企業にご確認ください。"
+      },
+      "err": {
+        "empty": "氏名を入力してください。",
+        "too_long": "200文字以内で入力してください。",
+        "control_character": "{position}文字目は見えない制御文字です。",
+        "unassigned": "{position}文字目は有効な文字ではありません。",
+        "private_use": "{position}文字目は私用領域の記号です。",
+        "char_not_allowed": "{position}文字目（{char}）は氏名に使用できません。"
+      },
+      "warn": {
+        "contains_digits": "氏名に数字が含まれています。使用できますが、正しいかご確認ください。",
+        "not_nfc": "一般的でない形式で入力されています。下に標準形式を表示しています。"
+      }
+    }
+  },
+  "player": {
+    "timeLeft": "残り{m}分",
+    "answered": "{total}問中{n}問回答済み",
+    "saving": "保存中…",
+    "saved": "すべての回答を保存しました",
+    "saveError": "保存できませんでした。接続をご確認ください。自動で再試行します。",
+    "finish": "終了して提出",
+    "expiredTitle": "時間になりました",
+    "expiredBody": "保存済みの回答が提出されました。応募手続きを続けてください。",
+    "confirmTitle": "回答を提出しますか？",
+    "confirmUnanswered": "未回答の問題が{n}問あります。提出後は回答を変更できません。",
+    "confirmAll": "すべての問題に回答しました。提出後は回答を変更できません。",
+    "submitting": "提出中…",
+    "submit": "回答を提出",
+    "keepWorking": "続ける",
+    "section": "パート{n}：{title}",
+    "material": {
+      "none": "資料",
+      "log": "ログ抜粋",
+      "email": "メール",
+      "document": "文書",
+      "chat": "チャット",
+      "table": "表"
+    },
+    "q": "Q{n}",
+    "shows": "確認する能力：{competency}",
+    "answerJa": "日本語で回答",
+    "selectAll": "該当するものをすべて選択",
+    "yourAnswer": "回答",
+    "chars": "{n} / {max}",
+    "fiveMinutes": "残り5分です。",
+    "oneMinute": "残り1分です。"
+  },
+  "results": {
+    "title": "評価結果",
+    "back": "応募に戻る",
+    "notYetTitle": "結果はまだ表示できません",
+    "notYetBody": "企業が根拠の確認を終えると表示されます。",
+    "released": "{date}に企業が確認",
+    "byCompetency": "示した能力",
+    "intro": "各能力は企業の担当者が確認しました。総合点はありません。",
+    "yourWords": "回答からの根拠",
+    "choiceOnly": "この能力は選択式の問題で評価されました。",
+    "meaningTitle": "レベルの意味",
+    "meaning": {
+      "demonstrated": "回答でこの能力が明確に示されました。",
+      "partially_demonstrated": "回答でこの能力の一部が示されました。",
+      "not_demonstrated": "この評価ではこの能力は確認できませんでした。面接など別の場面で示せる場合があります。",
+      "insufficient_evidence": "未回答などのため、判断する根拠が足りませんでした。"
+    },
+    "limits": "これらのレベルはこの短い評価のみを表すもので、あなた自身を評価するものではありません。",
+    "requestOpen": "再確認を依頼済み",
+    "requestOpenBody": "企業が依頼内容を確認します。",
+    "requestTitle": "再確認を依頼",
+    "requestBody": "誤って読まれたと思う点があれば、企業に再確認を依頼できます。理由は担当者が読みます。",
+    "resolved": "企業からの回答",
+    "request": "再確認を依頼する",
+    "reason": "再確認してほしい点",
+    "reasonHint": "10文字以上。どの言語でも構いません。",
+    "send": "依頼を送信"
+  },
+  "admin": {
+    "usageTitle": "AI利用状況",
+    "usageSubtitle": "過去{days}日間・全組織",
+    "liveCalls": "ai&の実呼び出し",
+    "liveCost": "プロバイダー報告コスト",
+    "costNote": "コストはai&のX-Aiand-Metricsヘッダーに基づきます。シミュレーションと記録済み出力は費用がかからず、別に表示しています。",
+    "col": {
+      "kind": "処理",
+      "source": "種別",
+      "model": "モデル",
+      "calls": "回数",
+      "ok": "成功",
+      "first": "初回で有効",
+      "p50": "p50",
+      "p95": "p95",
+      "cost": "コスト"
+    },
+    "kind": {
+      "job_analysis": "要件分析",
+      "assessment_generation": "評価の作成",
+      "item_regeneration": "設問の再作成",
+      "response_evaluation": "回答の採点",
+      "katakana_suggestion": "カタカナ候補"
+    },
+    "source": "出所",
+    "synthetic": "合成デモデータです。",
+    "dataTitle": "データセット",
+    "dataSubtitle": "AI処理の参考に使う例示データとその出所です。",
+    "preliminary": "暫定",
+    "src": {
+      "team_authored": "チーム作成",
+      "adaption_adaptive_data": "Adaption",
+      "mixed": "チーム作成＋Adaption"
+    },
+    "adaptionOp": "Adaptionの処理",
+    "records": "件数",
+    "exemplars": "例示",
+    "exemplarCounts": "全{total}件・確認済み{reviewed}件（確認済みのみ使用）",
+    "byLocale": "言語別",
+    "review": "確認状況",
+    "rev": {
+      "unreviewed": "未確認",
+      "sampled": "一部確認済み",
+      "fully_reviewed": "確認済み"
+    },
+    "hash": "コンテンツハッシュ",
+    "benchTitle": "ベンチマーク {id}",
+    "metric": "指標",
+    "m": {
+      "reviewSuggestedF1": "要確認フラグF1（主要指標）",
+      "classificationAccuracy": "分類の正確度",
+      "categoryAccuracy": "カテゴリの正確度"
+    },
+    "benchReading": "暫定評価セット：{g}グループ・{n}件。すべての信頼区間がゼロを含むため、このサンプルサイズでは条件間に測定可能な差はありません。ここでのAdaptionの貢献は多言語への拡張と評価範囲の拡大です。",
+    "arms": "B0：例示なし、B1：チーム作成の例示、B2：チーム作成＋Adaption翻訳。モデル・k・シードは同一。",
+    "demoTitle": "デモデータ",
+    "demoSubtitle": "合成デモのシナリオをリセットします。",
+    "demoDisabled": "この環境ではデモモードがオフです。",
+    "demoBody": "デモ用の組織・アカウント・応募をすべて削除し、シナリオを作り直します。実データは変更されません。再ログインが必要です。",
+    "demoConfirm": "確認のため RESET DEMO と入力してください",
+    "resetting": "リセット中…",
+    "reset": "デモをリセット",
+    "resetDone": "{ms}ミリ秒でリセットしました",
+    "signInAgain": "デモアカウントで再ログインしてください。作成済みの募集リンク："
   }
 }

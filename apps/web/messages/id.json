@@ -1,0 +1,372 @@
+{
+  "_meta": {
+    "machineTranslated": true,
+    "model": "google/gemma-4-31b-it",
+    "source": "en",
+    "reviewed": false,
+    "generated": "2026-12-12",
+    "note": "Machine-translated with ai&; native review pending. Missing keys fall back to English."
+  },
+  "common": {
+    "appName": "MeritPass",
+    "tagline": "Kemampuan melampaui hambatan.",
+    "skipToContent": "Lompati ke konten utama",
+    "language": "Bahasa",
+    "signIn": "Masuk",
+    "signUp": "Buat akun",
+    "signOut": "Keluar",
+    "demoBadge": "Lingkungan demo — hanya data sintetis",
+    "loading": "Memuat…",
+    "submit": "Kirim",
+    "save": "Simpan"
+  },
+  "shell": {
+    "primaryNav": "Utama",
+    "navOpportunities": "Peluang",
+    "navApplications": "Lamaran",
+    "navName": "Nama saya",
+    "navUsage": "Penggunaan AI",
+    "navDatasets": "Dataset",
+    "navDemo": "Demo",
+    "navHome": "Beranda",
+    "signOut": "Keluar",
+    "signIn": "Masuk",
+    "openApp": "Buka MeritPass",
+    "workspace": "Ruang kerja",
+    "demo": "Demo · data sintetis",
+    "newOpportunity": "Peluang baru",
+    "navDashboard": "Dasbor",
+    "navApplicants": "Pelamar",
+    "navAssessments": "Penilaian",
+    "navCompany": "Profil perusahaan",
+    "search": "Cari",
+    "searchPlaceholder": "Cari peluang atau pelamar",
+    "language": "Bahasa"
+  },
+  "auth": {
+    "email": "Email",
+    "password": "Kata sandi",
+    "passwordHint": "Minimal 10 karakter.",
+    "accountType": "Tipe akun",
+    "student": "Mahasiswa",
+    "employer": "Pemberi kerja",
+    "signUpTitle": "Buat akun Anda",
+    "signInTitle": "Masuk",
+    "checkEmail": "Periksa email Anda untuk mengonfirmasi akun, lalu masuk.",
+    "noAccount": "Belum punya akun?",
+    "haveAccount": "Sudah punya akun?",
+    "accountTypeLocked": "Tipe akun tidak dapat diubah nantinya."
+  },
+  "landing": {
+    "headline": "Tunjukkan apa yang bisa Anda lakukan, bukan dari mana Anda berasal.",
+    "body": "MeritPass mengubah deskripsi pekerjaan menjadi penilaian praktis yang singkat. Pemberi kerja di Jepang melihat bukti kemampuan nyata, dan setiap keputusan tetap berada di tangan manusia.",
+    "forStudents": "Saya seorang mahasiswa",
+    "forEmployers": "Saya pemberi kerja",
+    "doors": "Pilih cara Anda menggunakan MeritPass",
+    "studentsBody": "Lamar melalui tautan pemberi kerja, tulis nama Anda apa adanya, dan tunjukkan keterampilan Anda dengan kata-kata Anda sendiri.",
+    "studentsCta": "Buat akun mahasiswa",
+    "employersBody": "Tempelkan deskripsi pekerjaan yang sudah Anda gunakan. Lihat persyaratan mana yang mungkin menyaring orang-orang kompeten, dan nilai kemampuannya sebagai gantinya.",
+    "employersCta": "Buat akun pemberi kerja",
+    "stepN": "Langkah {n}",
+    "how": {
+      "analyze": {
+        "title": "Persyaratan diperiksa berdasarkan tugas",
+        "body": "Setiap persyaratan dibandingkan dengan apa yang terlibat dalam pekerjaan tersebut. Hambatan yang mungkin terjadi akan ditandai dan dijelaskan; pemberi kerja yang memutuskan."
+      },
+      "assess": {
+        "title": "Tugas praktis yang spesifik untuk pekerjaan",
+        "body": "Sampel kerja singkat untuk setiap kemampuan yang disetujui. Bahasa hanya diperlukan jika pekerjaan tersebut memang membutuhkannya."
+      },
+      "evidence": {
+        "title": "Bukti, ditinjau oleh manusia",
+        "body": "Hasil menunjukkan apa yang didemonstrasikan oleh setiap kandidat, dengan kata-kata mereka sendiri sebagai bukti. Tidak ada skor keseluruhan, tidak ada keputusan otomatis."
+      }
+    },
+    "principle": "Orang yang berkualifikasi layak mendapatkan kesempatan untuk menunjukkan kemampuan mereka, dan pemberi kerja layak mendapatkan bukti yang andal atas kemampuan tersebut."
+  },
+  "pub": {
+    "type": {
+      "internship": "Magang",
+      "new_graduate": "Lulusan baru",
+      "full_time": "Penuh waktu",
+      "part_time": "Paruh waktu",
+      "contract": "Kontrak"
+    },
+    "style": {
+      "onsite": "On-site",
+      "hybrid": "Hybrid",
+      "remote": "Remote"
+    },
+    "showTitle": "Apa yang akan kamu tunjukkan",
+    "showBody": "Kamu akan menyelesaikan tugas kerja singkat berdasarkan peran ini. Pemberi kerja akan melihat bukti dari setiap kemampuan, bukan sekadar satu skor tunggal.",
+    "requirementsTitle": "Persyaratan dari pemberi kerja",
+    "required": "Wajib",
+    "preferred": "Diutamakan",
+    "assessmentTitle": "Asesmen",
+    "minutes": "Sekitar {n} menit",
+    "tasks": "{n, plural, one {# tugas} other {# tugas}}",
+    "apply": "Lamar dengan MeritPass",
+    "haveAccount": "Saya sudah punya akun",
+    "employerView": "Anda masuk sebagai pemberi kerja. Kandidat melamar melalui halaman ini.",
+    "privacy": "Jawabanmu hanya akan dikirim ke pemberi kerja ini, dan setiap hasil akan ditinjau oleh manusia.",
+    "contentLanguage": "Konten asesmen ditulis dalam bahasa Inggris dan Jepang. Tugas yang memerlukan bahasa Jepang akan diberi tanda."
+  },
+  "player": {
+    "timeLeft": "{m} menit tersisa",
+    "answered": "{n} dari {total} terjawab",
+    "saving": "Menyimpan…",
+    "saved": "Semua jawaban tersimpan",
+    "saveError": "Tidak tersimpan. Periksa koneksi Anda; kami akan terus mencoba.",
+    "finish": "Selesai dan kirim",
+    "expiredTitle": "Waktu habis",
+    "expiredBody": "Jawaban yang tersimpan telah dikirim. Anda dapat melanjutkan aplikasi Anda.",
+    "confirmTitle": "Kirim jawaban Anda?",
+    "confirmUnanswered": "{n, plural, one {# pertanyaan belum dijawab.} other {# pertanyaan belum dijawab.}} Anda tidak dapat mengubah jawaban setelah mengirim.",
+    "confirmAll": "Semua pertanyaan telah dijawab. Anda tidak dapat mengubah jawaban setelah mengirim.",
+    "submitting": "Mengirim…",
+    "submit": "Kirim jawaban",
+    "keepWorking": "Lanjutkan mengerjakan",
+    "section": "Bagian {n}: {title}",
+    "material": {
+      "none": "Materi",
+      "log": "Kutipan log",
+      "email": "Email",
+      "document": "Dokumen",
+      "chat": "Chat",
+      "table": "Tabel"
+    },
+    "q": "Q{n}",
+    "shows": "Menunjukkan: {competency}",
+    "answerJa": "Jawab dalam bahasa Jepang",
+    "selectAll": "Pilih semua yang sesuai",
+    "yourAnswer": "Jawaban Anda",
+    "chars": "{n} / {max}",
+    "fiveMinutes": "Lima menit tersisa.",
+    "oneMinute": "Satu menit tersisa."
+  },
+  "results": {
+    "title": "Hasil Anda",
+    "back": "Kembali ke lamaran",
+    "notYetTitle": "Hasil belum tersedia",
+    "notYetBody": "Hasil akan muncul setelah pemberi kerja selesai meninjau bukti Anda.",
+    "released": "Ditinjau oleh pemberi kerja pada {date}",
+    "byCompetency": "Apa yang Anda tunjukkan",
+    "intro": "Setiap kemampuan ditinjau oleh staf di perusahaan pemberi kerja. Tidak ada skor keseluruhan.",
+    "yourWords": "Bukti dari jawaban Anda",
+    "choiceOnly": "Kemampuan ini dinilai dengan pertanyaan pilihan ganda.",
+    "meaningTitle": "Arti dari setiap level",
+    "meaning": {
+      "demonstrated": "Jawaban Anda menunjukkan kemampuan ini dengan jelas.",
+      "partially_demonstrated": "Jawaban Anda menunjukkan sebagian dari kemampuan ini.",
+      "not_demonstrated": "Penilaian ini tidak menunjukkan kemampuan tersebut. Kemampuan ini mungkin masih terlihat di bagian lain, seperti saat wawancara.",
+      "insufficient_evidence": "Bukti tidak cukup untuk dinilai, misalnya karena jawaban dikosongkan."
+    },
+    "limits": "Level ini hanya menggambarkan penilaian singkat ini saja. Ini bukan penilaian terhadap Anda sebagai pribadi.",
+    "requestOpen": "Permintaan tinjauan sedang diproses",
+    "requestOpenBody": "Pemberi kerja akan melihat permintaan Anda.",
+    "requestTitle": "Minta peninjauan ulang",
+    "requestBody": "Jika Anda merasa ada sesuatu yang salah baca, mintalah pemberi kerja untuk meninjaunya kembali. Permintaan Anda akan dibaca oleh staf.",
+    "resolved": "Jawaban pemberi kerja",
+    "request": "Minta peninjauan",
+    "reason": "Bagian mana yang harus ditinjau kembali?",
+    "reasonHint": "Minimal 10 karakter. Bahasa apa pun.",
+    "send": "Kirim permintaan"
+  },
+  "levels": {
+    "demonstrated": "Terbukti",
+    "partially_demonstrated": "Terbukti sebagian",
+    "not_demonstrated": "Tidak terbukti",
+    "insufficient_evidence": "Bukti tidak cukup"
+  },
+  "provenance": {
+    "ai": "AI",
+    "live": "Dihasilkan oleh ai&",
+    "mock": "Output simulasi (penyedia tes)",
+    "recorded": "Output ai& yang direkam",
+    "template": "Templat"
+  },
+  "errors": {
+    "BAD_REQUEST": "Permintaan tidak dapat dibaca.",
+    "UNAUTHENTICATED": "Silakan masuk terlebih dahulu.",
+    "FORBIDDEN": "Anda tidak memiliki akses ke halaman ini.",
+    "NOT_FOUND": "Tidak ditemukan.",
+    "INVALID_STATE": "Tindakan ini tidak tersedia saat ini.",
+    "CONFLICT": "Data telah diubah oleh orang lain. Muat ulang dan coba lagi.",
+    "DEADLINE_PASSED": "Batas waktu telah berakhir.",
+    "ALREADY_EXISTS": "Ini sudah ada.",
+    "VALIDATION_FAILED": "Beberapa kolom perlu diperbaiki.",
+    "RATE_LIMITED": "Terlalu banyak percobaan. Silakan tunggu dan coba lagi.",
+    "AI_OUTPUT_INVALID": "AI memberikan hasil yang tidak dapat digunakan. Silakan coba lagi.",
+    "AI_UNAVAILABLE": "Layanan AI sedang tidak tersedia untuk sementara.",
+    "AI_BUDGET_EXCEEDED": "Kuota AI hari ini telah habis.",
+    "INTERNAL": "Terjadi kesalahan. Silakan coba lagi.",
+    "INVALID_CREDENTIALS": "Email atau kata sandi salah, atau email belum dikonfirmasi."
+  },
+  "student": {
+    "optional": "Opsional",
+    "save": "Simpan",
+    "saved": "Tersimpan",
+    "status": {
+      "draft": "Sedang diproses"
+    },
+    "dash": {
+      "title": "Lamaran Anda",
+      "subtitle": "Lamar melalui tautan pemberi kerja. Kemajuan Anda tersimpan.",
+      "nameTitle": "Tambahkan nama Anda sekali saja",
+      "nameBody": "Nama resmi Anda disimpan persis seperti yang Anda tulis. Anda juga dapat menyetujui format yang sesuai dengan sistem lamaran Jepang.",
+      "nameCta": "Tambahkan nama saya",
+      "emptyTitle": "Belum ada lamaran",
+      "emptyBody": "Saat pemberi kerja membagikan tautan MeritPass, buka tautan tersebut untuk melihat peran dan melamar.",
+      "submittedOn": "Dikirim pada {date}",
+      "started": "Dimulai {date}",
+      "resultsReady": "Hasil sudah tersedia",
+      "inReview": "Sedang ditinjau",
+      "next": {
+        "continue": "Lanjutkan",
+        "continueAssessment": "Lanjutkan asesmen",
+        "results": "Lihat hasil",
+        "view": "Lihat"
+      }
+    },
+    "hub": {
+      "back": "Kembali",
+      "submittedTitle": "Lamaran telah dikirim",
+      "submittedAt": "Dikirim {date}",
+      "next": {
+        "scored": {
+          "title": "Jawaban Anda telah dinilai",
+          "body": "Jawaban pilihan ganda dinilai secara otomatis; jawaban tertulis dinilai dua kali berdasarkan rubrik."
+        },
+        "human": {
+          "title": "Seseorang meninjau bukti",
+          "body": "Pemberi kerja meninjau setiap kemampuan dan setiap skor yang ditandai sebelum mengambil keputusan."
+        },
+        "results": {
+          "title": "Anda melihat hasil Anda",
+          "body": "Hasil akan muncul di sini segera setelah peninjauan selesai."
+        }
+      },
+      "seeResults": "Lihat hasil Anda",
+      "waiting": "Pemberi kerja belum selesai meninjau. Anda tidak perlu melakukan apa pun.",
+      "step": {
+        "name": "Nama Anda",
+        "about": "Tentang Anda",
+        "assessment": "Asesmen",
+        "submit": "Persetujuan dan kirim"
+      },
+      "legalName": "Nama resmi",
+      "editName": "Ubah",
+      "nameBody": "Tambahkan nama resmi Anda sesuai yang tertera pada dokumen Anda. Tidak ada yang diubah atau dipersingkat.",
+      "addName": "Tambahkan nama saya",
+      "motivation": "Mengapa Anda tertarik dengan peran ini?",
+      "motivationHint": "Beberapa kalimat dalam bahasa apa pun. Maksimal 1.000 karakter.",
+      "minutes": "{n} menit",
+      "extra": "(+{pct}% waktu tambahan)",
+      "assessmentDone": "Asesmen telah dikirim",
+      "continueAssessment": "Lanjutkan asesmen",
+      "start": "Mulai asesmen",
+      "startNote": "Penghitung waktu dimulai saat Anda menekan mulai. Jawaban Anda tersimpan secara otomatis.",
+      "consentIntro": "Silakan baca dan setujui hal berikut sebelum Anda mengirim.",
+      "submit": "Kirim lamaran",
+      "fairTitle": "Bagaimana asesmen ini memperlakukan Anda",
+      "fair": {
+        "noCamera": "Tidak ada pemantauan kamera, mikrofon, atau layar.",
+        "humans": "Seseorang meninjau setiap hasil. AI tidak pernah mengambil keputusan.",
+        "language": "Bahasa Jepang hanya diperlukan untuk tugas yang ditandai memerlukannya.",
+        "review": "Anda dapat meminta peninjauan manusia kedua atas hasil Anda."
+      }
+    },
+    "consent": {
+      "terms": {
+        "label": "Saya setuju dengan Ketentuan Penggunaan",
+        "hint": "Versi 2026-12."
+      },
+      "privacy": {
+        "label": "Saya setuju dengan Kebijakan Privasi",
+        "hint": "Data Anda tetap berada di layanan yang dihosting di Jepang, kecuali langkah AI yang dijelaskan di bawah ini."
+      },
+      "share_with_employer": {
+        "label": "Bagikan lamaran saya dengan pemberi kerja ini",
+        "hint": "Nama, profil, dan jawaban Anda hanya akan diberikan kepada pemberi kerja ini."
+      },
+      "ai_assisted_evaluation": {
+        "label": "Izinkan penilaian bantuan AI untuk jawaban tertulis saya",
+        "hint": "Layanan AI menyarankan skor berdasarkan rubrik; seseorang akan meninjaunya. Detail kontak dihapus sebelum dikirim."
+      }
+    },
+    "id": {
+      "title": "Nama Anda",
+      "subtitle": "Nama resmi Anda disimpan persis seperti yang Anda tulis. Format lain terpisah dan hanya digunakan jika Anda menyetujuinya.",
+      "legalTitle": "Nama resmi",
+      "legalLabel": "Nama resmi, seperti yang tertulis di dokumen Anda",
+      "legalHint": "Skrip apa pun diterima. Kami tidak pernah mengubah, mempersingkat, atau menerjemahkannya.",
+      "preferred": "Nama panggilan",
+      "preferredHint": "Nama yang sebaiknya digunakan orang lain untuk memanggil Anda.",
+      "mononym": "Anda hanya memiliki satu nama. Hal ini didukung sepenuhnya; tidak ada bagian yang akan dikarang jika ada yang hilang.",
+      "formsTitle": "Format untuk sistem Jepang",
+      "formsBody": "Beberapa formulir Jepang hanya menerima karakter tertentu. Format ini dibuat dari nama Anda berdasarkan aturan tetap. Setujui format yang Anda nyaman gunakan.",
+      "needsInput": "Nama Anda menggunakan skrip yang tidak dapat dikonversi secara otomatis. Ketik sendiri formatnya jika sistem memerlukannya.",
+      "kind": {
+        "nfc": "Pengodean standar",
+        "fullwidth": "Lebar penuh (Full-width)",
+        "halfwidth": "Lebar setengah (Half-width)",
+        "ascii_folded": "Hanya huruf Latin",
+        "katakana": "Pembacaan Katakana",
+        "hiragana": "Pembacaan Hiragana",
+        "custom": "Format lain",
+        "legal_name": "Nama resmi",
+        "ascii_folded_upper": "Huruf kapital Latin"
+      },
+      "explain": {
+        "nfc": "Terlihat sama; disimpan dalam pengodean standar yang diharapkan banyak sistem.",
+        "fullwidth": "Karakter lebar yang digunakan oleh banyak formulir Jepang.",
+        "halfwidth": "Karakter sempit.",
+        "ascii_folded": "{n, plural, =0 {Tanda baca dinormalisasi.} one {# aksen dihapus.} other {# aksen dihapus.}}"
+      },
+      "kanaTitle": "Pembacaan Katakana",
+      "kanaLabel": "Cara nama Anda terdengar, dalam katakana",
+      "kanaHint": "Hiragana dikonversi secara otomatis. Pisahkan bagian dengan spasi atau ・.",
+      "kanaInvalid": "Hanya gunakan katakana, hiragana, ・ atau ー.",
+      "kanaConverted": "Akan disimpan sebagai {value}",
+      "suggestTitle": "Tidak yakin cara menulisnya?",
+      "suggest": "Saran pembacaan",
+      "suggestNote": "Saran mungkin salah. Pilih hanya jika sesuai dengan cara Anda mengucapkan nama Anda.",
+      "suggestSaveFirst": "Simpan nama resmi Anda terlebih dahulu untuk mendapatkan saran.",
+      "suggestFailed": "Tidak ada saran saat ini. Anda dapat mengetik pembacaan Anda sendiri.",
+      "aiSuggested": "Saran AI (mungkin salah)",
+      "save": "Simpan",
+      "saveContinue": "Simpan dan lanjutkan",
+      "compatTitle": "Pemeriksaan kompatibilitas",
+      "compatBody": "Simulasi batasan yang umum pada formulir Jepang, hanya menggunakan format yang Anda setujui.",
+      "compatEmpty": "Masukkan nama resmi Anda untuk memeriksa.",
+      "fitsWith": "Sesuai dengan {kind} Anda: {value}",
+      "doesNotFit": "Belum ada format yang disetujui yang sesuai.",
+      "compatDisclaimer": "Ini adalah simulasi. Kami tidak dapat menjamin sistem tertentu akan menerima format tersebut; hubungi pemberi kerja jika tidak yakin.",
+      "employerSees": "Apa yang dilihat pemberi kerja",
+      "preset": {
+        "fw_katakana_20_split": "Katakana lebar penuh, nama keluarga dan nama depan, masing-masing ≤ 20",
+        "hw_upper_latin_30": "Huruf kapital Latin, ≤ 30",
+        "sjis_any_30": "Karakter Shift_JIS, ≤ 30",
+        "latin_split_required": "Huruf Latin, nama keluarga dan nama depan wajib diisi"
+      },
+      "note": {
+        "mononym_split_workarounds_confirm_with_employer": "Untuk nama tunggal, beberapa sistem menerimanya di kolom nama keluarga. Silakan konfirmasi dengan pemberi kerja.",
+        "needs_approved_katakana_reading": "Tambahkan dan setujui pembacaan katakana.",
+        "needs_approved_ascii_representation": "Setujui format huruf Latin.",
+        "shorter_form_may_be_needed_confirm_with_employer": "Format yang lebih pendek mungkin diperlukan. Silakan konfirmasi dengan pemberi kerja."
+      },
+      "err": {
+        "empty": "Masukkan nama resmi Anda.",
+        "too_long": "Gunakan maksimal 200 karakter.",
+        "control_character": "Karakter {position} adalah karakter kontrol tersembunyi.",
+        "unassigned": "Karakter {position} bukan karakter yang valid.",
+        "private_use": "Karakter {position} adalah simbol penggunaan pribadi.",
+        "char_not_allowed": "Karakter {position} ({char}) tidak dapat digunakan dalam nama."
+      },
+      "warn": {
+        "contains_digits": "Nama Anda mengandung angka. Hal ini diperbolehkan; silakan periksa apakah sudah benar.",
+        "not_nfc": "Nama Anda menggunakan pengodean yang tidak umum. Format standar ditawarkan di bawah ini."
+      }
+    }
+  }
+}

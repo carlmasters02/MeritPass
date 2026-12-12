@@ -14,10 +14,11 @@ export default defineConfig({
   reporter: [['list']],
   use: { baseURL, extraHTTPHeaders: { Origin: baseURL } },
   webServer: {
-    command: `pnpm exec next dev --port ${PORT}`,
+    // Production build by default (what the demo and deployment run; no dev live-reload). E2E_DEV=1 uses next dev.
+    command: process.env.E2E_DEV ? `pnpm exec next dev --port ${PORT}` : `pnpm exec next build && pnpm exec next start --port ${PORT}`,
     url: `${baseURL}/api/v1/health`,
     reuseExistingServer: true,
-    timeout: 180_000,
+    timeout: 420_000,
     env: { APP_BASE_URL: baseURL, AI_PROVIDER: process.env.E2E_AI_PROVIDER ?? 'mock' },
   },
 });

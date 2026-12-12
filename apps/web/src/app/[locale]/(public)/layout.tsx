@@ -1,0 +1,25 @@
+import { getTranslations } from 'next-intl/server';
+import { Link } from '@/i18n/navigation';
+import { getSession } from '@/server/authz';
+import { Wordmark } from '@/components/layout/wordmark';
+import { LanguageSwitch } from '@/components/layout/language-switch';
+
+export default async function PublicLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+  const [t, session] = await Promise.all([getTranslations('shell'), getSession()]);
+  const demo = process.env.NEXT_PUBLIC_DEMO_MODE === 'true';
+  return (
+    <div className="min-h-dvh bg-canvas">
+      <header className="mx-auto flex max-w-[var(--mp-content-max)] items-center justify-between gap-4 px-4 py-5 sm:px-8">
+        <Link href="/" className="rounded-control"><Wordmark /></Link>
+        <nav aria-label={t('primaryNav')} className="flex items-center gap-2">
+          <LanguageSwitch mode="student" label={t('language')} />
+          <Link href={session ? '/dashboard' : '/auth/sign-in'} className="rounded-control px-2.5 py-1.5 text-sm font-semibold text-ink hover:bg-primary-wash">
+            {session ? t('openApp') : t('signIn')}
+          </Link>
+        </nav>
+      </header>
+      <main id="main" className="mx-auto max-w-[var(--mp-content-max)] px-4 pb-16 sm:px-8">{children}</main>
+      {demo && <footer className="pb-6 text-center text-xs text-muted">{t('demo')}</footer>}
+    </div>
+  );
+}
