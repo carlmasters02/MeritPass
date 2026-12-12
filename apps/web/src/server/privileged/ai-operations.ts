@@ -102,3 +102,11 @@ export async function sweepStaleOperations(): Promise<number> {
   if (error) throw new Error(`sweep: ${error.code}`);
   return data?.length ?? 0;
 }
+
+/** §19.8 recorded fallback: latest successful LIVE output for an identical input (same kind + input hash). */
+export async function findRecordedOutput(kind: AiOpKindT, inputHash: string) {
+  const db = createServiceClient();
+  const { data } = await db.from('ai_operations').select('id, output, model').eq('kind', kind).eq('input_hash', inputHash)
+    .eq('provider', 'aiand').eq('status', 'succeeded').not('output', 'is', null).order('finished_at', { ascending: false }).limit(1).maybeSingle();
+  return data ?? null;
+}

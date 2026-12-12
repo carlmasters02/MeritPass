@@ -14,6 +14,8 @@ export interface PromptModule<I, O> {
   temperature: number;
   seed: number;
   maxOutputTokens: number;
+  /** Repair rounds after the first attempt (default 1, §19.7). */
+  maxRepairs?: number;
   timeoutMs: number;
   schemaName: string;
   inputSchema: z.ZodType<I>;

@@ -63,7 +63,8 @@ export async function executeOperation<I, O>(
   let userMsg = user;
   let lastViolations: RuleViolation[] = [];
 
-  for (let validationRound = 0; validationRound < 2; validationRound++) {
+  const rounds = 1 + (module.maxRepairs ?? 1);
+  for (let validationRound = 0; validationRound < rounds; validationRound++) {
     let result;
     for (let transient = 0; ; transient++) {
       attempts++;
@@ -96,7 +97,7 @@ export async function executeOperation<I, O>(
 
     const v = validateOutput(result.rawText, result.finishReason, module.outputSchema, module.ruleChecks, input);
     const softOnly = !v.ok && v.value !== undefined && v.violations.every((x) => x.soft);
-    if (v.ok || (softOnly && validationRound === 1)) {
+    if (v.ok || (softOnly && validationRound === rounds - 1)) {
       const value = v.ok ? v.value : v.value!;
       await persist.update(opId, {
         status: 'running', stage: 'saving', output: value as Json, // caller marks succeeded after storing rows

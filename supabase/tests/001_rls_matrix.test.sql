@@ -2,6 +2,9 @@
 -- Actors: student A (owner), student B, employer X (org X owner), employer Y (org Y), admin, anon.
 begin;
 create extension if not exists pgtap with schema extensions;
+-- Isolation: start from empty app tables inside this transaction (rolled back at the end, so local data survives).
+truncate table public.profiles, public.organizations, public.ai_operations, public.audit_events, public.consent_records,
+  public.rate_limit_buckets, public.product_events cascade;
 select plan(37);
 
 -- ---------- fixtures (as postgres) ----------

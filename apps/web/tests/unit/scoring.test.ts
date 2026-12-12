@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { aggregate, combinePasses, languagePolicyMismatch, looksLikeInjection, scoreChoice, verifyQuotes } from '@/server/services/evaluation/scoring';
-import { assessmentRuleChecks } from '@/server/ai/prompts/assessment-generation';
+import { assessmentRuleChecks, planItems, trimDraft } from '@/server/ai/prompts/assessment-generation';
 import { mapAnalysis } from '@/server/ai/prompts/job-analysis';
 import { buildTemplateDraft } from '@/server/services/assessment-template';
 import { detectFairRecruitment, detectLanguageGates } from '@/server/ai/prompts/detectors';
@@ -116,5 +116,29 @@ describe('T-H.01 template', () => {
   it('covers essential competencies that the template does not know', () => {
     const draft = buildTemplateDraft([...comps, { key: 'customer_empathy', type: 'communication', is_essential: true, required_language: null, name: { en: 'Customer empathy', ja: '顧客への共感' } }]);
     expect(draft.sections.flatMap((s) => s.items).some((i) => i.competencyKey === 'customer_empathy')).toBe(true);
+  });
+});
+
+describe('generation item plan and trim', () => {
+  const C = (key: string, type: string, isEssential: boolean, weight: number) => ({ key, type, isEssential, weight, requiredLanguage: null, name: {}, description: {} });
+  it('plans 6–12 items, ≥1 per competency, ≤3 each, essentials first', () => {
+    const plan = planItems([C('a', 'technical', true, 4), C('b', 'technical', true, 4), C('c', 'judgment', true, 3), C('d', 'domain', false, 2), C('e', 'language', true, 2)]);
+    const total = plan.reduce((x, p) => x + p.types.length, 0);
+    expect(total).toBe(8);
+    expect(plan.every((p) => p.types.length >= 1 && p.types.length <= 3)).toBe(true);
+    expect(plan.find((p) => p.key === 'd')!.types.length).toBe(1);
+  });
+  it('trimDraft caps a competency at 3 items and rejects drafts that fall below 6', () => {
+    const comps = [C('a', 'technical', true, 4), C('b', 'judgment', true, 3)];
+    const it = (k: string, i: number) => ({ tempId: `i${i}`, competencyKey: k, type: 'single_choice' as const, prompt: { en: 'Q', ja: '質問' },
+      options: [{ id: 'a', text: { en: 'x', ja: 'エックス' } }, { id: 'b', text: { en: 'y', ja: 'ワイ' } }, { id: 'c', text: { en: 'z', ja: 'ゼット' } }],
+      correctOptionIds: ['a'], keyExplanation: null, responseLanguagePolicy: 'any' as const, maxChars: null, estimatedMinutes: 2, rubric: null });
+    const base = { estimatedMinutes: 20, instructions: { en: 'i', ja: '説明' }, permittedResources: { en: 'r', ja: '資料' }, languageAccommodations: { en: 'l', ja: '配慮' } };
+    const draft = { ...base, sections: [{ tempId: 's1', title: { en: 'S', ja: 'セクション' }, stimulusKind: 'none' as const, stimulus: null,
+      items: [it('a', 1), it('a', 2), it('a', 3), it('a', 4), it('b', 5), it('b', 6), it('b', 7)] }] };
+    const t = trimDraft({ title: 't', roleFamily: 'general', targetMinutes: 20, competencies: comps }, draft);
+    expect(t!.sections[0]!.items.filter((x) => x.competencyKey === 'a')).toHaveLength(3);
+    const small = { ...draft, sections: [{ ...draft.sections[0]!, items: draft.sections[0]!.items.slice(0, 5) }] };
+    expect(trimDraft({ title: 't', roleFamily: 'general', targetMinutes: 20, competencies: comps }, small)).toBeNull();
   });
 });

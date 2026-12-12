@@ -7,8 +7,8 @@ Spec: PROJECT_SPEC.md v1.1.1 (frozen). Current stage: **H1 backend complete (API
 | Gate | Status |
 |---|---|
 | A1 ai& live | **done** (2026-12-12, exit 0) |
-| A2 Adaption V3 | todo (V1 done) |
-| A3 D-07 | blocked on A2 |
+| A2 Adaption V3 | **done** (2026-12-12, V1–V3 exit 0) |
+| A3 D-07 | proposed 50 credits — awaiting founder confirmation |
 | A4 D-12 | **done** (D-20261212-6) |
 | A5 approval | blocked on A1–A4 |
 | H0 | open: CI not yet run on GitHub; Adaption V3 pending (RLS tests run locally ✔) |
@@ -56,7 +56,7 @@ Spec: PROJECT_SPEC.md v1.1.1 (frozen). Current stage: **H1 backend complete (API
 | T-2.03 | done (HCT, mock) | FR-ANL-01 | API 11 async + `store_analysis` (atomic) |
 | T-2.05 | done (HCT, API) | FR-ANL-05..08 | API 12–14, `approve_requirement_set` |
 | T-H.01 | done (HCT) | — | §23.10 template, EN/JA, maps to approved competencies; passes ASM-R1..R9 |
-| T-3.01/02 | in_progress (HCT) | FR-ASM-01..04 | Generation prompt + ASM rules + endpoint (mode `ai`); live run pending |
+| T-3.01/02 | done (HCT, API, live) | FR-ASM-01..04 | Default mode `ai` (D-20261212-8). Code-computed item plan + 2 repair rounds + ASM-R2 trim + §19.8 recorded fallback; demo JD 5/5 live (23–61 s, ≈ $0.003); template = labeled fallback |
 | T-3.05 | done (HCT, API) | FR-ASM-06 | Validate/publish, content hash, immutability |
 | T-3.07 | done (HCT, API) | FR-SHR-01..03 | Share links (hash only), public DTO API 26 |
 | T-4.02/03/05 | done (HCT, API) | FR-APP-01..06, FR-ATT-01..07 | API 27–35; revisions, deadline, lazy expiry, consents, snapshots |
@@ -70,6 +70,8 @@ Spec: PROJECT_SPEC.md v1.1.1 (frozen). Current stage: **H1 backend complete (API
 Statuses: `todo`, `in_progress`, `review`, `done`, `blocked`, `deferred (HCT)`, `cut (Cn)`.
 
 ## Daily log
+
+- 2026-12-13: A2 passed (adapt estimate after rate-limit window; total 3 credits). A3 budget proposed (50 credits). Generation reliability on demo JD: 1/3 → 3/5 → 2/5 (overcorrection) → **5/5** with a deterministic item plan. pgTAP tests isolated (TRUNCATE inside rolled-back transaction).
 
 - 2026-12-12 (night): Adaption export integrated (D-20261212-7). V1/V2 pass; V3: translate + localize estimates pass (1 credit each), adapt estimate hit Adaption launch rate limit (429) after a column-mapping fix — retry scheduled. Preliminary benchmark: no measurable difference (B0 F1 0.978, B1/B2 1.000; CIs include 0). Live analysis with reviewed exemplars passes the thin slice.
 
