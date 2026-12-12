@@ -30,7 +30,8 @@ export async function listStudentApplications(studentId: string) {
   }
   return (data ?? []).map((a) => {
     const opp = a.opportunities as unknown as { title: string; organizations: { name: string; name_ja: string | null } };
-    const att = (a.assessment_attempts as unknown as { status: string; deadline_at: string }[] | null)?.[0] ?? null;
+    const rawAtt = a.assessment_attempts as unknown as { status: string; deadline_at: string } | { status: string; deadline_at: string }[] | null;
+    const att = (Array.isArray(rawAtt) ? rawAtt[0] : rawAtt) ?? null; // one-to-one embed → object
     return {
       id: a.id, status: a.status, submittedAt: a.submitted_at, updatedAt: a.updated_at, title: opp.title,
       org: { name: opp.organizations.name, nameJa: opp.organizations.name_ja }, attempt: att, resultsReleased: released.has(a.id),

@@ -10,7 +10,10 @@
     "lint": "eslint . && node scripts/check-api-authz.mjs",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "predev": "node scripts/link-env.mjs",
+    "prebuild": "node scripts/link-env.mjs",
+    "prestart": "node scripts/link-env.mjs"
   },
   "dependencies": {
     "@meritpass/contracts": "workspace:*",

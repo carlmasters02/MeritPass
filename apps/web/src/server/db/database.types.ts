@@ -944,6 +944,12 @@ isOneToOne: true
 "create_review_request":
 { Args: { "p_application": string,"p_reason": string }; Returns: string
                            },
+"demo_act_as":
+{ Args: { "p_uid": string }; Returns: undefined
+                           },
+"demo_reset":
+{ Args: { "p_password": string,"p_payload": Json }; Returns: Json
+                           },
 "eval_for_review":
 { Args: { "p_eval": string }; Returns: {
               "attempt_id": string,

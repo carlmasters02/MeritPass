@@ -9,12 +9,15 @@ import { aggregate } from './evaluation/scoring';
 
 export async function listApplicants(s: OrgSession, opportunityId: string) {
   const { data, error } = await s.db.from('applications')
-    .select('id, status, submitted_at, updated_at, identity_snapshot, updated_after_submission, assessment_attempts(status, evaluations(id, status, needs_human_review, review_reasons, human_review_completed_at, competency_results(level, competencies(key, name, is_essential)))), review_requests(status)')
+    .select('id, status, submitted_at, updated_at, identity_snapshot, updated_after_submission, assessment_attempts(status, evaluations(id, status, created_at, needs_human_review, review_reasons, human_review_completed_at, competency_results(level, competencies(key, name, is_essential)))), review_requests(status)')
     .eq('opportunity_id', opportunityId).eq('org_id', s.orgId).neq('status', 'draft').order('submitted_at', { ascending: true });
   if (error) throw mapDbError(error);
   return (data ?? []).map((a) => {
-    const att = (a.assessment_attempts as unknown as { status: string; evaluations: { id: string; status: string; needs_human_review: boolean; review_reasons: string[]; human_review_completed_at: string | null; competency_results: { level: string; competencies: { key: string; name: unknown; is_essential: boolean } }[] }[] }[])?.[0];
-    const ev = att?.evaluations?.[0] ?? null;
+    type Ev = { id: string; status: string; created_at: string; needs_human_review: boolean; review_reasons: string[]; human_review_completed_at: string | null; competency_results: { level: string; competencies: { key: string; name: unknown; is_essential: boolean } }[] };
+    type Att = { status: string; evaluations: Ev[] };
+    const rawAtt = a.assessment_attempts as unknown as Att | Att[] | null;
+    const att = Array.isArray(rawAtt) ? rawAtt[0] : rawAtt; // application_id is unique → PostgREST embeds an object
+    const ev = [...(att?.evaluations ?? [])].sort((x, y) => y.created_at.localeCompare(x.created_at))[0] ?? null; // latest
     const id = a.identity_snapshot as { legalName?: string; preferredName?: string | null } | null;
     return {
       id: a.id, status: a.status, submittedAt: a.submitted_at, legalName: id?.legalName ?? '', preferredName: id?.preferredName ?? null,

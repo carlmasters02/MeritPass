@@ -32,6 +32,8 @@ const EnvSchema = z
     APP_BASE_URL: z.url(),
     NEXT_PUBLIC_DEMO_MODE: z.enum(['true', 'false']).default('false').transform((v) => v === 'true'),
     CRON_SECRET: z.string().min(16),
+    /** Demo accounts' shared password (FR-ADM-02); only in the gitignored .env / deployment secrets. */
+    DEMO_PASSWORD: z.string().min(12).optional(),
     LOG_LEVEL: z.enum(['fatal', 'error', 'warn', 'info', 'debug', 'trace']).default('info'),
   })
   .superRefine((env, ctx) => {

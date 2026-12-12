@@ -4,7 +4,7 @@ create extension if not exists pgtap with schema extensions;
 -- Isolation: start from empty app tables inside this transaction (rolled back at the end, so local data survives).
 truncate table public.profiles, public.organizations, public.ai_operations, public.audit_events, public.consent_records,
   public.rate_limit_buckets, public.product_events cascade;
-select plan(52);
+select plan(53);
 
 create or replace function pg_temp.mkuser(p_id uuid, p_type text) returns void language sql as $$
   insert into auth.users (id, instance_id, aud, role, email, encrypted_password, email_confirmed_at,
@@ -39,6 +39,7 @@ select lives_ok($$ insert into opportunities(org_id, title, employment_type, des
 select pg_temp.act_as('b0000000-0000-0000-0000-00000000000b');
 select throws_ok($$ select store_analysis((select id from opportunities limit 1), null, '{}', '[]', '[]') $$,
                  '42501', null, 'clients cannot call store_analysis');
+select throws_ok($$ select demo_reset('xxxxxxxxxxxxxxxx', '{}') $$, '42501', null, 'clients cannot call demo_reset (FR-ADM-02 is server-only)');
 select pg_temp.as_server();
 select lives_ok($$ select store_analysis((select id from opportunities where title = 'SOC Intern'), null,
   '{"summary":{"en":"s","ja":"要約"}}',
