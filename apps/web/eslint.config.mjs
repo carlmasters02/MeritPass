@@ -23,6 +23,11 @@ const config = [
     rules: { 'no-restricted-imports': 'off' },
   },
   {
+    // E2E fixtures create confirmed synthetic users through the local admin API; never shipped.
+    files: ['tests/e2e/**'],
+    rules: { 'no-restricted-imports': 'off' },
+  },
+  {
     files: ['src/components/**', 'src/lib/**', 'src/app/**/*.tsx'],
     rules: {
       'no-restricted-imports': ['error', { patterns: [{ group: ['@/server/privileged/*'], message: 'Client/UI code must not import privileged modules' }] }],
