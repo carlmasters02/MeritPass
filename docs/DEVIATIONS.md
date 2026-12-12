@@ -13,3 +13,8 @@
 | DV-009 | 2026-12-12 | §21.4, §21.6 | Exemplars for live job analysis are single-requirement classification records (task `job_analysis`), rendered as labeling references | Only reviewed dataset available; full `JobAnalysisOutput` exemplars remain P0-deferred |
 | DV-010 | 2026-12-12 | §16.7 | Evaluation AI operations use `subject_id` = item response id (one active op per response), not the evaluation id | Unique active-op index would block the two passes and parallel items of one evaluation |
 | DV-011 | 2026-12-13 | §17.3 API 51 | `POST /admin/demo/reset` also accepts the server-to-server bearer secret (CRON_SECRET) | Bootstrap: the first admin account is itself created by the reset (`pnpm demo:reset`); still requires demo mode and `DEMO_PASSWORD` |
+| DV-012 | 2026-12-13 | §16.4 `opportunities` | Added optional `department` column (migration 0006) | Design brief screen 2 |
+| DV-013 | 2026-12-13 | §13.1 | 15 UI locales on student-facing routes (EN/JA only on employer/admin) | Founder language policy D-20261213-2; additional locales are machine-translated and fall back to English |
+| DV-014 | 2026-12-13 | §11 (SCR-EMP review) | Reference "Overall score", "Final score" and one-click Hire/Don't-hire not built | Conflict with §3.2 (no overall score) and FR-REV-08 (decisions after per-competency review + attestation) |
+| DV-015 | 2026-12-13 | §33 E2E | Browser/API E2E run against a production build (`next build && next start`) by default; `E2E_DEV=1` uses `next dev` | Matches the demo/deploy runtime; avoids dev live-reload flakiness |
+| DV-016 | 2026-12-13 | §17.3 | Added `PATCH /api/v1/me` (UI language) and `GET /employer/search` page | Language policy; design brief top search |

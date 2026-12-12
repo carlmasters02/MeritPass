@@ -12,9 +12,11 @@ Spec: PROJECT_SPEC.md v1.1.1 (frozen). Current stage: **H1 backend complete (API
 | A4 D-12 | **done** (D-20261212-6) |
 | A5 approval | blocked on A1–A4 |
 | H0 | open: CI not yet run on GitHub; Adaption V3 pending (RLS tests run locally ✔) |
-| H1 | backend + API E2E done (`tests/e2e/demo.api.spec.ts`, mock); UI pending founder reference |
-| H2 | live ai& verified via API: analysis, two-pass evaluation and generation (`E2E_AI_PROVIDER=aiand`); UI pending |
-| H3–H5 | not started |
+| H1 | **done**: browser + API E2E pass (mock and live) |
+| H2 | **done**: all E2E pass live (analysis 4/4, generation 3/3, scoring 22/22 in the final run) |
+| H3 | **done**: identity UI (+ AI katakana suggestion), per-competency review, flags, attestation, release, review requests |
+| H4 | partial: Adaption V3 ✔, preliminary benchmark ✔; V4 (paid) awaiting budget approval (A3); fairness suite + held-out set pending |
+| H5 | in progress: a11y (axe) ✔ on both portals, security checks ✔, JA review + rehearsals pending |
 
 ## Phase 0 tasks
 
@@ -66,11 +68,13 @@ Spec: PROJECT_SPEC.md v1.1.1 (frozen). Current stage: **H1 backend complete (API
 | T-5.07 | done (HCT, API) | FR-RES-01/02 | API 36–37, released by RLS after review |
 | T-4.01 | in_progress (HCT) | FR-ID-01..10 | API 4–6 (preview, save, katakana suggestion); UI pending |
 | T-7.0x demo reset | done (HCT, API) | FR-ADM-01/02, §35.2 | `demo_reset()` + API 51 + `pnpm demo:reset`: 0.37 s, repeatable; §35.2 orgs/users/opportunities, 3 pre-built applications evaluated after reset; admin AI-usage (API 47) and dataset-version card APIs |
-| UI (T-1.03, T-2.04, T-3.03, T-4.04, T-5.05 UI …) | waiting | — | Founder UI reference (D-20261212-3) |
+| UI (T-0.09, T-1.03, T-1.04, T-2.04, T-3.03, T-3.07, T-4.01, T-4.04, T-5.05, T-5.07, admin) | done (HCT) | FR-DASH, FR-I18N-01..03, NFR-A11Y-01 | Design system from reference (D-20261213-1); both portals; browser E2E + axe (0 serious/critical) mock and live |
 
 Statuses: `todo`, `in_progress`, `review`, `done`, `blocked`, `deferred (HCT)`, `cut (Cn)`.
 
 ## Daily log
+
+- 2026-12-13: UI built from the design reference + brief (D-20261213-1); language policy (D-20261213-2, 15 student languages via ai&); full browser run-through of both portals with axe; fixes from the run-through recorded in the commit log. All tests pass: unit 64, pgTAP 90, E2E 3/3 mock + 5/5 live.
 
 - 2026-12-13 (early): Demo reset (FR-ADM-02) 0.37 s. Fixed: plain `pnpm dev` failed without shell env (app `.env` symlink); applicant list ignored evaluations (one-to-one PostgREST embed). pgTAP 90/90, unit 61, E2E (mock) pass, build passes.
 

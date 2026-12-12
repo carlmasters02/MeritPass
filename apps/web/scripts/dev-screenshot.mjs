@@ -1,4 +1,4 @@
-// Dev-only screenshot helper (not a test): node tests/e2e/.shoot.mjs <email> <path> <out.png> [width] [locale]
+// Dev-only screenshot helper (docs/images): node scripts/dev-screenshot.mjs <email|-> <path> <out.png> [width] [locale]
 import { chromium } from '@playwright/test';
 const [email, path, out, width = '1440', locale = 'en'] = process.argv.slice(2);
 const base = 'http://localhost:3100';

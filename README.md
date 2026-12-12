@@ -1,2 +1,231 @@
-# MeritPass
-MeritPass is an AI-powered employment accessibility platform that helps international students in Japan overcome recruitment barriers and demonstrate real-world competencies through practical assessments, inclusive applications, and skills-based evaluation.
+<div align="center">
+
+# meritpass
+
+**Evidence of ability, not proxies.**
+
+MeritPass turns the job description an employer already uses into a short, practical assessment. It shows which requirements may screen out capable international students, and gives employers in Japan reviewable evidence of what each candidate can actually do. People make every decision.
+
+[![CI](https://github.com/carlmasters02/MeritPass/actions/workflows/ci.yml/badge.svg)](https://github.com/carlmasters02/MeritPass/actions/workflows/ci.yml)
+![Next.js 16](https://img.shields.io/badge/Next.js-16-1B1A2E)
+![Supabase](https://img.shields.io/badge/Postgres-RLS%20forced-6462F1)
+![ai&](https://img.shields.io/badge/inference-ai%26-6462F1)
+![Languages](https://img.shields.io/badge/student%20UI-15%20languages-4F4CE0)
+
+[How it works](#how-it-works) · [Screens](#screens) · [Architecture](#architecture) · [Quick start](#quick-start) · [Docs](#documentation) · [Security](#security)
+
+</div>
+
+---
+
+## Why MeritPass
+
+International students in Japan are often screened out by proxies before anyone sees what they can do:
+- a JLPT certificate level demanded for a job whose duties are internal notes;
+- "native Japanese" required for back-office work;
+- résumés accepted only in Japanese;
+- application forms that reject a name with diacritics or a single name.
+
+Employers, meanwhile, rarely have evidence beyond those proxies. MeritPass is the evaluation layer between them:
+- **For employers:** each requirement is checked against the duties, and barriers that may be broader than the job are flagged and explained. The employer then assesses the ability itself with job-specific tasks and reviews competency-level evidence.
+- **For students:** they apply from the employer's own link in their own language and keep their legal name exactly as written. They show their skills in their own words, and they see results only after a person has reviewed them.
+
+MeritPass is **not** a job board, an agency or an applicant tracking system. There is no public candidate database, no ranking and no overall score, and AI never decides. *MeritPass is designed so that employers make all hiring decisions. Its regulatory classification in Japan is under review.*
+
+## How it works
+
+```mermaid
+flowchart LR
+    A["1 · Import the job<br/>description you use"] --> B["2 · AI checks each<br/>requirement against duties"]
+    B --> C["3 · Possible barriers flagged<br/>and explained"]
+    C --> D{{"4 · Employer decides<br/>and approves"}}
+    D --> E["5 · AI generates a practical,<br/>job-specific assessment"]
+    E --> F["6 · Student applies and is<br/>assessed in their language"]
+    F --> G{{"7 · Employer reviews<br/>competency evidence and decides"}}
+    G --> H["Student sees results<br/>with their own words as evidence"]
+```
+
+| Differentiator | What it means in the product |
+|---|---|
+| **Intelligent requirement analysis** | The original description sits side by side with the AI analysis. Barriers such as certificate gates, "native" wording, Japanese-only applications and fair-recruitment topics are flagged by the AI **and guaranteed by code detectors**. The employer chooses to *assess the ability instead*, keep the requirement, make it preferred, or remove it. Nothing is changed for them. |
+| **Job-specific competency assessment** | Generated live from the approved competencies through a code-computed item plan. Each item is a work sample (log excerpt, email, runbook) with an answer key or a four-level rubric. Japanese is required only where the employer kept it as needed. |
+| **International application accessibility** | The legal name is stored verbatim in any script. Deterministic forms (Latin letters, full-width, NFC, katakana) are approved one by one, then checked against common Japanese form constraints. The student UI comes in 15 languages. |
+| **Evidence over verdicts** | Two independent AI scoring passes per answer, verbatim-quote checks and disagreement flags. Levels are given per competency; the employer opens each card, resolves each flag individually and attests before any decision. |
+
+## Screens
+
+<table>
+<tr>
+<td width="50%"><img src="docs/images/employer-dashboard-ja.png" alt="Employer dashboard in Japanese with needs-attention items, recent applicants and quick actions"/><br/><sub><b>Employer dashboard</b> (Japanese by default)</sub></td>
+<td width="50%"><img src="docs/images/requirement-analysis.png" alt="Requirement analysis with the original job description on the left and the AI analysis panel on the right"/><br/><sub><b>Requirement analysis</b>: original description left, AI panel right</sub></td>
+</tr>
+<tr>
+<td><img src="docs/images/evidence-review.png" alt="Evidence review with per-competency evidence, answer viewer and locked decision cards"/><br/><sub><b>Evidence review</b>: per-competency evidence, decisions locked until the review is complete</sub></td>
+<td><img src="docs/images/student-name-vi.png" alt="Student name screen in Vietnamese with legal name, approved forms and compatibility check"/><br/><sub><b>Name screen</b> in Vietnamese: legal name verbatim, approved forms, compatibility check</sub></td>
+</tr>
+<tr>
+<td><img src="docs/images/public-opportunity.png" alt="Public job page reached from the employer's link"/><br/><sub><b>Public job page</b> reached from the employer's own link</sub></td>
+<td><img src="docs/images/admin-datasets.png" alt="Admin dataset card with Adaption provenance and benchmark table"/><br/><sub><b>Dataset card and benchmark</b>, reported as measured</sub></td>
+</tr>
+</table>
+
+<sub>All organizations, people and answers are synthetic. Screenshots come from the local demo running the mock provider, so AI artifacts are labeled "Simulated output". With `AI_PROVIDER=aiand` they read "Generated by ai& (model)".</sub>
+
+## Architecture
+
+```mermaid
+flowchart LR
+    subgraph Client
+      B["Browser<br/>employer · student · admin"]
+    end
+    subgraph App["Next.js 16 on Vercel (Tokyo)"]
+      PX["proxy.ts<br/>locale · session · CSP"]
+      RT["API routes<br/>Zod → authz → service"]
+      SV["services"]
+      PRV["privileged<br/>(service role, actor re-checked)"]
+      AIL["AI layer<br/>strict schemas · rule checks · repair<br/>budget · labels"]
+    end
+    DB[("Supabase Postgres<br/>RLS forced on all 36 tables<br/>definer workflow functions<br/>append-only audit")]
+    AIAND["ai&<br/>live inference"]
+    ADP["Adaption<br/>offline dataset expansion"]
+    B --> PX --> RT --> SV
+    SV --> DB
+    SV --> PRV --> DB
+    SV --> AIL --> AIAND
+    ADP -. "reviewed exemplars<br/>(synthetic only)" .-> DB
+```
+
+The full diagrams are in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): request lifecycle, AI operation lifecycle, evaluation pipeline, state machines, data model, security layers, identity engine, dataset pipeline, i18n and deployment.
+
+### Tech stack
+
+| Layer | Choice |
+|---|---|
+| App | Next.js 16 (App Router, Turbopack), React 19, TypeScript 5.9 (strict) |
+| UI | Tailwind CSS 4 with design tokens, Urbanist + Zen Kaku Gothic New + Be Vietnam Pro, lucide icons, next-intl (15 locales) |
+| Data | Supabase Postgres + Auth, row-level security, `SECURITY DEFINER` workflow functions, pgTAP |
+| Contracts | Zod 4 schemas shared by the API and the AI (`packages/contracts`) |
+| Identity | `packages/identity-kit`: pure TypeScript, no app dependencies |
+| AI | ai& (OpenAI-compatible, strict JSON schema); Adaption SDK 0.21 (offline tools) |
+| Quality | Vitest, Playwright (API, browser, axe), ESLint, gitleaks, Dependabot, GitHub Actions |
+
+## Sponsors
+
+| Sponsor | Role | Status |
+|---|---|---|
+| **ai&** | All live inference: requirement analysis, assessment generation, two-pass scoring, katakana suggestions, plus machine translation of the student UI | Verified live (gate A1). In the final run-through every live call succeeded: analysis 4/4, generation 3/3, scoring 22/22 |
+| **Adaption** | Offline multilingual dataset expansion (EN → JA/VI), localization and evaluation coverage for requirement classification | Verified through credit estimates (V1–V3, gate A2). Preliminary benchmark: **no measurable difference** between no examples, team examples and team + Adaption examples, reported as measured in [docs/benchmark.md](docs/benchmark.md). Paid processing (V4) awaits budget approval |
+
+## Quick start
+
+**Prerequisites:**
+- Node.js 24 and pnpm 9.15;
+- Docker, for local Supabase;
+- optionally Python 3.12+ for the dataset and verification tools.
+
+```bash
+git clone https://github.com/carlmasters02/MeritPass.git && cd MeritPass
+pnpm install
+cp .env.example .env                 # fill in values; .env is gitignored
+pnpm exec supabase start             # local Postgres + Auth
+pnpm db:reset                        # migrations + reviewed exemplars
+pnpm dev                             # http://localhost:3000
+```
+
+**Demo data.** Set `NEXT_PUBLIC_DEMO_MODE=true` and a `DEMO_PASSWORD` in `.env`, start the app, then run:
+
+```bash
+pnpm demo:reset   # ≈ 0.4 s; synthetic orgs, accounts, a draft job and a published job with three applications
+```
+
+Demo accounts (all sharing `DEMO_PASSWORD`):
+
+| Role | Email |
+|---|---|
+| Employer (Japanese UI) | `sato.haruka@asanoha.example.jp` |
+| Employer (Japanese UI) | `hr@kitanoumi.example.jp` |
+| Students | `anh@students.example.jp`, `kalinda@students.example.jp`, `maria@students.example.jp` |
+| Admin | `admin@meritpass.example.jp` |
+
+**Live AI.** Set `AI_PROVIDER=aiand` and `AIAND_API_KEY`. With `AI_PROVIDER=mock`, every AI step runs offline with clearly labeled simulated output.
+
+## Testing
+
+```bash
+pnpm lint         # ESLint + "every API route calls an authz helper" check
+pnpm typecheck
+pnpm test         # unit: contracts, identity-kit, web (scoring, aggregation, detectors, template, AI runner, security)
+pnpm test:db      # pgTAP: RLS matrix + full workflow with deny cases (90 assertions)
+pnpm test:e2e     # Playwright on a production build: API thin slice, demo reset,
+                  # browser run-through of both portals + axe (0 serious/critical)
+E2E_AI_PROVIDER=aiand pnpm test:e2e   # the same against live ai&, including live generation
+```
+
+| Suite | Result at the last run |
+|---|---|
+| Unit | 64 passed |
+| Database (pgTAP) | 90/90 |
+| E2E, mock | 3/3 passed (2 live-only skipped) |
+| E2E, live ai& | 5/5 passed |
+| Accessibility (axe, both portals) | 0 serious or critical violations |
+
+## Project structure
+
+```text
+apps/web            Next.js app: portals, API (52 routes), AI layer, services, tests
+packages/contracts  Zod contracts shared by the API and the AI
+packages/identity-kit  Name validation, deterministic forms, compatibility checks
+supabase/           Migrations (schema, RLS, functions, workflow, demo reset) and pgTAP tests
+tools/              Sponsor verification, dataset import, benchmark, i18n, demo reset
+docs/               Architecture, AI, security, legal, operations, design, decisions, progress
+PROJECT_SPEC.md     The authoritative product and engineering specification
+```
+
+## Documentation
+
+| Document | Contents |
+|---|---|
+| [PROJECT_SPEC.md](PROJECT_SPEC.md) | Product and engineering specification (v1.1.1) |
+| [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | System diagrams and data flows |
+| [docs/AI.md](docs/AI.md) | AI steps, validation, labels, sponsors |
+| [docs/benchmark.md](docs/benchmark.md) | Preliminary benchmark, reported as measured |
+| [docs/design-system.md](docs/design-system.md) | Tokens, the "stamp", adapted reference patterns, accessibility rules |
+| [docs/I18N.md](docs/I18N.md) | Languages, fallback and translation workflow |
+| [docs/OPERATIONS.md](docs/OPERATIONS.md) | Configuration, runbooks, demo-day checklist |
+| [docs/LEGAL.md](docs/LEGAL.md) | Positioning, APPI, fair recruitment, responsible AI |
+| [SECURITY.md](SECURITY.md) | Reporting and controls overview |
+| [docs/security-checklist.md](docs/security-checklist.md) | Control-by-control status |
+| [docs/DECISIONS.md](docs/DECISIONS.md) · [docs/DEVIATIONS.md](docs/DEVIATIONS.md) · [docs/PROGRESS.md](docs/PROGRESS.md) | Decision log, spec deviations, delivery status |
+| [CONTRIBUTING.md](CONTRIBUTING.md) · [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) | How to contribute |
+
+## Security
+
+The defenses are layered:
+- Row-level security forced on every table, and `SECURITY DEFINER` workflow functions with explicit identity checks.
+- An append-only audit log, and immutable published content.
+- Zod contracts and an authorization helper on every route, with same-origin checks on mutations.
+- CSP with nonces, rate limits, and redacted logs.
+- AI output treated as untrusted until validated.
+
+Report vulnerabilities privately; see [SECURITY.md](SECURITY.md).
+
+## Roadmap
+
+- **Before the demo:**
+  - Japanese UI fluency review.
+  - Native review of the machine-translated student languages.
+  - The fairness equivalence suite and a held-out evaluation set.
+  - Adaption V4 processing, once its budget is approved.
+  - Rehearsals.
+- **After the hackathon:**
+  - Organization profile editing and team invitations.
+  - Assessment item add and reorder, and per-item regeneration.
+  - Side-by-side compare view.
+  - Data deletion UI.
+  - Native-reviewed translations of assessment content.
+
+## License
+
+The license has not been chosen yet. Until a `LICENSE` file is added, all rights are reserved by the founders. Third-party licenses are listed in [docs/LEGAL.md](docs/LEGAL.md).
+
+<div align="center"><sub>Qualified people deserve the opportunity to demonstrate their abilities, and employers deserve reliable evidence of those abilities.</sub></div>
