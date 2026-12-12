@@ -15,7 +15,7 @@ Spec: PROJECT_SPEC.md v1.1.1 (frozen). Current stage: **H5 (polish and rehearsal
 | H1 | **done**: browser + API E2E pass (mock and live) |
 | H2 | **done**: all E2E pass live (analysis 4/4, generation 3/3, scoring 22/22 in the final run) |
 | H3 | **done**: identity UI (+ AI katakana suggestion), per-competency review, flags, attestation, release, review requests |
-| H4 | partial: Adaption V3 ✔, preliminary benchmark ✔; V4 paid run **started** 2026-12-13 within the approved budget (estimate 1 credit). It was stalled on Adaption's side at 0% after 45 min, with resume/download pending (`docs/verification/adaption-v4-*.json`). Fairness suite and held-out set pending |
+| H4 | partial: Adaption V3 ✔, preliminary benchmark ✔; V4 paid run **started** 2026-12-13 within the approved budget (estimate 1 credit). **Stalled on Adaption's side:** still `running` at 0/30 rows after 1 h 47 min (106 polls across two reports in `docs/verification/adaption-v4-*.json`; Adaption's estimate was 11 min). Raise run `dataset-15df9216…` with Adaption. If it completes later, download it with `--resume-dataset-id` (spends nothing). Fairness suite and held-out set pending |
 | H5 | in progress: a11y (axe) ✔ on both portals, security checks ✔, JA review + rehearsals pending |
 
 ## Phase 0 tasks
