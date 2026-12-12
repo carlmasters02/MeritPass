@@ -161,8 +161,8 @@ export function mapAnalysis(input: JobAnalysisInput, out: JobAnalysisOutput) {
       flags: h.kind !== 'language_gate' ? ['potential_fair_recruitment_risk']
         : h.label === 'japanese_only_application' ? ['possible_proxy_requirement', 'needs_clarification'] : ['language_certificate_gate', 'needs_clarification'],
       rationale: {
-        en: 'Added by MeritPass rules: this passage was detected in the job description and needs an employer decision.',
-        ja: 'MeritPassのルールにより追加：この記載が求人票で検出されたため、採用担当者の判断が必要です。',
+        en: 'Added by meritPass rules: this passage was detected in the job description and needs an employer decision.',
+        ja: 'meritPassのルールにより追加：この記載が求人票で検出されたため、採用担当者の判断が必要です。',
       },
       confidence: 'low', suggestedAssessmentMethod: null, clarificationQuestion: null, origin: 'system',
     });

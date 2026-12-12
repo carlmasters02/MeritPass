@@ -179,6 +179,14 @@ test('employer and student portals, end to end in the browser', async ({ browser
   await settle(e);
   await expect(e.getByText(ja.review.status.interview_invited).first()).toBeVisible();
 
+  // ---------- Every employer sidebar page renders (with data present) ----------
+  for (const path of ['/ja/employer', '/ja/employer/opportunities', '/ja/employer/applicants', '/ja/employer/assessments', '/ja/employer/company', '/ja/employer/search?q=Security']) {
+    const resp = await e.goto(path);
+    expect(resp?.status(), path).toBe(200);
+    await expect(e.getByRole('img', { name: 'meritPass' }).first()).toBeVisible();
+    await a11y(e, `sidebar ${path}`);
+  }
+
   // ---------- Student sees released results ----------
   await s.goto('/en/student');
   await s.getByRole('link', { name: en.student.dash.next.results }).click();

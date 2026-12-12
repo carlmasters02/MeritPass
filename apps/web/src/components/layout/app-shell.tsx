@@ -39,7 +39,7 @@ export async function AppShell({ children }: { children: React.ReactNode }) {
     <div className="min-h-dvh md:grid md:grid-cols-[var(--mp-sidebar-width)_1fr] md:bg-[linear-gradient(to_right,var(--mp-canvas)_var(--mp-sidebar-width),var(--mp-paper)_var(--mp-sidebar-width))]">
       <aside className="bg-canvas md:sticky md:top-0 md:flex md:h-dvh md:flex-col md:items-stretch md:py-6">
         <div className="flex items-center justify-between px-4 py-3 md:block md:px-3 md:py-0">
-          <Link href="/dashboard" className="block rounded-control px-1 md:text-center"><Wordmark /></Link>
+          <Link href="/dashboard" className="block rounded-control px-1 md:flex md:justify-center"><Wordmark className="h-9 md:h-12" /></Link>
           <div className="md:hidden"><SignOutButton label={t('signOut')} compact /></div>
         </div>
         <nav aria-label={t('primaryNav')} className="flex gap-1 overflow-x-auto px-3 pb-3 md:mt-10 md:flex-col md:gap-3 md:overflow-visible md:pb-0">

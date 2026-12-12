@@ -1,6 +1,6 @@
 # Design system
 
-MeritPass's visual system was derived from one reference screen and a short written brief from the design team (decision D-20261213-1). This document records what was taken from the reference, what was inferred, and the rules every screen follows.
+meritPass's visual system was derived from one reference screen and a short written brief from the design team (decision D-20261213-1). This document records what was taken from the reference, what was inferred, and the rules every screen follows.
 
 ## Source and method
 
@@ -31,6 +31,21 @@ MeritPass's visual system was derived from one reference screen and a short writ
 - **Other scripts:** the platform's own fonts.
 - **Weights:** body text is set at weight 500, because Urbanist 400 renders thinner than the reference.
 
+## Logo and name
+
+- **Name:** written **meritPass**: lowercase m, capital P, one word. Repository and URL names are unchanged.
+- **Source:** the founder supplied a PNG on 2026-12-13. It was traced to vector, and the trace matches the original when rendered at 2×.
+- **Files:**
+  - `apps/web/public/brand/meritpass-logo.svg`: the lockup.
+  - `apps/web/public/brand/meritpass-mark.svg`: the mark alone.
+  - `apps/web/src/app/icon.svg`: the favicon, which turns white when the browser uses dark mode.
+- **Colors:** the brand's own colors, black for the mark and `#424242` for the word, live in the SVG and are not restyled by tokens. The word measures about 9.6:1 against the canvas.
+- **Use:** the `Wordmark` component sizes the logo by height:
+  - 48 px in the sidebar;
+  - 36 px in the mobile app bar;
+  - 40–48 px in the public header.
+- **Fit with the stamp:** the mark's offset double frame is a pass card with its edge showing. It is the same gesture as the stamp below, so the logo and the UI's one bold element read as one system.
+
 ## The stamp
 
 The one bold element is the reference's ink outline with a hard offset shadow. It maps onto the 判子 (hanko) stamp that marks approvals in Japanese workplaces, and it is reserved for:
@@ -42,7 +57,7 @@ Nothing else casts a shadow.
 
 ## Patterns adapted from the reference
 
-| Reference | MeritPass | Why |
+| Reference | meritPass | Why |
 |---|---|---|
 | Overall score and final score 4.38/5 | Evidence strip: one segment per competency, tinted by level | No overall score (§3.2) |
 | One-click Hire / Don't hire cards | Decision cards (interview, more information, decline), locked until per-competency review and attestation | FR-REV-08 and FR-REV-10 |

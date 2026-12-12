@@ -1,10 +1,10 @@
 <div align="center">
 
-# meritpass
+<img src="docs/images/meritpass-logo.svg" alt="meritPass" width="340">
 
 **Evidence of ability, not proxies.**
 
-MeritPass turns the job description an employer already uses into a short, practical assessment. It shows which requirements may screen out capable international students, and gives employers in Japan reviewable evidence of what each candidate can actually do. People make every decision.
+meritPass turns the job description an employer already uses into a short, practical assessment. It shows which requirements may screen out capable international students, and gives employers in Japan reviewable evidence of what each candidate can actually do. People make every decision.
 
 [![CI](https://github.com/carlmasters02/MeritPass/actions/workflows/ci.yml/badge.svg)](https://github.com/carlmasters02/MeritPass/actions/workflows/ci.yml)
 ![Next.js 16](https://img.shields.io/badge/Next.js-16-1B1A2E)
@@ -18,7 +18,7 @@ MeritPass turns the job description an employer already uses into a short, pract
 
 ---
 
-## Why MeritPass
+## Why meritPass
 
 International students in Japan are often screened out by proxies before anyone sees what they can do:
 - a JLPT certificate level demanded for a job whose duties are internal notes;
@@ -26,11 +26,11 @@ International students in Japan are often screened out by proxies before anyone 
 - résumés accepted only in Japanese;
 - application forms that reject a name with diacritics or a single name.
 
-Employers, meanwhile, rarely have evidence beyond those proxies. MeritPass is the evaluation layer between them:
+Employers, meanwhile, rarely have evidence beyond those proxies. meritPass is the evaluation layer between them:
 - **For employers:** each requirement is checked against the duties, and barriers that may be broader than the job are flagged and explained. The employer then assesses the ability itself with job-specific tasks and reviews competency-level evidence.
 - **For students:** they apply from the employer's own link in their own language and keep their legal name exactly as written. They show their skills in their own words, and they see results only after a person has reviewed them.
 
-MeritPass is **not** a job board, an agency or an applicant tracking system. There is no public candidate database, no ranking and no overall score, and AI never decides. *MeritPass is designed so that employers make all hiring decisions. Its regulatory classification in Japan is under review.*
+meritPass is **not** a job board, an agency or an applicant tracking system. There is no public candidate database, no ranking and no overall score, and AI never decides. *meritPass is designed so that employers make all hiring decisions. Its regulatory classification in Japan is under review.*
 
 ## How it works
 

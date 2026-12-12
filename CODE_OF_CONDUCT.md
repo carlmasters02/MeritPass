@@ -1,6 +1,6 @@
 # Code of conduct
 
-MeritPass exists so that people are judged on what they can do, not on where they come from. We hold our own community to the same standard.
+meritPass exists so that people are judged on what they can do, not on where they come from. We hold our own community to the same standard.
 
 ## Our commitments
 

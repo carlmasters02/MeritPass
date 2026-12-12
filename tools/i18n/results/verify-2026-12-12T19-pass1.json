@@ -1,0 +1,1111 @@
+{
+  "date": "2026-12-12",
+  "reviewer": "deepseek-ai/deepseek-v4-pro-0813",
+  "usage": {
+    "in": 202117,
+    "out": 202924
+  },
+  "summary": {
+    "ja": {
+      "checked": 690,
+      "unreviewed": 40,
+      "ok": 684,
+      "minor": 1,
+      "major": 5,
+      "corrected": 6,
+      "removedToEnglish": 0,
+      "minorKept": 0
+    },
+    "zh": {
+      "checked": 280,
+      "unreviewed": 0,
+      "ok": 280,
+      "minor": 0,
+      "major": 0,
+      "corrected": 0,
+      "removedToEnglish": 0,
+      "minorKept": 0
+    },
+    "ko": {
+      "checked": 280,
+      "unreviewed": 0,
+      "ok": 280,
+      "minor": 0,
+      "major": 0,
+      "corrected": 0,
+      "removedToEnglish": 0,
+      "minorKept": 0
+    },
+    "vi": {
+      "checked": 280,
+      "unreviewed": 0,
+      "ok": 279,
+      "minor": 1,
+      "major": 0,
+      "corrected": 1,
+      "removedToEnglish": 0,
+      "minorKept": 0
+    },
+    "ne": {
+      "checked": 280,
+      "unreviewed": 0,
+      "ok": 276,
+      "minor": 1,
+      "major": 3,
+      "corrected": 4,
+      "removedToEnglish": 0,
+      "minorKept": 0
+    },
+    "id": {
+      "checked": 280,
+      "unreviewed": 0,
+      "ok": 276,
+      "minor": 4,
+      "major": 0,
+      "corrected": 4,
+      "removedToEnglish": 0,
+      "minorKept": 0
+    },
+    "my": {
+      "checked": 280,
+      "unreviewed": 0,
+      "ok": 261,
+      "minor": 17,
+      "major": 2,
+      "corrected": 19,
+      "removedToEnglish": 0,
+      "minorKept": 0
+    },
+    "th": {
+      "checked": 279,
+      "unreviewed": 0,
+      "ok": 276,
+      "minor": 2,
+      "major": 1,
+      "corrected": 2,
+      "removedToEnglish": 1,
+      "minorKept": 0
+    },
+    "mn": {
+      "checked": 280,
+      "unreviewed": 0,
+      "ok": 252,
+      "minor": 6,
+      "major": 22,
+      "corrected": 28,
+      "removedToEnglish": 0,
+      "minorKept": 0
+    },
+    "si": {
+      "checked": 280,
+      "unreviewed": 0,
+      "ok": 264,
+      "minor": 11,
+      "major": 5,
+      "corrected": 16,
+      "removedToEnglish": 0,
+      "minorKept": 0
+    },
+    "bn": {
+      "checked": 280,
+      "unreviewed": 0,
+      "ok": 280,
+      "minor": 0,
+      "major": 0,
+      "corrected": 0,
+      "removedToEnglish": 0,
+      "minorKept": 0
+    },
+    "es": {
+      "checked": 280,
+      "unreviewed": 0,
+      "ok": 277,
+      "minor": 2,
+      "major": 1,
+      "corrected": 3,
+      "removedToEnglish": 0,
+      "minorKept": 0
+    },
+    "pt": {
+      "checked": 280,
+      "unreviewed": 0,
+      "ok": 279,
+      "minor": 1,
+      "major": 0,
+      "corrected": 1,
+      "removedToEnglish": 0,
+      "minorKept": 0
+    },
+    "fr": {
+      "checked": 280,
+      "unreviewed": 0,
+      "ok": 280,
+      "minor": 0,
+      "major": 0,
+      "corrected": 0,
+      "removedToEnglish": 0,
+      "minorKept": 0
+    }
+  },
+  "details": {
+    "ja": [
+      {
+        "key": "review.flagsOpen",
+        "verdict": "major",
+        "issue": "The plural distinction from the source is lost, and the translation does not preserve the ICU MessageFormat plural syntax.",
+        "source": "{n, plural, one {# flagged score to resolve} other {# flagged scores to resolve}}",
+        "before": "要対応のフラグ付き採点：{n}件",
+        "backTranslation": "Flagged scoring requiring action: {n} items",
+        "after": "{n, plural, one {要対応のフラグ付き採点 # 件} other {要対応のフラグ付き採点 # 件}}",
+        "action": "corrected",
+        "recheck": "ok"
+      },
+      {
+        "key": "employer.applicants",
+        "verdict": "major",
+        "issue": "The Japanese plural rule omits the 'one' category, so for n=1 it will incorrectly show '応募者 1名' instead of a singular form.",
+        "source": "{n, plural, =0 {No applicants} one {# applicant} other {# applicants}}",
+        "before": "{n, plural, =0 {応募者なし} other {応募者 #名}}",
+        "backTranslation": "{n, plural, =0 {No applicants} other {# applicants}}",
+        "after": "{n, plural, =0 {応募者なし} one {応募者 #名} other {応募者 #名}}",
+        "action": "corrected",
+        "recheck": "ok"
+      },
+      {
+        "key": "student.id.explain.ascii_folded",
+        "verdict": "major",
+        "issue": "The plural form 'one' is missing, so the message for exactly one accent is not handled.",
+        "source": "{n, plural, =0 {Punctuation normalized.} one {# accent removed.} other {# accents removed.}}",
+        "before": "{n, plural, =0 {記号を標準化しました。} other {アクセント記号を#個取り除きました。}}",
+        "backTranslation": "{n, plural, =0 {Punctuation standardized.} other {# accent marks removed.}}",
+        "after": "{n, plural, =0 {記号を標準化しました。} one {アクセント記号を#個取り除きました。} other {アクセント記号を#個取り除きました。}}",
+        "action": "corrected",
+        "recheck": "ok"
+      },
+      {
+        "key": "player.shows",
+        "verdict": "major",
+        "issue": "The translation changes the meaning from 'Shows' to 'Ability to confirm', which is incorrect.",
+        "source": "Shows: {competency}",
+        "before": "確認する能力：{competency}",
+        "backTranslation": "Ability to confirm: {competency}",
+        "after": "表示：{competency}",
+        "action": "corrected",
+        "recheck": "ok"
+      },
+      {
+        "key": "admin.col.kind",
+        "verdict": "minor",
+        "issue": "Task is translated as processing, which is less direct than the standard UI term for task.",
+        "source": "Task",
+        "before": "処理",
+        "backTranslation": "Processing",
+        "after": "タスク",
+        "action": "corrected",
+        "recheck": "ok"
+      },
+      {
+        "key": "admin.col.source",
+        "verdict": "major",
+        "issue": "Source is translated as type, which changes the meaning.",
+        "source": "Source",
+        "before": "種別",
+        "backTranslation": "Type",
+        "after": "ソース",
+        "action": "corrected",
+        "recheck": "ok"
+      }
+    ],
+    "zh": [],
+    "ko": [],
+    "vi": [
+      {
+        "key": "student.hub.consentIntro",
+        "verdict": "minor",
+        "issue": "The source says 'before you submit' without specifying an application, while the target adds 'đơn' (application), which may be slightly misleading in a general submission context.",
+        "source": "Please read and agree to the following before you submit.",
+        "before": "Vui lòng đọc và đồng ý với các điều khoản sau trước khi nộp đơn.",
+        "backTranslation": "Please read and agree to the following terms before submitting the application.",
+        "after": "Vui lòng đọc và đồng ý với các điều khoản sau trước khi bạn nộp.",
+        "action": "corrected",
+        "recheck": "ok"
+      }
+    ],
+    "ne": [
+      {
+        "key": "student.save",
+        "verdict": "major",
+        "issue": "The word 'बचत' means savings (as in money), not the action of saving data.",
+        "source": "Save",
+        "before": "बचत गर्नुहोस्",
+        "backTranslation": "Save",
+        "after": "सुरक्षित गर्नुहोस्",
+        "action": "corrected",
+        "recheck": "ok"
+      },
+      {
+        "key": "student.saved",
+        "verdict": "major",
+        "issue": "The word 'बचत' means savings (as in money), not the action of saving data.",
+        "source": "Saved",
+        "before": "बचत भयो",
+        "backTranslation": "Saved",
+        "after": "सुरक्षित भयो",
+        "action": "corrected",
+        "recheck": "ok"
+      },
+      {
+        "key": "student.dash.subtitle",
+        "verdict": "major",
+        "issue": "The word 'बचत' means savings (as in money), not the action of saving data.",
+        "source": "Apply through an employer’s link. Your progress is saved.",
+        "before": "नियोक्ताको लिङ्क मार्फत आवेदन दिनुहोस्। तपाईंको प्रगति बचत हुन्छ।",
+        "backTranslation": "Apply through the employer's link. Your progress is saved.",
+        "after": "नियोक्ताको लिङ्क मार्फत आवेदन दिनुहोस्। तपाईंको प्रगति सुरक्षित हुन्छ।",
+        "action": "corrected",
+        "recheck": "ok"
+      },
+      {
+        "key": "student.hub.next.human.title",
+        "verdict": "minor",
+        "issue": "The verb 'गर्छन्' is plural/honorific but the subject 'एक व्यक्ति' is singular, creating a grammatical mismatch.",
+        "source": "A person reviews the evidence",
+        "before": "एक व्यक्तिले प्रमाणहरूको समीक्षा गर्छन्",
+        "backTranslation": "A person reviews the evidence",
+        "after": "एक व्यक्तिले प्रमाणहरूको समीक्षा गर्छ",
+        "action": "corrected",
+        "recheck": "ok"
+      }
+    ],
+    "id": [
+      {
+        "key": "pub.showTitle",
+        "verdict": "minor",
+        "issue": "The translation uses informal 'kamu' while the rest of the UI uses formal 'Anda'.",
+        "source": "What you will show",
+        "before": "Apa yang akan kamu tunjukkan",
+        "backTranslation": "What you will show",
+        "after": "Apa yang akan Anda tunjukkan",
+        "action": "corrected",
+        "recheck": "ok"
+      },
+      {
+        "key": "pub.showBody",
+        "verdict": "minor",
+        "issue": "The translation uses informal 'kamu' while the rest of the UI uses formal 'Anda'.",
+        "source": "You will complete short work tasks based on this role. The employer sees the evidence of each ability, not a single score.",
+        "before": "Kamu akan menyelesaikan tugas kerja singkat berdasarkan peran ini. Pemberi kerja akan melihat bukti dari setiap kemampuan, bukan sekadar satu skor tunggal.",
+        "backTranslation": "You will complete short work tasks based on this role. The employer will see evidence of each ability, not just a single score.",
+        "after": "Anda akan menyelesaikan tugas kerja singkat berdasarkan peran ini. Pemberi kerja akan melihat bukti dari setiap kemampuan, bukan sekadar satu skor tunggal.",
+        "action": "corrected",
+        "recheck": "ok"
+      },
+      {
+        "key": "results.requestOpen",
+        "verdict": "minor",
+        "issue": "The translation adds 'sedang diproses' (being processed), which is not in the source and changes the meaning from a simple status label.",
+        "source": "Review requested",
+        "before": "Permintaan tinjauan sedang diproses",
+        "backTranslation": "Review request is being processed",
+        "after": "Permintaan tinjauan",
+        "action": "corrected",
+        "recheck": "minor"
+      },
+      {
+        "key": "errors.FORBIDDEN",
+        "verdict": "minor",
+        "issue": "The translation adds 'halaman' (page), which is not in the source and may be too specific.",
+        "source": "You do not have access to this.",
+        "before": "Anda tidak memiliki akses ke halaman ini.",
+        "backTranslation": "You do not have access to this page.",
+        "after": "Anda tidak memiliki akses ke ini.",
+        "action": "corrected",
+        "recheck": "ok"
+      }
+    ],
+    "my": [
+      {
+        "key": "auth.signInTitle",
+        "verdict": "minor",
+        "issue": "The translation is too vague and inconsistent with the other 'Sign in' translations.",
+        "source": "Sign in",
+        "before": "ဝင်ရောက်ပါ",
+        "backTranslation": "Enter",
+        "after": "အကောင့်ဝင်ရန်",
+        "action": "corrected",
+        "recheck": "ok"
+      },
+      {
+        "key": "pub.type.internship",
+        "verdict": "minor",
+        "issue": "The English word 'Internship' is redundantly included in parentheses after the Burmese translation.",
+        "source": "Internship",
+        "before": "အလုပ်သင် (Internship)",
+        "backTranslation": "Internship (Internship)",
+        "after": "အလုပ်သင်",
+        "action": "corrected",
+        "recheck": "ok"
+      },
+      {
+        "key": "pub.tasks",
+        "verdict": "major",
+        "issue": "The word 'task' is missing; the translation only says 'items'.",
+        "source": "{n, plural, one {# task} other {# tasks}}",
+        "before": "{n, plural, one {# ခု} other {# ခု}}",
+        "backTranslation": "{n, plural, one {# items} other {# items}}",
+        "after": "{n, plural, one {# ခု တာဝန်} other {# ခု တာဝန်များ}}",
+        "action": "corrected",
+        "recheck": "ok"
+      },
+      {
+        "key": "errors.CONFLICT",
+        "verdict": "minor",
+        "issue": "The word 'Load' is left in English instead of being translated into Burmese.",
+        "source": "This was changed by someone else. Reload and try again.",
+        "before": "ဤအချက်အလက်ကို အခြားသူတစ်ဦးမှ ပြောင်းလဲလိုက်ပါသည်။ ပြန်လည် Load လုပ်ပြီး ထပ်မံကြိုးစားပါ။",
+        "backTranslation": "This information was changed by another person. Reload and try again.",
+        "after": "ဤအချက်အလက်ကို အခြားသူတစ်ဦးမှ ပြောင်းလဲလိုက်ပါသည်။ ပြန်လည်စတင်ပြီး ထပ်မံကြိုးစားပါ။",
+        "action": "corrected",
+        "recheck": "ok"
+      },
+      {
+        "key": "player.material.log",
+        "verdict": "minor",
+        "issue": "The word 'Log' is left in English instead of being translated into Burmese.",
+        "source": "Log excerpt",
+        "before": "Log မှ ကောက်နုတ်ချက်",
+        "backTranslation": "Excerpt from Log",
+        "after": "မှတ်တမ်းမှ ကောက်နုတ်ချက်",
+        "action": "corrected",
+        "recheck": "ok"
+      },
+      {
+        "key": "player.material.chat",
+        "verdict": "minor",
+        "issue": "The Burmese word 'ချက်တင်' is a literal transliteration of 'chat' and is not a natural or commonly used term in Burmese UI.",
+        "source": "Chat",
+        "before": "ချက်တင် (Chat)",
+        "backTranslation": "Chat (Chat)",
+        "after": "စကားပြော",
+        "action": "corrected",
+        "recheck": "ok"
+      },
+      {
+        "key": "provenance.template",
+        "verdict": "minor",
+        "issue": "The Burmese word 'ပုံစံ' is a natural translation for 'template', so the parenthetical English is redundant and inconsistent with UI conventions.",
+        "source": "Template",
+        "before": "ပုံစံ (Template)",
+        "backTranslation": "Template (Template)",
+        "after": "ပုံစံ",
+        "action": "corrected",
+        "recheck": "ok"
+      },
+      {
+        "key": "student.optional",
+        "verdict": "minor",
+        "issue": "The Burmese word 'စိတ်ကြိုက်' means 'as one likes' and is not the standard term for 'optional' in UI contexts; the parenthetical English is also redundant.",
+        "source": "Optional",
+        "before": "စိတ်ကြိုက် (Optional)",
+        "backTranslation": "Optional (Optional)",
+        "after": "ရွေးချယ်ခွင့်",
+        "action": "corrected",
+        "recheck": "ok"
+      },
+      {
+        "key": "student.save",
+        "verdict": "minor",
+        "issue": "The future tense is slightly inconsistent with typical button labels, which usually use the imperative or plain verb form.",
+        "source": "Save",
+        "before": "သိမ်းဆည်းမည်",
+        "backTranslation": "Will save",
+        "after": "သိမ်းဆည်းပါ",
+        "action": "corrected",
+        "recheck": "ok"
+      },
+      {
+        "key": "student.dash.nameCta",
+        "verdict": "minor",
+        "issue": "The future tense is slightly inconsistent with typical button labels, which usually use the imperative or plain verb form.",
+        "source": "Add my name",
+        "before": "ကျွန်ုပ်၏အမည်ကို ဖြည့်သွင်းမည်",
+        "backTranslation": "I will enter my name",
+        "after": "ကျွန်ုပ်၏အမည်ကို ဖြည့်သွင်းပါ",
+        "action": "corrected",
+        "recheck": "ok"
+      },
+      {
+        "key": "student.dash.next.continue",
+        "verdict": "minor",
+        "issue": "The future tense is slightly inconsistent with typical button labels, which usually use the imperative or plain verb form.",
+        "source": "Continue",
+        "before": "ဆက်လက်လုပ်ဆောင်မည်",
+        "backTranslation": "Will continue",
+        "after": "ဆက်လက်လုပ်ဆောင်ပါ",
+        "action": "corrected",
+        "recheck": "ok"
+      },
+      {
+        "key": "student.dash.next.continueAssessment",
+        "verdict": "minor",
+        "issue": "The future tense is slightly inconsistent with typical button labels, which usually use the imperative or plain verb form.",
+        "source": "Continue assessment",
+        "before": "စစ်ဆေးမှုအား ဆက်လက်လုပ်ဆောင်မည်",
+        "backTranslation": "Will continue the assessment",
+        "after": "စစ်ဆေးမှုအား ဆက်လက်လုပ်ဆောင်ပါ",
+        "action": "corrected",
+        "recheck": "ok"
+      },
+      {
+        "key": "student.dash.next.results",
+        "verdict": "minor",
+        "issue": "The future tense is slightly inconsistent with typical button labels, which usually use the imperative or plain verb form.",
+        "source": "See results",
+        "before": "ရလဒ်များကို ကြည့်မည်",
+        "backTranslation": "Will view results",
+        "after": "ရလဒ်များကို ကြည့်ရှုပါ",
+        "action": "corrected",
+        "recheck": "ok"
+      },
+      {
+        "key": "student.dash.next.view",
+        "verdict": "minor",
+        "issue": "The future tense is slightly inconsistent with typical button labels, which usually use the imperative or plain verb form.",
+        "source": "View",
+        "before": "ကြည့်ရှုမည်",
+        "backTranslation": "Will view",
+        "after": "ကြည့်ရှုပါ",
+        "action": "corrected",
+        "recheck": "ok"
+      },
+      {
+        "key": "student.hub.editName",
+        "verdict": "minor",
+        "issue": "The future tense is slightly inconsistent with typical button labels, which usually use the imperative or plain verb form.",
+        "source": "Edit",
+        "before": "ပြင်ဆင်မည်",
+        "backTranslation": "Will edit",
+        "after": "ပြင်ဆင်ပါ",
+        "action": "corrected",
+        "recheck": "ok"
+      },
+      {
+        "key": "student.hub.addName",
+        "verdict": "minor",
+        "issue": "The future tense is slightly inconsistent with typical button labels, which usually use the imperative or plain verb form.",
+        "source": "Add my name",
+        "before": "ကျွန်ုပ်၏အမည်ကို ဖြည့်သွင်းမည်",
+        "backTranslation": "I will enter my name",
+        "after": "ကျွန်ုပ်၏အမည်ကို ဖြည့်သွင်းပါ",
+        "action": "corrected",
+        "recheck": "ok"
+      },
+      {
+        "key": "student.id.explain.nfc",
+        "verdict": "major",
+        "issue": "The source says the form looks the same and is stored in standard encoding; the target adds a contrastive 'although' and changes the meaning.",
+        "source": "Looks the same; stored in the standard encoding many systems expect.",
+        "before": "ပုံစံတူသော်လည်း စနစ်အများစု မျှော်လင့်ထားသော စံသတ်မှတ်ချက် အနုစိတ်ကုဒ်ဖြင့် သိမ်းဆည်းထားခြင်း ဖြစ်ပါသည်။",
+        "backTranslation": "Although the form is the same, it is stored with the standard encoding that most systems expect.",
+        "after": "ပုံစံတူပါသည်။ စနစ်အများစု မျှော်လင့်ထားသော စံသတ်မှတ်ချက် အနုစိတ်ကုဒ်ဖြင့် သိမ်းဆည်းထားပါသည်။",
+        "action": "corrected",
+        "recheck": "ok"
+      },
+      {
+        "key": "student.id.save",
+        "verdict": "minor",
+        "issue": "The button label uses a future tense sentence instead of the standard imperative 'Save'.",
+        "source": "Save",
+        "before": "သိမ်းဆည်းမည်",
+        "backTranslation": "Will save",
+        "after": "သိမ်းဆည်းပါ",
+        "action": "corrected",
+        "recheck": "ok"
+      },
+      {
+        "key": "student.id.saveContinue",
+        "verdict": "minor",
+        "issue": "The button label uses a future tense sentence instead of the standard imperative 'Save and continue'.",
+        "source": "Save and continue",
+        "before": "သိမ်းဆည်းပြီး ဆက်လက်လုပ်ဆောင်မည်",
+        "backTranslation": "Will save and continue",
+        "after": "သိမ်းဆည်းပြီး ဆက်လုပ်ပါ",
+        "action": "corrected",
+        "recheck": "ok"
+      }
+    ],
+    "th": [
+      {
+        "key": "student.hub.next.human.title",
+        "verdict": "minor",
+        "issue": "The word 'เจ้าหน้าที่' (official/staff) is more specific than the source's 'a person' and may imply a particular role.",
+        "source": "A person reviews the evidence",
+        "before": "เจ้าหน้าที่ตรวจสอบหลักฐาน",
+        "backTranslation": "An official reviews the evidence",
+        "after": "บุคคลหนึ่งจะตรวจสอบหลักฐาน",
+        "action": "corrected",
+        "recheck": "ok"
+      },
+      {
+        "key": "student.hub.consentIntro",
+        "verdict": "minor",
+        "issue": "The source says 'before you submit' without specifying what is submitted, but the translation adds 'ใบสมัคร' (application), which is an addition.",
+        "source": "Please read and agree to the following before you submit.",
+        "before": "โปรดอ่านและยอมรับข้อตกลงต่อไปนี้ก่อนส่งใบสมัคร",
+        "backTranslation": "Please read and accept the following agreement before submitting the application.",
+        "after": "โปรดอ่านและยอมรับข้อตกลงต่อไปนี้ก่อนส่ง",
+        "action": "corrected",
+        "recheck": "ok"
+      },
+      {
+        "key": "student.id.explain.ascii_folded",
+        "verdict": "major",
+        "issue": "The plural form 'one' is not used in Thai, and the translation incorrectly adds 'ตัว' (characters) after the count, changing the meaning from 'accent removed' to 'accent characters removed'.",
+        "source": "{n, plural, =0 {Punctuation normalized.} one {# accent removed.} other {# accents removed.}}",
+        "before": "{n, plural, =0 {ปรับเครื่องหมายวรรคตอนให้เป็นมาตรฐาน} one {ลบเครื่องหมาย accent # ตัว} other {ลบเครื่องหมาย accent # ตัว}}",
+        "backTranslation": "{n, plural, =0 {Punctuation normalized.} one {removed accent # characters} other {removed accent # characters}}",
+        "after": null,
+        "action": "removed (English fallback)",
+        "recheck": "major"
+      }
+    ],
+    "mn": [
+      {
+        "key": "auth.passwordHint",
+        "verdict": "minor",
+        "issue": "The word 'Багаின்றандаа' is misspelled; it should be 'Багадаа' or 'Дор хаяж'.",
+        "source": "At least 10 characters.",
+        "before": "Багаின்றான்даа 10 тэмдэгттэй байх ёстой.",
+        "backTranslation": "Must have at least 10 characters.",
+        "after": "Дор хаяж 10 тэмдэгттэй байх ёстой.",
+        "action": "corrected",
+        "recheck": "ok"
+      },
+      {
+        "key": "pub.style.onsite",
+        "verdict": "major",
+        "issue": "The word 'Гайр' is not a Mongolian word; it appears to be a typo or corrupted text.",
+        "source": "On-site",
+        "before": "Гайр дээр",
+        "backTranslation": "On site",
+        "after": "Газар дээр",
+        "action": "corrected",
+        "recheck": "ok"
+      },
+      {
+        "key": "pub.style.remote",
+        "verdict": "major",
+        "issue": "The word 'Зайас' is not a valid Mongolian word; it appears to be a typo or corrupted text.",
+        "source": "Remote",
+        "before": "Зайас",
+        "backTranslation": "Remote",
+        "after": "Зайнаас",
+        "action": "corrected",
+        "recheck": "ok"
+      },
+      {
+        "key": "pub.showBody",
+        "verdict": "major",
+        "issue": "The word 'Аж雇гч' contains a Chinese character '雇' instead of the Mongolian word 'ажил олгогч'.",
+        "source": "You will complete short work tasks based on this role. The employer sees the evidence of each ability, not a single score.",
+        "before": "Та энэ ажлын байранд тохирсон богино хэмжээний даалгавруудыг гүйцэтгэнэ. Аж雇гч нь нэгдсэн оноо биш, чадвар бүрийн баримтыг харах болно.",
+        "backTranslation": "You will complete short tasks suitable for this job position. The employer will see evidence of each ability, not a single score.",
+        "after": "Та энэ ажлын байранд тохирсон богино хэмжээний даалгавруудыг гүйцэтгэнэ. Ажил олгогч нь нэгдсэн оноо биш, чадвар бүрийн баримтыг харах болно.",
+        "action": "corrected",
+        "recheck": "ok"
+      },
+      {
+        "key": "pub.requirementsTitle",
+        "verdict": "major",
+        "issue": "The word 'Аж雇гчийн' contains a Chinese character '雇' instead of the Mongolian word 'ажил олгогчийн'.",
+        "source": "Requirements from the employer",
+        "before": "Аж雇гчийн тавилт",
+        "backTranslation": "Employer's requirements",
+        "after": "Ажил олгогчийн тавилт",
+        "action": "corrected",
+        "recheck": "ok"
+      },
+      {
+        "key": "pub.apply",
+        "verdict": "major",
+        "issue": "The word 'apply' is left untranslated in English where a Mongolian translation is expected.",
+        "source": "Apply with meritPass",
+        "before": "meritPass-аар дамжуулан apply хийх",
+        "backTranslation": "Apply through meritPass",
+        "after": "meritPass-аар дамжуулан өргөдөл гаргах",
+        "action": "corrected",
+        "recheck": "ok"
+      },
+      {
+        "key": "pub.employerView",
+        "verdict": "major",
+        "issue": "The word 'Аж雇гчийн' contains a Chinese character '雇' instead of the Mongolian word 'ажил олгогчийн', and 'apply' is left untranslated.",
+        "source": "You are signed in as an employer. Candidates apply from this page.",
+        "before": "Та аж雇гчийн эрхээр нэвтэрсэн байна. Нэр дэвшигчид энэ хуудсаас apply хийнэ.",
+        "backTranslation": "You are signed in as an employer. Candidates apply from this page.",
+        "after": "Та ажил олгогчийн эрхээр нэвтэрсэн байна. Нэр дэвшигчид энэ хуудсаас өргөдөл гаргана.",
+        "action": "corrected",
+        "recheck": "ok"
+      },
+      {
+        "key": "pub.privacy",
+        "verdict": "major",
+        "issue": "The word 'Аж雇гчид' contains a Chinese character '雇' instead of the Mongolian word 'ажил олгогчид'.",
+        "source": "Your answers go only to this employer, and a person reviews every result.",
+        "before": "Таны хариултууд зөвхөн энэ аж雇гчид очих бөгөөд үр дүнг бүр хүн хянаж үзнэ.",
+        "backTranslation": "Your answers go only to this employer, and a person reviews every result.",
+        "after": "Таны хариултууд зөвхөн энэ ажил олгогчид очих бөгөөд үр дүнг бүр хүн хянаж үзнэ.",
+        "action": "corrected",
+        "recheck": "ok"
+      },
+      {
+        "key": "landing.how.evidence.body",
+        "verdict": "minor",
+        "issue": "The phrase 'юуг баталгаажуулсныг' (what they confirmed) shifts the meaning from 'demonstrated' to 'confirmed/verified', and 'нотлох болно' (will prove) is less direct than 'as evidence'.",
+        "source": "Results show what each candidate demonstrated, with their own words as evidence. No overall score, no automated decisions.",
+        "before": "Үр дүн нь нэр дэвшигч бүрийн юуг баталгаажуулсныг тэдний өөрийн бичсэн үгээр нотлох болно. Нийт оноо гаргахгүй, автомат шийдвэр гаргахгүй.",
+        "backTranslation": "The result will prove what each candidate confirmed with their own written words. No overall score, no automatic decision.",
+        "after": "Үр дүн нь нэр дэвшигч бүрийн юуг харуулсныг тэдний өөрийн үгээр нотолгоо болгон харуулна. Нийт оноо гаргахгүй, автомат шийдвэр гаргахгүй.",
+        "action": "corrected",
+        "recheck": "ok"
+      },
+      {
+        "key": "landing.principle",
+        "verdict": "minor",
+        "issue": "'эдлэх ёстой' (should enjoy) and 'эрхтэй' (have the right) are slightly too strong and formal compared to the neutral 'deserve'.",
+        "source": "Qualified people deserve the opportunity to demonstrate their abilities, and employers deserve reliable evidence of those abilities.",
+        "before": "Мэргэшсэн хүмүүс өөрийн чадвараа харуулах боломжийг эдлэх ёстой бөгөөд ажил олгогчид тэдгээр чадварын найдвартай нотолгоог авах эрхтэй.",
+        "backTranslation": "Qualified people should enjoy the opportunity to demonstrate their abilities, and employers have the right to receive reliable evidence of those abilities.",
+        "after": "Мэргэшсэн хүмүүс өөрийн чадвараа харуулах боломжийг авах ёстой бөгөөд ажил олгогчид тэдгээр чадварын найдвартай нотолгоог авах ёстой.",
+        "action": "corrected",
+        "recheck": "ok"
+      },
+      {
+        "key": "player.shows",
+        "verdict": "minor",
+        "issue": "The source says 'Shows: {competency}', but the translation adds 'being assessed', changing the meaning.",
+        "source": "Shows: {competency}",
+        "before": "Шалгаж буй чадвар: {competency}",
+        "backTranslation": "Competency being assessed: {competency}",
+        "after": "Харуулж буй чадвар: {competency}",
+        "action": "corrected",
+        "recheck": "ok"
+      },
+      {
+        "key": "errors.FORBIDDEN",
+        "verdict": "major",
+        "issue": "The target contains Korean characters '없습니다' instead of Mongolian.",
+        "source": "You do not have access to this.",
+        "before": "Танд үүнд хандах эрх 없습니다.",
+        "backTranslation": "You do not have access to this.",
+        "after": "Танд үүнд хандах эрх байхгүй.",
+        "action": "corrected",
+        "recheck": "ok"
+      },
+      {
+        "key": "errors.AI_OUTPUT_INVALID",
+        "verdict": "minor",
+        "issue": "The translation says 'wrong answer' instead of 'unusable result', which is slightly narrower in meaning.",
+        "source": "The AI returned an unusable result. Please try again.",
+        "before": "AI-аас буруу хариулт ирлээ. Дахин оролдоно уу.",
+        "backTranslation": "A wrong answer came from the AI. Please try again.",
+        "after": "AI-аас ашиглах боломжгүй үр дүн ирлээ. Дахин оролдоно уу.",
+        "action": "corrected",
+        "recheck": "ok"
+      },
+      {
+        "key": "student.dash.subtitle",
+        "verdict": "major",
+        "issue": "The target contains the Chinese character 雇 instead of the Mongolian Cyrillic word for employer.",
+        "source": "Apply through an employer’s link. Your progress is saved.",
+        "before": "Аж雇гчийн холбоосоор дамжуулан бүртгүүлнэ үү. Таны ахиц хадгалагдана.",
+        "backTranslation": "Register through the employer's link. Your progress will be saved.",
+        "after": "Ажил олгогчийн холбоосоор дамжуулан бүртгүүлнэ үү. Таны ахиц хадгалагдана.",
+        "action": "corrected",
+        "recheck": "minor"
+      },
+      {
+        "key": "student.dash.nameBody",
+        "verdict": "major",
+        "issue": "The target contains the Japanese hiragana まま instead of a Mongolian word.",
+        "source": "Your legal name is kept exactly as you write it. You can also approve forms that fit Japanese application systems.",
+        "before": "Таны албан ёсны нэрийг таны бичсэнээр яг тэрまま хадгална. Мөн Японы бүртгэлийн системд тохирох хэлбэрүүдийг баталгаажуулж болно.",
+        "backTranslation": "Your legal name is kept exactly as you wrote it. You can also approve forms that fit Japanese application systems.",
+        "after": "Таны албан ёсны нэрийг таны бичсэнээр яг хэвээр нь хадгална. Мөн Японы бүртгэлийн системд тохирох хэлбэрүүдийг баталгаажуулж болно.",
+        "action": "corrected",
+        "recheck": "ok"
+      },
+      {
+        "key": "student.dash.emptyBody",
+        "verdict": "major",
+        "issue": "The target contains the Chinese character 雇 instead of the Mongolian Cyrillic word for employer.",
+        "source": "When an employer shares a meritPass link, open it to see the role and apply.",
+        "before": "Аж雇гч meritPass холбоос хуваалцсан үед түүнийг нээж, ажлын байрны мэдээллийг үзэж, өргөдлөө илгээнэ үү.",
+        "backTranslation": "When an employer shares a meritPass link, open it to see the job information and send your application.",
+        "after": "Ажил олгогч meritPass холбоос хуваалцсан үед түүнийг нээж, ажлын байрны мэдээллийг үзэж, өргөдлөө илгээнэ үү.",
+        "action": "corrected",
+        "recheck": "ok"
+      },
+      {
+        "key": "student.hub.next.human.body",
+        "verdict": "major",
+        "issue": "The target contains the Chinese character 雇 instead of the Mongolian Cyrillic word for employer.",
+        "source": "The employer reviews each ability and every flagged score before any decision.",
+        "before": "Аж雇гч шийдвэр гаргахаас өмнө чадвар бүрийг болон тэмдэглэгдсэн оноо бүрийг хянана.",
+        "backTranslation": "Before making a decision, the employer reviews each ability and every flagged score.",
+        "after": "Ажил олгогч шийдвэр гаргахаас өмнө чадвар бүрийг болон тэмдэглэгдсэн оноо бүрийг хянана.",
+        "action": "corrected",
+        "recheck": "ok"
+      },
+      {
+        "key": "student.hub.waiting",
+        "verdict": "major",
+        "issue": "The target contains the Chinese character 雇 instead of the Mongolian Cyrillic word for employer.",
+        "source": "The employer has not finished the review yet. You do not need to do anything.",
+        "before": "Аж雇гч хяналтыг хараахан дуусгаагүй байна. Таныг ямар нэгэн зүйл хийх шаардлагагүй.",
+        "backTranslation": "The employer has not finished the review yet. You do not need to do anything.",
+        "after": "Ажил олгогч хяналтыг хараахан дуусгаагүй байна. Таныг ямар нэгэн зүйл хийх шаардлагагүй.",
+        "action": "corrected",
+        "recheck": "ok"
+      },
+      {
+        "key": "student.hub.fairTitle",
+        "verdict": "major",
+        "issue": "The phrase 'хүлээж авдаг' means 'receives/welcomes you' and does not convey the intended meaning of how the assessment treats or handles the user.",
+        "source": "How this assessment treats you",
+        "before": "Энэхүү үнэлгээ таныг хэрхэн хүлээж авдаг вэ",
+        "backTranslation": "How does this assessment receive you",
+        "after": "Энэхүү үнэлгээ танд хэрхэн ханддаг вэ",
+        "action": "corrected",
+        "recheck": "ok"
+      },
+      {
+        "key": "student.hub.fair.review",
+        "verdict": "major",
+        "issue": "The target contains a broken mixed-script word 'хိုင်းж' which is not valid Mongolian.",
+        "source": "You can ask for a second human look at your results.",
+        "before": "Та үр дүнгээ дахин хүнээр хိုင်းж хянаж болно.",
+        "backTranslation": "You can have your results reviewed again by a person.",
+        "after": "Та үр дүнгээ дахин хүнээр хянуулж болно.",
+        "action": "corrected",
+        "recheck": "ok"
+      },
+      {
+        "key": "student.consent.share_with_employer.label",
+        "verdict": "major",
+        "issue": "The word 'аж雇гчтай' contains a Chinese character '雇' mixed into the Mongolian text, making it invalid.",
+        "source": "Share my application with this employer",
+        "before": "Миний өргөдлийг энэ аж雇гчтай хуваалцах",
+        "backTranslation": "Share my application with this employer",
+        "after": "Миний өргөдлийг энэ ажил олгогчтой хуваалцах",
+        "action": "corrected",
+        "recheck": "ok"
+      },
+      {
+        "key": "student.consent.share_with_employer.hint",
+        "verdict": "major",
+        "issue": "The word 'аж雇гчид' contains a Chinese character '雇' mixed into the Mongolian text, making it invalid.",
+        "source": "Your name, profile and answers go only to this employer.",
+        "before": "Таны нэр, профайл болон хариултууд зөвхөн энэ аж雇гчид очино.",
+        "backTranslation": "Your name, profile and answers go only to this employer.",
+        "after": "Таны нэр, профайл болон хариултууд зөвхөн энэ ажил олгогчид очино.",
+        "action": "corrected",
+        "recheck": "ok"
+      },
+      {
+        "key": "student.id.subtitle",
+        "verdict": "major",
+        "issue": "The target contains Japanese text 'そのまま' mixed into the Mongolian sentence, making it invalid.",
+        "source": "Your legal name is stored exactly as you write it. Other forms are separate and only used if you approve them.",
+        "before": "Таны албан ёсны нэрийг таны бичсэнээр яг тэрまま хадгална. Бусад хэлбэрүүд нь тусдаа бөгөөд зөвхөн таны зөвшөөрсөн тохиолдолд ашиглагдана.",
+        "backTranslation": "Your legal name is stored exactly as you wrote it. Other forms are separate and are used only if you approve them.",
+        "after": "Таны албан ёсны нэрийг таны бичсэнээр яг хэвээр нь хадгална. Бусад хэлбэрүүд нь тусдаа бөгөөд зөвхөн таны зөвшөөрсөн тохиолдолд ашиглагдана.",
+        "action": "corrected",
+        "recheck": "ok"
+      },
+      {
+        "key": "student.id.preferredHint",
+        "verdict": "minor",
+        "issue": "The sentence ends with a period instead of a question mark, which is inconsistent with the source question.",
+        "source": "What people should call you.",
+        "before": "Хүмүүс таныг хэрхэн дуудах вэ.",
+        "backTranslation": "How should people call you.",
+        "after": "Хүмүүс таныг хэрхэн дуудах вэ?",
+        "action": "corrected",
+        "recheck": "ok"
+      },
+      {
+        "key": "student.id.compatDisclaimer",
+        "verdict": "major",
+        "issue": "The word 'employer' is incorrectly written as 'аж雇гч' (mixing Cyrillic and Chinese character) instead of 'ажил олгогч'.",
+        "source": "These are simulations. We cannot promise any specific system accepts a form; check with the employer if unsure.",
+        "before": "Эдгээр нь симуляци юм. Бид тодорхой системд заавал тохирно гэж амлаж чадахгүй; эргэлзэж байвал аж雇гчоос асууна уу.",
+        "backTranslation": "These are simulations. We cannot promise that a specific system will accept a form; if unsure, ask the employer.",
+        "after": "Эдгээр нь симуляци юм. Бид тодорхой системд заавал тохирно гэж амлаж чадахгүй; эргэлзэж байвал ажил олгогчоос асууна уу.",
+        "action": "corrected",
+        "recheck": "ok"
+      },
+      {
+        "key": "student.id.employerSees",
+        "verdict": "major",
+        "issue": "The word 'employer' is incorrectly written as 'аж雇гчид' (mixing Cyrillic and Chinese character) instead of 'ажил олгогчид'.",
+        "source": "What the employer sees",
+        "before": "Аж雇гчид харагдах байдал",
+        "backTranslation": "What the employer sees",
+        "after": "Ажил олгогчид харагдах байдал",
+        "action": "corrected",
+        "recheck": "ok"
+      },
+      {
+        "key": "student.id.note.mononym_split_workarounds_confirm_with_employer",
+        "verdict": "major",
+        "issue": "The word 'employer' is incorrectly written as 'аж雇гч' (mixing Cyrillic and Chinese character) instead of 'ажил олгогч'.",
+        "source": "For a single name, some systems accept it in the family-name field. Please confirm with the employer.",
+        "before": "Ганц нэртэй тохиолдолд зарим системүүд түүнийг овогны хэсэгт хүлээн авдаг. Аж雇гчоос баталгаажуулна уу.",
+        "backTranslation": "For a single name, some systems accept it in the family-name field. Please confirm with the employer.",
+        "after": "Ганц нэртэй тохиолдолд зарим системүүд түүнийг овогны хэсэгт хүлээн авдаг. Ажил олгогчоос баталгаажуулна уу.",
+        "action": "corrected",
+        "recheck": "ok"
+      },
+      {
+        "key": "student.id.note.shorter_form_may_be_needed_confirm_with_employer",
+        "verdict": "major",
+        "issue": "The word 'employer' is incorrectly written as 'аж雇гч' (mixing Cyrillic and Chinese character) instead of 'ажил олгогч'.",
+        "source": "A shorter form may be needed. Please confirm with the employer.",
+        "before": "Илүү богино хэлбэр шаардлагатай байж магадгүй. Аж雇гчоос баталгаажуулна уу.",
+        "backTranslation": "A shorter form may be needed. Please confirm with the employer.",
+        "after": "Илүү богино хэлбэр шаардлагатай байж магадгүй. Ажил олгогчоос баталгаажуулна уу.",
+        "action": "corrected",
+        "recheck": "ok"
+      }
+    ],
+    "si": [
+      {
+        "key": "shell.navDashboard",
+        "verdict": "minor",
+        "issue": "The definite article 'එක' is unnecessary and makes the UI label sound conversational.",
+        "source": "Dashboard",
+        "before": "ඩෑෂ්බෝඩ් එක",
+        "backTranslation": "The dashboard",
+        "after": "ඩෑෂ්බෝඩ්",
+        "action": "corrected",
+        "recheck": "ok"
+      },
+      {
+        "key": "auth.employer",
+        "verdict": "major",
+        "issue": "The translation adds 'ආයතනය' (organization), which is not in the source and changes the meaning.",
+        "source": "Employer",
+        "before": "සේව්‍ය/ආයතනය",
+        "backTranslation": "Employer/Organization",
+        "after": "සේව්‍යා",
+        "action": "corrected",
+        "recheck": "ok"
+      },
+      {
+        "key": "landing.headline",
+        "verdict": "major",
+        "issue": "The source says 'not where you are from', but the translation says 'not who you are', changing the meaning.",
+        "source": "Show what you can do, not where you are from.",
+        "before": "ඔබ කවුද යන්න නොව, ඔබට කළ හැක්කේ කුමක්දැයි පෙන්වන්න.",
+        "backTranslation": "Show what you can do, not who you are.",
+        "after": "ඔබ කොහේ සිට පැමිණියේද යන්න නොව, ඔබට කළ හැක්කේ කුමක්දැයි පෙන්වන්න.",
+        "action": "corrected",
+        "recheck": "ok"
+      },
+      {
+        "key": "pub.type.internship",
+        "verdict": "minor",
+        "issue": "The translation is unnecessarily long and includes the English term in parentheses, which is inconsistent with other UI labels.",
+        "source": "Internship",
+        "before": "අභ්‍යාසලාභී පුහුණුව (Internship)",
+        "backTranslation": "Internship training (Internship)",
+        "after": "අභ්‍යාසලාභී පුහුණුව",
+        "action": "corrected",
+        "recheck": "ok"
+      },
+      {
+        "key": "pub.type.new_graduate",
+        "verdict": "minor",
+        "issue": "The source is singular 'New graduate', but the translation is plural.",
+        "source": "New graduate",
+        "before": "නව උපාධිධාරීන්",
+        "backTranslation": "New graduates",
+        "after": "නව උපාධිධාරියෙක්",
+        "action": "corrected",
+        "recheck": "ok"
+      },
+      {
+        "key": "pub.style.onsite",
+        "verdict": "minor",
+        "issue": "The translation includes the English term in parentheses, which is inconsistent with other UI labels.",
+        "source": "On-site",
+        "before": "සේවා ස්ථානයේ සිට (On-site)",
+        "backTranslation": "From the workplace (On-site)",
+        "after": "සේවා ස්ථානයේ සිට",
+        "action": "corrected",
+        "recheck": "ok"
+      },
+      {
+        "key": "pub.style.hybrid",
+        "verdict": "minor",
+        "issue": "The translation includes the English term in parentheses, which is inconsistent with other UI labels.",
+        "source": "Hybrid",
+        "before": "මිශ්‍ර ක්‍රමයට (Hybrid)",
+        "backTranslation": "In a mixed method (Hybrid)",
+        "after": "මිශ්‍ර ක්‍රමයට",
+        "action": "corrected",
+        "recheck": "ok"
+      },
+      {
+        "key": "pub.style.remote",
+        "verdict": "minor",
+        "issue": "The translation includes the English term in parentheses, which is inconsistent with other UI labels.",
+        "source": "Remote",
+        "before": "දුරස්ථව (Remote)",
+        "backTranslation": "Remotely (Remote)",
+        "after": "දුරස්ථව",
+        "action": "corrected",
+        "recheck": "ok"
+      },
+      {
+        "key": "player.material.chat",
+        "verdict": "minor",
+        "issue": "The English word 'Chat' is included in parentheses unnecessarily, which is redundant for a common term.",
+        "source": "Chat",
+        "before": "චැට් (Chat)",
+        "backTranslation": "Chat (Chat)",
+        "after": "චැට්",
+        "action": "corrected",
+        "recheck": "ok"
+      },
+      {
+        "key": "errors.CONFLICT",
+        "verdict": "minor",
+        "issue": "The word 'load' is left in English, which is inconsistent with a fully localized UI.",
+        "source": "This was changed by someone else. Reload and try again.",
+        "before": "මෙය වෙනත් අයෙකු විසින් වෙනස් කර ඇත. නැවත load කර උත්සාහ කරන්න.",
+        "backTranslation": "This has been changed by someone else. Reload and try again.",
+        "after": "මෙය වෙනත් අයෙකු විසින් වෙනස් කර ඇත. නැවත පූරණය කර උත්සාහ කරන්න.",
+        "action": "corrected",
+        "recheck": "ok"
+      },
+      {
+        "key": "student.status.draft",
+        "verdict": "minor",
+        "issue": "The phrase is slightly awkward; a more natural UI label would be 'In progress' as a state.",
+        "source": "In progress",
+        "before": "ප්‍රගතිය අතරතුර",
+        "backTranslation": "During progress",
+        "after": "සිදුවෙමින් පවතී",
+        "action": "corrected",
+        "recheck": "ok"
+      },
+      {
+        "key": "student.id.preferred",
+        "verdict": "minor",
+        "issue": "The English term is repeated in parentheses, which is unnecessary and inconsistent with other UI labels.",
+        "source": "Preferred name",
+        "before": "කැමති නම (Preferred name)",
+        "backTranslation": "Preferred name (Preferred name)",
+        "after": "කැමති නම",
+        "action": "corrected",
+        "recheck": "ok"
+      },
+      {
+        "key": "student.id.kind.nfc",
+        "verdict": "minor",
+        "issue": "The English term is repeated in parentheses, which is unnecessary and inconsistent with other UI labels.",
+        "source": "Standard encoding",
+        "before": "සම්මත කේතනය (Standard encoding)",
+        "backTranslation": "Standard encoding (Standard encoding)",
+        "after": "සම්මත කේතනය",
+        "action": "corrected",
+        "recheck": "ok"
+      },
+      {
+        "key": "student.id.preset.fw_katakana_20_split",
+        "verdict": "major",
+        "issue": "The source says '≤ 20 each' (20 or fewer), but the translation says 'less than 20' (20 ට අඩු), changing the limit.",
+        "source": "Full-width katakana, family and given name, ≤ 20 each",
+        "before": "Full-width katakana, පවුලේ නම සහ පුද්ගල නම, ඒකකයකට අක්ෂර 20 ට අඩු",
+        "backTranslation": "Full-width katakana, family name and given name, less than 20 characters each",
+        "after": "Full-width katakana, පවුලේ නම සහ පුද්ගල නම, ඒකකයකට අක්ෂර 20 ට වඩා අඩු හෝ සමාන",
+        "action": "corrected",
+        "recheck": "ok"
+      },
+      {
+        "key": "student.id.preset.hw_upper_latin_30",
+        "verdict": "major",
+        "issue": "The source says '≤ 30' (30 or fewer), but the translation says 'less than 30' (30 ට අඩු), changing the limit.",
+        "source": "Capital Latin letters, ≤ 30",
+        "before": "ලතින් කැපිටල් අකුරු, අක්ෂර 30 ට අඩු",
+        "backTranslation": "Latin capital letters, less than 30 characters",
+        "after": "ලතින් කැපිටල් අකුරු, අක්ෂර 30 ට වඩා අඩු හෝ සමාන",
+        "action": "corrected",
+        "recheck": "ok"
+      },
+      {
+        "key": "student.id.preset.sjis_any_30",
+        "verdict": "major",
+        "issue": "The source says '≤ 30' (30 or fewer), but the translation says 'less than 30' (30 ට අඩු), changing the limit.",
+        "source": "Shift_JIS characters, ≤ 30",
+        "before": "Shift_JIS අක්ෂර, අක්ෂර 30 ට අඩු",
+        "backTranslation": "Shift_JIS characters, less than 30 characters",
+        "after": "Shift_JIS අක්ෂර, අක්ෂර 30 ට වඩා අඩු හෝ සමාන",
+        "action": "corrected",
+        "recheck": "ok"
+      }
+    ],
+    "bn": [],
+    "es": [
+      {
+        "key": "student.dash.subtitle",
+        "verdict": "major",
+        "issue": "The word 'automatically' is added, which is not in the source.",
+        "source": "Apply through an employer’s link. Your progress is saved.",
+        "before": "Postúlate a través del enlace de un empleador. Tu progreso se guarda automáticamente.",
+        "backTranslation": "Apply through an employer's link. Your progress is saved automatically.",
+        "after": "Postúlate a través del enlace de un empleador. Tu progreso se guarda.",
+        "action": "corrected",
+        "recheck": "ok"
+      },
+      {
+        "key": "student.id.kind.fullwidth",
+        "verdict": "minor",
+        "issue": "The parenthetical English term is unnecessary and inconsistent with UI conventions.",
+        "source": "Full-width",
+        "before": "Ancho completo (Full-width)",
+        "backTranslation": "Full width (Full-width)",
+        "after": "Ancho completo",
+        "action": "corrected",
+        "recheck": "ok"
+      },
+      {
+        "key": "student.id.kind.halfwidth",
+        "verdict": "minor",
+        "issue": "The parenthetical English term is unnecessary and inconsistent with UI conventions.",
+        "source": "Half-width",
+        "before": "Ancho medio (Half-width)",
+        "backTranslation": "Half width (Half-width)",
+        "after": "Ancho medio",
+        "action": "corrected",
+        "recheck": "ok"
+      }
+    ],
+    "pt": [
+      {
+        "key": "student.id.kind.ascii_folded_upper",
+        "verdict": "minor",
+        "issue": "The phrase 'Latinas maiúsculas' is ambiguous and unnatural; it could be read as 'Latin women' rather than 'Latin capital letters'.",
+        "source": "Latin capitals",
+        "before": "Latinas maiúsculas",
+        "backTranslation": "Latin capitals",
+        "after": "Letras latinas maiúsculas",
+        "action": "corrected",
+        "recheck": "ok"
+      }
+    ],
+    "fr": []
+  }
+}

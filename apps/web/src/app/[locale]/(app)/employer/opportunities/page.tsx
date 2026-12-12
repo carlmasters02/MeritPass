@@ -29,7 +29,7 @@ export default async function OpportunitiesPage() {
             {items.map((o) => (
               <li key={o.id}>
                 <Link href={`/employer/opportunities/${o.id}`} className="group flex flex-wrap items-center gap-x-6 gap-y-2 rounded-card bg-paper p-4 hover:outline hover:outline-[1.5px] hover:outline-ink">
-                  <span className="min-w-0 flex-1">
+                  <span className="min-w-0 flex-1 basis-60">
                     <span className="block font-bold text-ink">{o.title}</span>
                     <span className="text-xs text-muted">{t('updated', { date: fmt.dateTime(new Date(o.updated_at), { dateStyle: 'medium' }) })}</span>
                   </span>

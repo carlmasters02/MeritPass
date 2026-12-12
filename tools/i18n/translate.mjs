@@ -21,13 +21,19 @@ if (!KEY) { console.error('AIAND_API_KEY missing'); process.exit(1); }
 
 const schemaOf = (v) => typeof v === 'string' ? { type: 'string', minLength: 1 }
   : { type: 'object', additionalProperties: false, required: Object.keys(v), properties: Object.fromEntries(Object.entries(v).map(([k, x]) => [k, schemaOf(x)])) };
+const SCRIPTS = ['Han', 'Hiragana', 'Katakana', 'Hangul', 'Devanagari', 'Myanmar', 'Thai', 'Cyrillic', 'Sinhala', 'Bengali', 'Tamil', 'Arabic', 'Greek',
+  'Hebrew', 'Telugu', 'Gujarati', 'Gurmukhi', 'Kannada', 'Malayalam', 'Oriya', 'Khmer', 'Lao', 'Georgian', 'Armenian', 'Ethiopic', 'Mongolian', 'Tibetan'];
+const LOCALE_SCRIPTS = { zh: ['Han'], ko: ['Hangul', 'Han'], ne: ['Devanagari'], my: ['Myanmar'], th: ['Thai'], mn: ['Cyrillic'], si: ['Sinhala'], bn: ['Bengali'] };
+const scriptsOf = (s) => SCRIPTS.filter((n) => new RegExp(`\\p{Script=${n}}`, 'u').test(s));
 const vars = (s) => [...s.matchAll(/\{\s*([A-Za-z_]\w*)\s*[,}]/g)].map((m) => m[1]).sort().join(',');
 function validate(src, out, locale, path = '') {
   if (typeof src === 'string') {
     if (typeof out !== 'string' || !out.trim()) return undefined;
     try { new IntlMessageFormat(out, locale); } catch { console.warn(`  ICU parse failed ${locale}:${path}`); return undefined; }
     if (vars(src) !== vars(out)) { console.warn(`  placeholder mismatch ${locale}:${path}`); return undefined; }
-    if (/\b(ai&|MeritPass|JLPT|RESET DEMO)\b/.test(src) && !['ai&', 'MeritPass', 'JLPT', 'RESET DEMO'].every((w) => !src.includes(w) || out.includes(w))) return undefined;
+    const allowed = new Set([...(LOCALE_SCRIPTS[locale] ?? []), ...scriptsOf(src)]);
+    if (scriptsOf(out).some((x) => !allowed.has(x))) { console.warn(`  foreign script ${locale}:${path}`); return undefined; }
+    if (/\b(ai&|meritPass|JLPT|RESET DEMO)\b/.test(src) && !['ai&', 'meritPass', 'JLPT', 'RESET DEMO'].every((w) => !src.includes(w) || out.includes(w))) return undefined;
     return out;
   }
   if (!out || typeof out !== 'object') return undefined;
@@ -40,7 +46,7 @@ async function translate(ns, locale) {
   const body = {
     model: MODEL, temperature: 0.2, seed: 7, max_tokens: 16000,
     messages: [
-      { role: 'system', content: `You translate user-interface strings for MeritPass, a fair-hiring app used by international students applying to employers in Japan. Translate from English into ${LANGS[locale]}. Rules: keep the JSON keys; translate only values; keep ICU MessageFormat syntax exactly (for example {n, plural, one {...} other {...}} keeps "plural", "one", "other" and the # sign; translate only the words inside the braces), keep placeholders like {name} unchanged, keep product names (MeritPass, ai&, Adaption), "JLPT", "RESET DEMO", katakana examples and Japanese text unchanged. Use clear, friendly, plain language suitable for students. Sentence case.` },
+      { role: 'system', content: `You translate user-interface strings for meritPass, a fair-hiring app used by international students applying to employers in Japan. Translate from English into ${LANGS[locale]}. Rules: keep the JSON keys; translate only values; keep ICU MessageFormat syntax exactly (for example {n, plural, one {...} other {...}} keeps "plural", "one", "other" and the # sign; translate only the words inside the braces), keep placeholders like {name} unchanged, keep product names (meritPass, ai&, Adaption), "JLPT", "RESET DEMO", katakana examples and Japanese text unchanged. Use clear, friendly, plain language suitable for students. Sentence case.` },
       { role: 'user', content: JSON.stringify(en[ns]) },
     ],
     response_format: { type: 'json_schema', json_schema: { name: `ui_${ns}`, strict: true, schema: schemaOf(en[ns]) } },

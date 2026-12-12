@@ -20,7 +20,7 @@ export default async function AssessmentsPage() {
             {rows.map((v) => (
               <li key={v.id}>
                 <Link href={`/employer/opportunities/${v.opportunityId}/assessment`} className="group flex flex-wrap items-center gap-x-6 gap-y-2 rounded-card bg-paper p-4 hover:outline hover:outline-[1.5px] hover:outline-ink">
-                  <span className="min-w-0 flex-1"><span className="block font-bold text-ink">{v.opportunityTitle}</span>
+                  <span className="min-w-0 flex-1 basis-60"><span className="block font-bold text-ink">{v.opportunityTitle}</span>
                     <span className="text-xs text-muted">{t('version', { n: v.version, date: fmt.dateTime(new Date(v.publishedAt ?? v.createdAt), { dateStyle: 'medium' }) })}</span></span>
                   <span className="inline-flex items-center gap-1.5 text-sm text-text"><Timer aria-hidden className="size-4" />{t('minutes', { n: v.timeLimit })}</span>
                   <span className="text-sm text-text">{t('items', { n: v.items })}</span>

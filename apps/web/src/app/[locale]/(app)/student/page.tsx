@@ -34,7 +34,7 @@ export default async function StudentDashboard() {
               return (
                 <li key={a.id}>
                   <Card className="flex flex-wrap items-center gap-x-6 gap-y-3">
-                    <span className="min-w-0 flex-1">
+                    <span className="min-w-0 flex-1 basis-60">
                       <span className="flex items-center gap-1.5 text-xs text-muted"><Building2 aria-hidden className="size-3.5" />{a.org.name}</span>
                       <span className="block font-bold text-ink">{a.title}</span>
                       <span className="text-xs text-muted">{a.submittedAt ? t('dash.submittedOn', { date: fmt.dateTime(new Date(a.submittedAt), { dateStyle: 'medium' }) }) : t('dash.started', { date: fmt.dateTime(new Date(a.updatedAt), { dateStyle: 'medium' }) })}</span>

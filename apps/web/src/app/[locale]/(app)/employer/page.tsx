@@ -26,7 +26,7 @@ export default async function EmployerDashboard() {
   ].filter((a) => a.n > 0);
   return (
     <div className="space-y-6">
-      <Panel className="grid items-center gap-6 md:grid-cols-[minmax(0,1fr)_auto]">
+      <Panel className="grid grid-cols-[minmax(0,1fr)] items-center gap-6 md:grid-cols-[minmax(0,1fr)_auto]">
         <div className="space-y-4">
           <div>
             <h1 className="text-xl font-extrabold tracking-[-0.015em]">{me?.display_name ? t('welcomeName', { name: me.display_name }) : t('welcome')}</h1>
@@ -41,7 +41,7 @@ export default async function EmployerDashboard() {
         <StampDoodle className="hidden h-36 w-auto md:block" />
       </Panel>
 
-      <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
         <div className="space-y-6">
           <Panel aria-labelledby="att">
             <SectionTitle id="att">{t('attention')}</SectionTitle>

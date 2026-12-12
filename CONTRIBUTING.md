@@ -1,6 +1,6 @@
-# Contributing to MeritPass
+# Contributing to meritPass
 
-Thanks for helping. MeritPass makes hiring fairer for international students, so a change to the product is also a change to how real people are judged. Please read this guide before opening a pull request.
+Thanks for helping. meritPass makes hiring fairer for international students, so a change to the product is also a change to how real people are judged. Please read this guide before opening a pull request.
 
 ## Ground rules
 
@@ -14,7 +14,7 @@ Thanks for helping. MeritPass makes hiring fairer for international students, so
    - honest labels and measured results.
 3. **AI is advisory.** No feature may let AI select, rank, reject or message candidates about outcomes. There is no overall score anywhere.
 4. **Label every AI output** with its source: live ai&, simulated, recorded or template. Never present a mock or recording as live.
-5. **Claims rule.** Do not write that MeritPass is exempt from licensing or notification, is "not regulated", or is compliant because employers decide. Approved phrasing: *"MeritPass is designed so that employers make all hiring decisions. Its regulatory classification in Japan is under review."*
+5. **Claims rule.** Do not write that meritPass is exempt from licensing or notification, is "not regulated", or is compliant because employers decide. Approved phrasing: *"meritPass is designed so that employers make all hiring decisions. Its regulatory classification in Japan is under review."*
 6. **Synthetic data only.** No real personal data in code, fixtures, screenshots, logs or anything sent to a sponsor.
 
 ## Development setup

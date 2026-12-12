@@ -14,7 +14,7 @@ const zenKaku = Zen_Kaku_Gothic_New({ weight: ['400', '500', '700'], subsets: ['
 // Vietnamese needs stacked diacritics Urbanist lacks; Be Vietnam Pro is a close geometric companion (lang=vi only).
 const beVietnam = Be_Vietnam_Pro({ weight: ['400', '500', '600', '700', '800'], subsets: ['vietnamese', 'latin'], variable: '--font-be-vietnam', display: 'swap', preload: false });
 
-export const metadata: Metadata = { title: { default: 'MeritPass', template: '%s · MeritPass' }, description: 'Evidence of ability, not proxies.' };
+export const metadata: Metadata = { title: { default: 'meritPass', template: '%s · meritPass' }, description: 'Evidence of ability, not proxies.' };
 
 export default async function LocaleLayout({ children, params }: { children: React.ReactNode; params: Promise<{ locale: string }> }) {
   const { locale } = await params;

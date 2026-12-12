@@ -1,6 +1,6 @@
 # Progress
 
-Spec: PROJECT_SPEC.md v1.1.1 (frozen). Current stage: **H1 backend complete (API thin slice passes with mock AI). Gates A2/A3/A5 open. Plan: compressed, C1–C2 pre-applied (D-20261212-6).**
+Spec: PROJECT_SPEC.md v1.1.1 (frozen). Current stage: **H5 (polish and rehearsal). Gates A1–A4 passed, A5 open. Plan: compressed, C1–C2 pre-applied (D-20261212-6).**
 
 ## Gates
 
@@ -8,34 +8,34 @@ Spec: PROJECT_SPEC.md v1.1.1 (frozen). Current stage: **H1 backend complete (API
 |---|---|
 | A1 ai& live | **done** (2026-12-12, exit 0) |
 | A2 Adaption V3 | **done** (2026-12-12, V1–V3 exit 0) |
-| A3 D-07 | proposed 50 credits — awaiting founder confirmation |
+| A3 D-07 | **done** (2026-12-13, founder approved 50 credits) |
 | A4 D-12 | **done** (D-20261212-6) |
-| A5 approval | blocked on A1–A4 |
-| H0 | open: CI not yet run on GitHub; Adaption V3 pending (RLS tests run locally ✔) |
+| A5 approval | open: A1–A4 passed; awaiting founder sign-off |
+| H0 | **done**: CI green on GitHub (incl. pgTAP and gitleaks); Adaption V3 passed |
 | H1 | **done**: browser + API E2E pass (mock and live) |
 | H2 | **done**: all E2E pass live (analysis 4/4, generation 3/3, scoring 22/22 in the final run) |
 | H3 | **done**: identity UI (+ AI katakana suggestion), per-competency review, flags, attestation, release, review requests |
-| H4 | partial: Adaption V3 ✔, preliminary benchmark ✔; V4 (paid) awaiting budget approval (A3); fairness suite + held-out set pending |
+| H4 | partial: Adaption V3 ✔, preliminary benchmark ✔; V4 paid run **started** 2026-12-13 within the approved budget (estimate 1 credit). It was stalled on Adaption's side at 0% after 45 min, with resume/download pending (`docs/verification/adaption-v4-*.json`). Fairness suite and held-out set pending |
 | H5 | in progress: a11y (axe) ✔ on both portals, security checks ✔, JA review + rehearsals pending |
 
 ## Phase 0 tasks
 
 | Task | Status | Owner | PR | Requirements | Notes |
 |---|---|---|---|---|---|
-| T-0.01 | done | founders (key) / Claude (run, review) | — | §20.9 | Live run exit 0, report `docs/verification/aiand-smoke-2026-12-12T07-17-49-782Z.json`; 13 models available to org |
+| T-0.01 | done | founders (key) / lead (run, review) | — | §20.9 | Live run exit 0, report `docs/verification/aiand-smoke-2026-12-12T07-17-49-782Z.json`; 13 models available to org |
 | T-0.02 | blocked | AI lane | — | §20.4 | Needs A1 model list |
-| T-0.03 | in_progress | founders (run) / Claude (review) | — | §21.11 | V1 re-passed on team machine 2026-12-12 (Python 3.15, SDK 0.21.0); API reachable; key configured; awaiting dataset ID for V2–V3 |
-| T-0.04 | done | Claude | — | §14.2 | Versions pinned exactly (DV-003); all MIT/Apache/ISC/MPL-2.0 (axe dev-only) |
+| T-0.03 | in_progress | founders (run) / lead (review) | — | §21.11 | V1 re-passed on team machine 2026-12-12 (Python 3.15, SDK 0.21.0); API reachable; key configured; awaiting dataset ID for V2–V3 |
+| T-0.04 | done | lead | — | §14.2 | Versions pinned exactly (DV-003); all MIT/Apache/ISC/MPL-2.0 (axe dev-only) |
 | T-0.05 | todo | founders | — | §14.5 | Needs Vercel account/plan |
-| T-0.06 | in_progress | Claude / founders | — | §18.1 | Local stack running; Tokyo cloud project needs founder account |
-| T-0.07 | done | Claude | — | §15, SEC-01/07/12/25/26 | pnpm monorepo, ESLint rules, authz CI check, Vitest, CI workflow, gitleaks, Dependabot, PR template |
-| T-0.08 | done | Claude | — | §16, SEC-11/13/14/30 | 4 migrations; pgTAP 89/89 pass locally (RLS matrix 37 + workflow 52) |
+| T-0.06 | in_progress | lead / founders | — | §18.1 | Local stack running; Tokyo cloud project needs founder account |
+| T-0.07 | done | lead | — | §15, SEC-01/07/12/25/26 | pnpm monorepo, ESLint rules, authz CI check, Vitest, CI workflow, gitleaks, Dependabot, PR template |
+| T-0.08 | done | lead | — | §16, SEC-11/13/14/30 | 4 migrations; pgTAP 89/89 pass locally (RLS matrix 37 + workflow 52) |
 | T-0.09 | deferred | — | — | §12 | Tokens defined; visual design waits for founder UI reference (D-20261212-3) |
-| T-0.10 | done | Claude | — | §17 | `packages/contracts` (enums, errors, auth/org inputs); 5 tests |
+| T-0.10 | done | lead | — | §17 | `packages/contracts` (enums, errors, auth/org inputs); 5 tests |
 | T-0.11 | todo | DATA | — | — | — |
-| T-6.0x (subset) | in_progress | Claude | — | §21.5–21.7 | Adaption export imported (v0.1, 20 groups, group split); exemplars seeded (9 reviewed); preliminary benchmark rc-2026-12-12-a recorded; held-out set + fairness suite + V4 pending |
-| T-0.12 | in_progress | Claude | — | §26 | `docs/security-checklist.md` |
-| T-0.13 | done | Claude | — | §32 | DEVIATIONS.md added |
+| T-6.0x (subset) | in_progress | lead | — | §21.5–21.7 | Adaption export imported (v0.1, 20 groups, group split); exemplars seeded (9 reviewed); preliminary benchmark rc-2026-12-12-a recorded; held-out set + fairness suite + V4 pending |
+| T-0.12 | in_progress | lead | — | §26 | `docs/security-checklist.md` |
+| T-0.13 | done | lead | — | §32 | DEVIATIONS.md added |
 
 ## HCT tasks started early (D-20261212-3)
 
@@ -78,6 +78,7 @@ Statuses: `todo`, `in_progress`, `review`, `done`, `blocked`, `deferred (HCT)`, 
 
 - 2026-12-13 (early): Demo reset (FR-ADM-02) 0.37 s. Fixed: plain `pnpm dev` failed without shell env (app `.env` symlink); applicant list ignored evaluations (one-to-one PostgREST embed). pgTAP 90/90, unit 61, E2E (mock) pass, build passes.
 
+- 2026-12-13: A3 passed (50 credits). Adaption V4 started: `adapt` (dedup + rephrase) on the 30-row synthetic dataset, estimate 1 credit, run `dataset-15df9216…`, output dataset `15df9216-13b2-4243-8013-96edd6e16b3a`. Still 0/30 rows after 45 min (Adaption estimate 11 min); the no-spend resume poll is running. Logo and brand name **meritPass** applied (D-20261213-4). Translation machine verification (D-20261213-5): 4,329 strings checked, 84 corrected, 2 fell back to English, 0 foreign-script strings remain. Fixed: Assessments page 500 (ambiguous PostgREST embed) and phone-width layouts on the student and employer dashboards, opportunities and assessments; E2E now opens every employer sidebar page. Assistant co-author trailers removed from history (D-20261213-6).
 - 2026-12-13: A2 passed (adapt estimate after rate-limit window; total 3 credits). A3 budget proposed (50 credits). Generation reliability on demo JD: 1/3 → 3/5 → 2/5 (overcorrection) → **5/5** with a deterministic item plan. pgTAP tests isolated (TRUNCATE inside rolled-back transaction).
 
 - 2026-12-12 (night): Adaption export integrated (D-20261212-7). V1/V2 pass; V3: translate + localize estimates pass (1 credit each), adapt estimate hit Adaption launch rate limit (429) after a column-mapping fix — retry scheduled. Preliminary benchmark: no measurable difference (B0 F1 0.978, B1/B2 1.000; CIs include 0). Live analysis with reviewed exemplars passes the thin slice.

@@ -1,0 +1,102 @@
+{
+  "date": "2026-12-12",
+  "reviewer": "deepseek-ai/deepseek-v4-pro-0813",
+  "usage": {
+    "in": 41515,
+    "out": 43599
+  },
+  "summary": {
+    "ja": {
+      "checked": 730,
+      "unreviewed": 0,
+      "ok": 728,
+      "minor": 0,
+      "major": 2,
+      "corrected": 1,
+      "removedToEnglish": 0,
+      "minorKept": 0
+    },
+    "ne": {
+      "checked": 280,
+      "unreviewed": 0,
+      "ok": 276,
+      "minor": 1,
+      "major": 3,
+      "corrected": 3,
+      "removedToEnglish": 1,
+      "minorKept": 0
+    }
+  },
+  "details": {
+    "ja": [
+      {
+        "key": "req.flaggedTitle",
+        "verdict": "major",
+        "issue": "The Japanese plural form drops the singular 'one' category, so for n=1 it will incorrectly use the 'other' form and display '#件' instead of a singular message.",
+        "source": "{n, plural, =0 {No requirements flagged} one {# requirement flagged for your review} other {# requirements flagged for your review}}",
+        "before": "{n, plural, =0 {確認が必要な要件はありません} other {確認が必要な要件：#件}}",
+        "backTranslation": "{n, plural, =0 {There are no requirements that need review} other {Requirements that need review: #}}",
+        "after": "{n, plural, =0 {確認が必要な要件はありません} one {確認が必要な要件が#件あります} other {確認が必要な要件が#件あります}}",
+        "action": "corrected",
+        "recheck": "ok"
+      },
+      {
+        "key": "player.shows",
+        "verdict": "major",
+        "issue": "The translation changes the meaning from 'Shows' to 'Ability to confirm', which is incorrect.",
+        "source": "Shows: {competency}",
+        "before": "確認する能力：{competency}",
+        "backTranslation": "Ability to confirm: {competency}",
+        "after": null,
+        "action": "pinned: Kept 確認する能力 (the ability being checked). The reviewer's 表示 ('display') misreads 'Shows' in this label, which names the competency an item assesses.",
+        "recheck": null
+      }
+    ],
+    "ne": [
+      {
+        "key": "student.save",
+        "verdict": "major",
+        "issue": "The translation means 'keep safe' rather than 'save' in the UI sense.",
+        "source": "Save",
+        "before": "सुरक्षित गर्नुहोस्",
+        "backTranslation": "Keep safe",
+        "after": "सेव गर्नुहोस्",
+        "action": "corrected",
+        "recheck": "ok"
+      },
+      {
+        "key": "student.saved",
+        "verdict": "major",
+        "issue": "The translation means 'became safe' rather than 'saved' in the UI sense.",
+        "source": "Saved",
+        "before": "सुरक्षित भयो",
+        "backTranslation": "Became safe",
+        "after": "सेव भयो",
+        "action": "corrected",
+        "recheck": "ok"
+      },
+      {
+        "key": "student.dash.subtitle",
+        "verdict": "minor",
+        "issue": "The phrase 'सुरक्षित हुन्छ' is acceptable but slightly less natural for 'is saved' in a UI context.",
+        "source": "Apply through an employer’s link. Your progress is saved.",
+        "before": "नियोक्ताको लिङ्क मार्फत आवेदन दिनुहोस्। तपाईंको प्रगति सुरक्षित हुन्छ।",
+        "backTranslation": "Apply through the employer's link. Your progress is kept safe.",
+        "after": "नियोक्ताको लिङ्क मार्फत आवेदन दिनुहोस्। तपाईंको प्रगति सेव हुन्छ।",
+        "action": "corrected",
+        "recheck": "ok"
+      },
+      {
+        "key": "student.id.preferred",
+        "verdict": "major",
+        "issue": "[script check] contains Gujarati characters. (reviewer had rated it ok)",
+        "source": "Preferred name",
+        "before": "पसંદ गरिएको नाम",
+        "backTranslation": "Preferred name",
+        "after": null,
+        "action": "removed (English fallback)",
+        "recheck": null
+      }
+    ]
+  }
+}

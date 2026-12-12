@@ -1,6 +1,6 @@
 # Security policy
 
-MeritPass handles information about people applying for jobs. We treat every report seriously and fix confirmed issues ahead of feature work.
+meritPass handles information about people applying for jobs. We treat every report seriously and fix confirmed issues ahead of feature work.
 
 ## Reporting a vulnerability
 
@@ -18,7 +18,7 @@ Good-faith research that avoids privacy violations, data destruction and service
 | `main` (hackathon MVP) | ✅ |
 | older commits | ❌ |
 
-## How MeritPass is protected
+## How meritPass is protected
 
 | Area | Controls |
 |---|---|

@@ -1,0 +1,1221 @@
+{
+  "startedAt": "2026-12-12T19:04:37.597958+00:00",
+  "sdkVersion": "0.21.0",
+  "datasetId": "43df572d-21c2-47f9-8563-ad3aa15220f6",
+  "recipes": {
+    "recipes": {
+      "deduplication": true,
+      "prompt_rephrase": true,
+      "reasoning_traces": false
+    }
+  },
+  "trainingType": "instruction_dataset",
+  "columnMapping": {
+    "prompt": "original_prompt",
+    "completion": "original_completion"
+  },
+  "budget": {
+    "approvedCredits": 50.0,
+    "spentBefore": 1.0,
+    "remainingBefore": 49.0,
+    "estimate": 1.0
+  },
+  "idempotencyKey": "fcbb3e3ddf34cadf5858ede9c948ea7b",
+  "estimate": {
+    "run_id": null,
+    "dataset_id": null,
+    "estimated_minutes": 11.0,
+    "estimated_credits_consumed": 1.0,
+    "estimate": true,
+    "blueprint": null,
+    "multimodal_pricing_applied": false,
+    "credit_multiplier": null,
+    "estimatedMinutes": 11,
+    "estimatedCreditsConsumed": 1,
+    "multimodalPricingApplied": false
+  },
+  "run": {
+    "run_id": "dataset-15df9216-13b2-4243-8013-96edd6e16b3a-1797102279150",
+    "dataset_id": "15df9216-13b2-4243-8013-96edd6e16b3a",
+    "estimated_minutes": 11.0,
+    "estimated_credits_consumed": 1.0,
+    "estimate": false,
+    "blueprint": null,
+    "multimodal_pricing_applied": false,
+    "credit_multiplier": null,
+    "estimatedMinutes": 11,
+    "estimatedCreditsConsumed": 1,
+    "multimodalPricingApplied": false
+  },
+  "statusHistory": [
+    {
+      "at": "2026-12-12T19:04:39.655406+00:00",
+      "status": "running",
+      "progress": null
+    },
+    {
+      "at": "2026-12-12T19:05:00.637986+00:00",
+      "status": "running",
+      "progress": {
+        "percent": 0,
+        "processed_rows": 0,
+        "total_rows": 30
+      }
+    },
+    {
+      "at": "2026-12-12T19:05:21.355766+00:00",
+      "status": "running",
+      "progress": {
+        "percent": 0,
+        "processed_rows": 0,
+        "total_rows": 30
+      }
+    },
+    {
+      "at": "2026-12-12T19:05:42.418065+00:00",
+      "status": "running",
+      "progress": {
+        "percent": 0,
+        "processed_rows": 0,
+        "total_rows": 30
+      }
+    },
+    {
+      "at": "2026-12-12T19:06:03.317055+00:00",
+      "status": "running",
+      "progress": {
+        "percent": 0,
+        "processed_rows": 0,
+        "total_rows": 30
+      }
+    },
+    {
+      "at": "2026-12-12T19:06:23.976862+00:00",
+      "status": "running",
+      "progress": {
+        "percent": 0,
+        "processed_rows": 0,
+        "total_rows": 30
+      }
+    },
+    {
+      "at": "2026-12-12T19:06:44.981672+00:00",
+      "status": "running",
+      "progress": {
+        "percent": 0,
+        "processed_rows": 0,
+        "total_rows": 30
+      }
+    },
+    {
+      "at": "2026-12-12T19:07:06.747861+00:00",
+      "status": "running",
+      "progress": {
+        "percent": 0,
+        "processed_rows": 0,
+        "total_rows": 30
+      }
+    },
+    {
+      "at": "2026-12-12T19:07:27.741964+00:00",
+      "status": "running",
+      "progress": {
+        "percent": 0,
+        "processed_rows": 0,
+        "total_rows": 30
+      }
+    },
+    {
+      "at": "2026-12-12T19:07:48.589281+00:00",
+      "status": "running",
+      "progress": {
+        "percent": 0,
+        "processed_rows": 0,
+        "total_rows": 30
+      }
+    },
+    {
+      "at": "2026-12-12T19:08:09.464241+00:00",
+      "status": "running",
+      "progress": {
+        "percent": 0,
+        "processed_rows": 0,
+        "total_rows": 30
+      }
+    },
+    {
+      "at": "2026-12-12T19:08:30.250872+00:00",
+      "status": "running",
+      "progress": {
+        "percent": 0,
+        "processed_rows": 0,
+        "total_rows": 30
+      }
+    },
+    {
+      "at": "2026-12-12T19:08:51.107303+00:00",
+      "status": "running",
+      "progress": {
+        "percent": 0,
+        "processed_rows": 0,
+        "total_rows": 30
+      }
+    },
+    {
+      "at": "2026-12-12T19:09:12.033827+00:00",
+      "status": "running",
+      "progress": {
+        "percent": 0,
+        "processed_rows": 0,
+        "total_rows": 30
+      }
+    },
+    {
+      "at": "2026-12-12T19:09:32.921999+00:00",
+      "status": "running",
+      "progress": {
+        "percent": 0,
+        "processed_rows": 0,
+        "total_rows": 30
+      }
+    },
+    {
+      "at": "2026-12-12T19:09:53.669428+00:00",
+      "status": "running",
+      "progress": {
+        "percent": 0,
+        "processed_rows": 0,
+        "total_rows": 30
+      }
+    },
+    {
+      "at": "2026-12-12T19:10:14.447886+00:00",
+      "status": "running",
+      "progress": {
+        "percent": 0,
+        "processed_rows": 0,
+        "total_rows": 30
+      }
+    },
+    {
+      "at": "2026-12-12T19:10:35.373378+00:00",
+      "status": "running",
+      "progress": {
+        "percent": 0,
+        "processed_rows": 0,
+        "total_rows": 30
+      }
+    },
+    {
+      "at": "2026-12-12T19:10:56.479165+00:00",
+      "status": "running",
+      "progress": {
+        "percent": 0,
+        "processed_rows": 0,
+        "total_rows": 30
+      }
+    },
+    {
+      "at": "2026-12-12T19:11:17.472221+00:00",
+      "status": "running",
+      "progress": {
+        "percent": 0,
+        "processed_rows": 0,
+        "total_rows": 30
+      }
+    },
+    {
+      "at": "2026-12-12T19:11:38.206057+00:00",
+      "status": "running",
+      "progress": {
+        "percent": 0,
+        "processed_rows": 0,
+        "total_rows": 30
+      }
+    },
+    {
+      "at": "2026-12-12T19:11:59.153060+00:00",
+      "status": "running",
+      "progress": {
+        "percent": 0,
+        "processed_rows": 0,
+        "total_rows": 30
+      }
+    },
+    {
+      "at": "2026-12-12T19:12:19.862942+00:00",
+      "status": "running",
+      "progress": {
+        "percent": 0,
+        "processed_rows": 0,
+        "total_rows": 30
+      }
+    },
+    {
+      "at": "2026-12-12T19:12:40.970051+00:00",
+      "status": "running",
+      "progress": {
+        "percent": 0,
+        "processed_rows": 0,
+        "total_rows": 30
+      }
+    },
+    {
+      "at": "2026-12-12T19:13:02.001854+00:00",
+      "status": "running",
+      "progress": {
+        "percent": 0,
+        "processed_rows": 0,
+        "total_rows": 30
+      }
+    },
+    {
+      "at": "2026-12-12T19:13:23.075824+00:00",
+      "status": "running",
+      "progress": {
+        "percent": 0,
+        "processed_rows": 0,
+        "total_rows": 30
+      }
+    },
+    {
+      "at": "2026-12-12T19:13:44.007296+00:00",
+      "status": "running",
+      "progress": {
+        "percent": 0,
+        "processed_rows": 0,
+        "total_rows": 30
+      }
+    },
+    {
+      "at": "2026-12-12T19:14:05.308484+00:00",
+      "status": "running",
+      "progress": {
+        "percent": 0,
+        "processed_rows": 0,
+        "total_rows": 30
+      }
+    },
+    {
+      "at": "2026-12-12T19:14:26.412675+00:00",
+      "status": "running",
+      "progress": {
+        "percent": 0,
+        "processed_rows": 0,
+        "total_rows": 30
+      }
+    },
+    {
+      "at": "2026-12-12T19:14:47.433168+00:00",
+      "status": "running",
+      "progress": {
+        "percent": 0,
+        "processed_rows": 0,
+        "total_rows": 30
+      }
+    },
+    {
+      "at": "2026-12-12T19:15:08.391810+00:00",
+      "status": "running",
+      "progress": {
+        "percent": 0,
+        "processed_rows": 0,
+        "total_rows": 30
+      }
+    },
+    {
+      "at": "2026-12-12T19:15:29.107034+00:00",
+      "status": "running",
+      "progress": {
+        "percent": 0,
+        "processed_rows": 0,
+        "total_rows": 30
+      }
+    },
+    {
+      "at": "2026-12-12T19:15:49.978783+00:00",
+      "status": "running",
+      "progress": {
+        "percent": 0,
+        "processed_rows": 0,
+        "total_rows": 30
+      }
+    },
+    {
+      "at": "2026-12-12T19:16:11.153919+00:00",
+      "status": "running",
+      "progress": {
+        "percent": 0,
+        "processed_rows": 0,
+        "total_rows": 30
+      }
+    },
+    {
+      "at": "2026-12-12T19:16:32.154082+00:00",
+      "status": "running",
+      "progress": {
+        "percent": 0,
+        "processed_rows": 0,
+        "total_rows": 30
+      }
+    },
+    {
+      "at": "2026-12-12T19:16:53.151545+00:00",
+      "status": "running",
+      "progress": {
+        "percent": 0,
+        "processed_rows": 0,
+        "total_rows": 30
+      }
+    },
+    {
+      "at": "2026-12-12T19:17:14.134008+00:00",
+      "status": "running",
+      "progress": {
+        "percent": 0,
+        "processed_rows": 0,
+        "total_rows": 30
+      }
+    },
+    {
+      "at": "2026-12-12T19:17:35.170377+00:00",
+      "status": "running",
+      "progress": {
+        "percent": 0,
+        "processed_rows": 0,
+        "total_rows": 30
+      }
+    },
+    {
+      "at": "2026-12-12T19:17:56.220610+00:00",
+      "status": "running",
+      "progress": {
+        "percent": 0,
+        "processed_rows": 0,
+        "total_rows": 30
+      }
+    },
+    {
+      "at": "2026-12-12T19:18:17.132550+00:00",
+      "status": "running",
+      "progress": {
+        "percent": 0,
+        "processed_rows": 0,
+        "total_rows": 30
+      }
+    },
+    {
+      "at": "2026-12-12T19:18:37.947277+00:00",
+      "status": "running",
+      "progress": {
+        "percent": 0,
+        "processed_rows": 0,
+        "total_rows": 30
+      }
+    },
+    {
+      "at": "2026-12-12T19:18:58.688315+00:00",
+      "status": "running",
+      "progress": {
+        "percent": 0,
+        "processed_rows": 0,
+        "total_rows": 30
+      }
+    },
+    {
+      "at": "2026-12-12T19:19:19.757197+00:00",
+      "status": "running",
+      "progress": {
+        "percent": 0,
+        "processed_rows": 0,
+        "total_rows": 30
+      }
+    },
+    {
+      "at": "2026-12-12T19:19:40.955981+00:00",
+      "status": "running",
+      "progress": {
+        "percent": 0,
+        "processed_rows": 0,
+        "total_rows": 30
+      }
+    },
+    {
+      "at": "2026-12-12T19:20:01.945273+00:00",
+      "status": "running",
+      "progress": {
+        "percent": 0,
+        "processed_rows": 0,
+        "total_rows": 30
+      }
+    },
+    {
+      "at": "2026-12-12T19:20:22.793057+00:00",
+      "status": "running",
+      "progress": {
+        "percent": 0,
+        "processed_rows": 0,
+        "total_rows": 30
+      }
+    },
+    {
+      "at": "2026-12-12T19:20:43.784826+00:00",
+      "status": "running",
+      "progress": {
+        "percent": 0,
+        "processed_rows": 0,
+        "total_rows": 30
+      }
+    },
+    {
+      "at": "2026-12-12T19:21:04.755828+00:00",
+      "status": "running",
+      "progress": {
+        "percent": 0,
+        "processed_rows": 0,
+        "total_rows": 30
+      }
+    },
+    {
+      "at": "2026-12-12T19:21:25.631927+00:00",
+      "status": "running",
+      "progress": {
+        "percent": 0,
+        "processed_rows": 0,
+        "total_rows": 30
+      }
+    },
+    {
+      "at": "2026-12-12T19:21:46.519976+00:00",
+      "status": "running",
+      "progress": {
+        "percent": 0,
+        "processed_rows": 0,
+        "total_rows": 30
+      }
+    },
+    {
+      "at": "2026-12-12T19:22:07.410035+00:00",
+      "status": "running",
+      "progress": {
+        "percent": 0,
+        "processed_rows": 0,
+        "total_rows": 30
+      }
+    },
+    {
+      "at": "2026-12-12T19:22:28.336401+00:00",
+      "status": "running",
+      "progress": {
+        "percent": 0,
+        "processed_rows": 0,
+        "total_rows": 30
+      }
+    },
+    {
+      "at": "2026-12-12T19:22:49.631495+00:00",
+      "status": "running",
+      "progress": {
+        "percent": 0,
+        "processed_rows": 0,
+        "total_rows": 30
+      }
+    },
+    {
+      "at": "2026-12-12T19:23:10.472522+00:00",
+      "status": "running",
+      "progress": {
+        "percent": 0,
+        "processed_rows": 0,
+        "total_rows": 30
+      }
+    },
+    {
+      "at": "2026-12-12T19:23:31.306749+00:00",
+      "status": "running",
+      "progress": {
+        "percent": 0,
+        "processed_rows": 0,
+        "total_rows": 30
+      }
+    },
+    {
+      "at": "2026-12-12T19:23:52.107005+00:00",
+      "status": "running",
+      "progress": {
+        "percent": 0,
+        "processed_rows": 0,
+        "total_rows": 30
+      }
+    },
+    {
+      "at": "2026-12-12T19:24:12.899105+00:00",
+      "status": "running",
+      "progress": {
+        "percent": 0,
+        "processed_rows": 0,
+        "total_rows": 30
+      }
+    },
+    {
+      "at": "2026-12-12T19:24:33.758899+00:00",
+      "status": "running",
+      "progress": {
+        "percent": 0,
+        "processed_rows": 0,
+        "total_rows": 30
+      }
+    },
+    {
+      "at": "2026-12-12T19:24:54.619468+00:00",
+      "status": "running",
+      "progress": {
+        "percent": 0,
+        "processed_rows": 0,
+        "total_rows": 30
+      }
+    },
+    {
+      "at": "2026-12-12T19:25:15.530769+00:00",
+      "status": "running",
+      "progress": {
+        "percent": 0,
+        "processed_rows": 0,
+        "total_rows": 30
+      }
+    },
+    {
+      "at": "2026-12-12T19:25:36.409913+00:00",
+      "status": "running",
+      "progress": {
+        "percent": 0,
+        "processed_rows": 0,
+        "total_rows": 30
+      }
+    },
+    {
+      "at": "2026-12-12T19:25:57.426142+00:00",
+      "status": "running",
+      "progress": {
+        "percent": 0,
+        "processed_rows": 0,
+        "total_rows": 30
+      }
+    },
+    {
+      "at": "2026-12-12T19:26:18.501248+00:00",
+      "status": "running",
+      "progress": {
+        "percent": 0,
+        "processed_rows": 0,
+        "total_rows": 30
+      }
+    },
+    {
+      "at": "2026-12-12T19:26:39.489498+00:00",
+      "status": "running",
+      "progress": {
+        "percent": 0,
+        "processed_rows": 0,
+        "total_rows": 30
+      }
+    },
+    {
+      "at": "2026-12-12T19:27:00.481892+00:00",
+      "status": "running",
+      "progress": {
+        "percent": 0,
+        "processed_rows": 0,
+        "total_rows": 30
+      }
+    },
+    {
+      "at": "2026-12-12T19:27:21.194233+00:00",
+      "status": "running",
+      "progress": {
+        "percent": 0,
+        "processed_rows": 0,
+        "total_rows": 30
+      }
+    },
+    {
+      "at": "2026-12-12T19:27:42.267367+00:00",
+      "status": "running",
+      "progress": {
+        "percent": 0,
+        "processed_rows": 0,
+        "total_rows": 30
+      }
+    },
+    {
+      "at": "2026-12-12T19:28:03.259891+00:00",
+      "status": "running",
+      "progress": {
+        "percent": 0,
+        "processed_rows": 0,
+        "total_rows": 30
+      }
+    },
+    {
+      "at": "2026-12-12T19:28:24.049614+00:00",
+      "status": "running",
+      "progress": {
+        "percent": 0,
+        "processed_rows": 0,
+        "total_rows": 30
+      }
+    },
+    {
+      "at": "2026-12-12T19:28:45.032837+00:00",
+      "status": "running",
+      "progress": {
+        "percent": 0,
+        "processed_rows": 0,
+        "total_rows": 30
+      }
+    },
+    {
+      "at": "2026-12-12T19:29:05.922687+00:00",
+      "status": "running",
+      "progress": {
+        "percent": 0,
+        "processed_rows": 0,
+        "total_rows": 30
+      }
+    },
+    {
+      "at": "2026-12-12T19:29:26.814490+00:00",
+      "status": "running",
+      "progress": {
+        "percent": 0,
+        "processed_rows": 0,
+        "total_rows": 30
+      }
+    },
+    {
+      "at": "2026-12-12T19:29:47.599362+00:00",
+      "status": "running",
+      "progress": {
+        "percent": 0,
+        "processed_rows": 0,
+        "total_rows": 30
+      }
+    },
+    {
+      "at": "2026-12-12T19:30:08.490085+00:00",
+      "status": "running",
+      "progress": {
+        "percent": 0,
+        "processed_rows": 0,
+        "total_rows": 30
+      }
+    },
+    {
+      "at": "2026-12-12T19:30:29.379780+00:00",
+      "status": "running",
+      "progress": {
+        "percent": 0,
+        "processed_rows": 0,
+        "total_rows": 30
+      }
+    },
+    {
+      "at": "2026-12-12T19:30:50.274968+00:00",
+      "status": "running",
+      "progress": {
+        "percent": 0,
+        "processed_rows": 0,
+        "total_rows": 30
+      }
+    },
+    {
+      "at": "2026-12-12T19:31:11.105230+00:00",
+      "status": "running",
+      "progress": {
+        "percent": 0,
+        "processed_rows": 0,
+        "total_rows": 30
+      }
+    },
+    {
+      "at": "2026-12-12T19:31:31.863378+00:00",
+      "status": "running",
+      "progress": {
+        "percent": 0,
+        "processed_rows": 0,
+        "total_rows": 30
+      }
+    },
+    {
+      "at": "2026-12-12T19:31:52.633615+00:00",
+      "status": "running",
+      "progress": {
+        "percent": 0,
+        "processed_rows": 0,
+        "total_rows": 30
+      }
+    },
+    {
+      "at": "2026-12-12T19:32:13.626294+00:00",
+      "status": "running",
+      "progress": {
+        "percent": 0,
+        "processed_rows": 0,
+        "total_rows": 30
+      }
+    },
+    {
+      "at": "2026-12-12T19:32:34.520496+00:00",
+      "status": "running",
+      "progress": {
+        "percent": 0,
+        "processed_rows": 0,
+        "total_rows": 30
+      }
+    },
+    {
+      "at": "2026-12-12T19:32:55.505798+00:00",
+      "status": "running",
+      "progress": {
+        "percent": 0,
+        "processed_rows": 0,
+        "total_rows": 30
+      }
+    },
+    {
+      "at": "2026-12-12T19:33:16.401559+00:00",
+      "status": "running",
+      "progress": {
+        "percent": 0,
+        "processed_rows": 0,
+        "total_rows": 30
+      }
+    },
+    {
+      "at": "2026-12-12T19:33:37.391769+00:00",
+      "status": "running",
+      "progress": {
+        "percent": 0,
+        "processed_rows": 0,
+        "total_rows": 30
+      }
+    },
+    {
+      "at": "2026-12-12T19:33:58.380571+00:00",
+      "status": "running",
+      "progress": {
+        "percent": 0,
+        "processed_rows": 0,
+        "total_rows": 30
+      }
+    },
+    {
+      "at": "2026-12-12T19:34:19.372454+00:00",
+      "status": "running",
+      "progress": {
+        "percent": 0,
+        "processed_rows": 0,
+        "total_rows": 30
+      }
+    },
+    {
+      "at": "2026-12-12T19:34:40.366734+00:00",
+      "status": "running",
+      "progress": {
+        "percent": 0,
+        "processed_rows": 0,
+        "total_rows": 30
+      }
+    },
+    {
+      "at": "2026-12-12T19:35:01.364125+00:00",
+      "status": "running",
+      "progress": {
+        "percent": 0,
+        "processed_rows": 0,
+        "total_rows": 30
+      }
+    },
+    {
+      "at": "2026-12-12T19:35:22.349262+00:00",
+      "status": "running",
+      "progress": {
+        "percent": 0,
+        "processed_rows": 0,
+        "total_rows": 30
+      }
+    },
+    {
+      "at": "2026-12-12T19:35:43.309107+00:00",
+      "status": "running",
+      "progress": {
+        "percent": 0,
+        "processed_rows": 0,
+        "total_rows": 30
+      }
+    },
+    {
+      "at": "2026-12-12T19:36:04.235387+00:00",
+      "status": "running",
+      "progress": {
+        "percent": 0,
+        "processed_rows": 0,
+        "total_rows": 30
+      }
+    },
+    {
+      "at": "2026-12-12T19:36:25.122373+00:00",
+      "status": "running",
+      "progress": {
+        "percent": 0,
+        "processed_rows": 0,
+        "total_rows": 30
+      }
+    },
+    {
+      "at": "2026-12-12T19:36:46.217018+00:00",
+      "status": "running",
+      "progress": {
+        "percent": 0,
+        "processed_rows": 0,
+        "total_rows": 30
+      }
+    },
+    {
+      "at": "2026-12-12T19:37:07.312300+00:00",
+      "status": "running",
+      "progress": {
+        "percent": 0,
+        "processed_rows": 0,
+        "total_rows": 30
+      }
+    },
+    {
+      "at": "2026-12-12T19:37:28.303233+00:00",
+      "status": "running",
+      "progress": {
+        "percent": 0,
+        "processed_rows": 0,
+        "total_rows": 30
+      }
+    },
+    {
+      "at": "2026-12-12T19:37:49.192935+00:00",
+      "status": "running",
+      "progress": {
+        "percent": 0,
+        "processed_rows": 0,
+        "total_rows": 30
+      }
+    },
+    {
+      "at": "2026-12-12T19:38:10.109560+00:00",
+      "status": "running",
+      "progress": {
+        "percent": 0,
+        "processed_rows": 0,
+        "total_rows": 30
+      }
+    },
+    {
+      "at": "2026-12-12T19:38:30.874833+00:00",
+      "status": "running",
+      "progress": {
+        "percent": 0,
+        "processed_rows": 0,
+        "total_rows": 30
+      }
+    },
+    {
+      "at": "2026-12-12T19:38:51.870881+00:00",
+      "status": "running",
+      "progress": {
+        "percent": 0,
+        "processed_rows": 0,
+        "total_rows": 30
+      }
+    },
+    {
+      "at": "2026-12-12T19:39:12.670092+00:00",
+      "status": "running",
+      "progress": {
+        "percent": 0,
+        "processed_rows": 0,
+        "total_rows": 30
+      }
+    },
+    {
+      "at": "2026-12-12T19:39:33.645620+00:00",
+      "status": "running",
+      "progress": {
+        "percent": 0,
+        "processed_rows": 0,
+        "total_rows": 30
+      }
+    },
+    {
+      "at": "2026-12-12T19:39:54.633997+00:00",
+      "status": "running",
+      "progress": {
+        "percent": 0,
+        "processed_rows": 0,
+        "total_rows": 30
+      }
+    },
+    {
+      "at": "2026-12-12T19:40:15.629872+00:00",
+      "status": "running",
+      "progress": {
+        "percent": 0,
+        "processed_rows": 0,
+        "total_rows": 30
+      }
+    },
+    {
+      "at": "2026-12-12T19:40:36.415025+00:00",
+      "status": "running",
+      "progress": {
+        "percent": 0,
+        "processed_rows": 0,
+        "total_rows": 30
+      }
+    },
+    {
+      "at": "2026-12-12T19:40:57.507305+00:00",
+      "status": "running",
+      "progress": {
+        "percent": 0,
+        "processed_rows": 0,
+        "total_rows": 30
+      }
+    },
+    {
+      "at": "2026-12-12T19:41:18.399221+00:00",
+      "status": "running",
+      "progress": {
+        "percent": 0,
+        "processed_rows": 0,
+        "total_rows": 30
+      }
+    },
+    {
+      "at": "2026-12-12T19:41:39.185350+00:00",
+      "status": "running",
+      "progress": {
+        "percent": 0,
+        "processed_rows": 0,
+        "total_rows": 30
+      }
+    },
+    {
+      "at": "2026-12-12T19:42:00.053580+00:00",
+      "status": "running",
+      "progress": {
+        "percent": 0,
+        "processed_rows": 0,
+        "total_rows": 30
+      }
+    },
+    {
+      "at": "2026-12-12T19:42:20.965082+00:00",
+      "status": "running",
+      "progress": {
+        "percent": 0,
+        "processed_rows": 0,
+        "total_rows": 30
+      }
+    },
+    {
+      "at": "2026-12-12T19:42:41.785282+00:00",
+      "status": "running",
+      "progress": {
+        "percent": 0,
+        "processed_rows": 0,
+        "total_rows": 30
+      }
+    },
+    {
+      "at": "2026-12-12T19:43:02.744674+00:00",
+      "status": "running",
+      "progress": {
+        "percent": 0,
+        "processed_rows": 0,
+        "total_rows": 30
+      }
+    },
+    {
+      "at": "2026-12-12T19:43:23.634461+00:00",
+      "status": "running",
+      "progress": {
+        "percent": 0,
+        "processed_rows": 0,
+        "total_rows": 30
+      }
+    },
+    {
+      "at": "2026-12-12T19:43:44.567323+00:00",
+      "status": "running",
+      "progress": {
+        "percent": 0,
+        "processed_rows": 0,
+        "total_rows": 30
+      }
+    },
+    {
+      "at": "2026-12-12T19:44:05.516331+00:00",
+      "status": "running",
+      "progress": {
+        "percent": 0,
+        "processed_rows": 0,
+        "total_rows": 30
+      }
+    },
+    {
+      "at": "2026-12-12T19:44:26.513110+00:00",
+      "status": "running",
+      "progress": {
+        "percent": 0,
+        "processed_rows": 0,
+        "total_rows": 30
+      }
+    },
+    {
+      "at": "2026-12-12T19:44:47.384308+00:00",
+      "status": "running",
+      "progress": {
+        "percent": 0,
+        "processed_rows": 0,
+        "total_rows": 30
+      }
+    },
+    {
+      "at": "2026-12-12T19:45:08.294057+00:00",
+      "status": "running",
+      "progress": {
+        "percent": 0,
+        "processed_rows": 0,
+        "total_rows": 30
+      }
+    },
+    {
+      "at": "2026-12-12T19:45:29.830715+00:00",
+      "status": "running",
+      "progress": {
+        "percent": 0,
+        "processed_rows": 0,
+        "total_rows": 30
+      }
+    },
+    {
+      "at": "2026-12-12T19:45:50.594682+00:00",
+      "status": "running",
+      "progress": {
+        "percent": 0,
+        "processed_rows": 0,
+        "total_rows": 30
+      }
+    },
+    {
+      "at": "2026-12-12T19:46:11.271711+00:00",
+      "status": "running",
+      "progress": {
+        "percent": 0,
+        "processed_rows": 0,
+        "total_rows": 30
+      }
+    },
+    {
+      "at": "2026-12-12T19:46:32.256066+00:00",
+      "status": "running",
+      "progress": {
+        "percent": 0,
+        "processed_rows": 0,
+        "total_rows": 30
+      }
+    },
+    {
+      "at": "2026-12-12T19:46:53.250182+00:00",
+      "status": "running",
+      "progress": {
+        "percent": 0,
+        "processed_rows": 0,
+        "total_rows": 30
+      }
+    },
+    {
+      "at": "2026-12-12T19:47:14.244869+00:00",
+      "status": "running",
+      "progress": {
+        "percent": 0,
+        "processed_rows": 0,
+        "total_rows": 30
+      }
+    },
+    {
+      "at": "2026-12-12T19:47:35.032831+00:00",
+      "status": "running",
+      "progress": {
+        "percent": 0,
+        "processed_rows": 0,
+        "total_rows": 30
+      }
+    },
+    {
+      "at": "2026-12-12T19:47:56.128426+00:00",
+      "status": "running",
+      "progress": {
+        "percent": 0,
+        "processed_rows": 0,
+        "total_rows": 30
+      }
+    },
+    {
+      "at": "2026-12-12T19:48:17.219674+00:00",
+      "status": "running",
+      "progress": {
+        "percent": 0,
+        "processed_rows": 0,
+        "total_rows": 30
+      }
+    },
+    {
+      "at": "2026-12-12T19:48:38.109728+00:00",
+      "status": "running",
+      "progress": {
+        "percent": 0,
+        "processed_rows": 0,
+        "total_rows": 30
+      }
+    },
+    {
+      "at": "2026-12-12T19:48:59.011013+00:00",
+      "status": "running",
+      "progress": {
+        "percent": 0,
+        "processed_rows": 0,
+        "total_rows": 30
+      }
+    },
+    {
+      "at": "2026-12-12T19:49:19.786106+00:00",
+      "status": "running",
+      "progress": {
+        "percent": 0,
+        "processed_rows": 0,
+        "total_rows": 30
+      }
+    },
+    {
+      "at": "2026-12-12T19:49:40.921043+00:00",
+      "status": "running",
+      "progress": {
+        "percent": 0,
+        "processed_rows": 0,
+        "total_rows": 30
+      }
+    }
+  ],
+  "result": "TIMEOUT waiting for run (run may still complete; re-download later)",
+  "exitCode": 1,
+  "finishedAt": "2026-12-12T19:49:40.921163+00:00"
+}

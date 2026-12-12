@@ -10,7 +10,7 @@ export default async function PublicLayout({ children }: Readonly<{ children: Re
   return (
     <div className="min-h-dvh bg-canvas">
       <header className="mx-auto flex max-w-[var(--mp-content-max)] items-center justify-between gap-4 px-4 py-5 sm:px-8">
-        <Link href="/" className="rounded-control"><Wordmark /></Link>
+        <Link href="/" className="rounded-control"><Wordmark className="h-10 sm:h-12" /></Link>
         <nav aria-label={t('primaryNav')} className="flex items-center gap-2">
           <LanguageSwitch mode="student" label={t('language')} />
           <Link href={session ? '/dashboard' : '/auth/sign-in'} className="rounded-control px-2.5 py-1.5 text-sm font-semibold text-ink hover:bg-primary-wash">

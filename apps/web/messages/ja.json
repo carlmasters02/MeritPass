@@ -1,6 +1,39 @@
 {
+  "_meta": {
+    "source": "en",
+    "reviewed": false,
+    "note": "Team-written; native review pending.",
+    "machineVerified": {
+      "model": "deepseek-ai/deepseek-v4-pro-0813",
+      "date": "2026-12-12",
+      "method": "back-translation + meaning check + Unicode script check; corrections re-checked",
+      "checked": 730,
+      "unreviewed": 0,
+      "ok": 728,
+      "minor": 0,
+      "major": 2,
+      "corrected": 1,
+      "removedToEnglish": 0,
+      "minorKept": 0,
+      "history": [
+        {
+          "model": "deepseek-ai/deepseek-v4-pro-0813",
+          "date": "2026-12-12",
+          "method": "back-translation + meaning check, corrections re-checked",
+          "checked": 690,
+          "unreviewed": 40,
+          "ok": 684,
+          "minor": 1,
+          "major": 5,
+          "corrected": 6,
+          "removedToEnglish": 0,
+          "minorKept": 0
+        }
+      ]
+    }
+  },
   "common": {
-    "appName": "MeritPass",
+    "appName": "meritPass",
     "tagline": "能力で、壁を越える。",
     "skipToContent": "本文へスキップ",
     "language": "言語",
@@ -14,10 +47,10 @@
   },
   "landing": {
     "headline": "出身ではなく、できることを示す。",
-    "body": "MeritPassは求人票を短く実践的な評価に変換します。日本の企業は実際の能力の根拠を確認でき、判断は常に人が行います。",
+    "body": "meritPassは求人票を短く実践的な評価に変換します。日本の企業は実際の能力の根拠を確認でき、判断は常に人が行います。",
     "forStudents": "学生の方",
     "forEmployers": "企業の方",
-    "doors": "MeritPassの使い方を選択",
+    "doors": "meritPassの使い方を選択",
     "studentsBody": "企業のリンクから応募し、氏名は書かれたとおりに保ち、自分の言葉でスキルを示せます。",
     "studentsCta": "学生アカウントを作成",
     "employersBody": "お使いの求人票を貼り付けてください。能力のある人材を不要に除外しうる要件を確認し、能力そのものを評価できます。",
@@ -96,7 +129,7 @@
     "navHome": "ホーム",
     "signOut": "ログアウト",
     "signIn": "ログイン",
-    "openApp": "MeritPassを開く",
+    "openApp": "meritPassを開く",
     "workspace": "ワークスペース",
     "demo": "デモ・合成データ",
     "newOpportunity": "新しい募集",
@@ -139,7 +172,7 @@
     "evidence": "コンピテンシー別の根拠",
     "progress": "確認の進捗",
     "reviewedOf": "{total}件中{n}件のコンピテンシーを確認済み",
-    "flagsOpen": "要対応のフラグ付き採点：{n}件",
+    "flagsOpen": "{n, plural, one {要対応のフラグ付き採点 # 件} other {要対応のフラグ付き採点 # 件}}",
     "flagsResolved": "フラグ付き採点はすべて対応済み",
     "statusLabel": "ステータス",
     "reviewDone": "担当者による確認が完了",
@@ -252,10 +285,10 @@
     "subtitle": "お使いの求人票を、実務に即した評価に変換します。",
     "create": "新しい募集",
     "emptyTitle": "募集はまだありません",
-    "emptyBody": "お使いの求人票を貼り付けてください。MeritPassが各要件を業務内容と照らし合わせ、能力そのものの評価をお手伝いします。",
+    "emptyBody": "お使いの求人票を貼り付けてください。meritPassが各要件を業務内容と照らし合わせ、能力そのものの評価をお手伝いします。",
     "startFirst": "最初の募集を作成",
     "updated": "{date}に更新",
-    "applicants": "{n, plural, =0 {応募者なし} other {応募者 #名}}",
+    "applicants": "{n, plural, =0 {応募者なし} one {応募者 #名} other {応募者 #名}}",
     "status": {
       "draft": "下書き",
       "requirements_review": "要件の確認待ち",
@@ -282,7 +315,7 @@
   "dash": {
     "welcome": "おかえりなさい",
     "welcomeName": "{name}さん、おかえりなさい",
-    "welcomeBody": "今日対応が必要な項目です。判断はすべてチームが行い、MeritPassは根拠を準備します。",
+    "welcomeBody": "今日対応が必要な項目です。判断はすべてチームが行い、meritPassは根拠を準備します。",
     "qa": {
       "create": "募集を作成",
       "analyze": "分析を実行",
@@ -365,7 +398,7 @@
     "original": "元の求人票",
     "originalHint": "色付きの文は求人票内の要件です。番号付きのものは確認が必要な要件です。",
     "duties": "業務内容",
-    "flaggedTitle": "{n, plural, =0 {確認が必要な要件はありません} other {確認が必要な要件：#件}}",
+    "flaggedTitle": "{n, plural, =0 {確認が必要な要件はありません} one {確認が必要な要件が#件あります} other {確認が必要な要件が#件あります}}",
     "flaggedBody": "記載の業務より広い可能性がある要件や、直接評価できる能力の代替指標となっている可能性がある要件です。削除はされません。判断するのはあなたです。",
     "noneFlagged": "判断が必要な要件はありません。分析を承認できます。",
     "cat": {
@@ -392,7 +425,7 @@
       "regulatory": "法令・免許",
       "potential_fair_recruitment_risk": "公正採用の確認"
     },
-    "systemRow": "求人票内でこの記載が検出されたため、MeritPassのルールにより追加されました。",
+    "systemRow": "求人票内でこの記載が検出されたため、meritPassのルールにより追加されました。",
     "why": "フラグの理由",
     "method": "能力の評価方法の案",
     "question": "検討事項",
@@ -515,7 +548,7 @@
     "lockedTitle": "先に評価を公開してください",
     "lockedBody": "評価を公開するとリンクを共有できます。",
     "title": "自社のチャネルで共有",
-    "body": "リンクを作成し、採用ページ・求人サイト・大学のキャリアセンターなど、普段募集を掲載している場所に投稿してください。応募者がMeritPass上で募集を探す必要はありません。",
+    "body": "リンクを作成し、採用ページ・求人サイト・大学のキャリアセンターなど、普段募集を掲載している場所に投稿してください。応募者がmeritPass上で募集を探す必要はありません。",
     "newLink": "新しいリンク",
     "copied": "コピーしました",
     "copy": "リンクをコピー",
@@ -616,7 +649,7 @@
     "assessmentTitle": "評価について",
     "minutes": "約{n}分",
     "tasks": "課題{n}問",
-    "apply": "MeritPassで応募",
+    "apply": "meritPassで応募",
     "haveAccount": "アカウントをお持ちの方",
     "employerView": "企業アカウントでログインしています。応募者はこのページから応募します。",
     "privacy": "回答はこの企業にのみ共有され、すべての結果を人が確認します。",
@@ -636,7 +669,7 @@
       "nameBody": "氏名は入力どおりに保存されます。日本の応募システムに合う表記も承認できます。",
       "nameCta": "氏名を登録",
       "emptyTitle": "応募はまだありません",
-      "emptyBody": "企業からMeritPassのリンクが共有されたら、開いて職務を確認し応募してください。",
+      "emptyBody": "企業からmeritPassのリンクが共有されたら、開いて職務を確認し応募してください。",
       "submittedOn": "{date}に提出",
       "started": "{date}に開始",
       "resultsReady": "結果を確認できます",
@@ -741,7 +774,7 @@
         "nfc": "見た目は同じで、多くのシステムが想定する標準形式で保存されます。",
         "fullwidth": "多くの日本のフォームで使われる全角文字です。",
         "halfwidth": "半角文字です。",
-        "ascii_folded": "{n, plural, =0 {記号を標準化しました。} other {アクセント記号を#個取り除きました。}}"
+        "ascii_folded": "{n, plural, =0 {記号を標準化しました。} one {アクセント記号を#個取り除きました。} other {アクセント記号を#個取り除きました。}}"
       },
       "kanaTitle": "カタカナ読み",
       "kanaLabel": "名前の読み方（カタカナ）",
@@ -857,8 +890,8 @@
     "liveCost": "プロバイダー報告コスト",
     "costNote": "コストはai&のX-Aiand-Metricsヘッダーに基づきます。シミュレーションと記録済み出力は費用がかからず、別に表示しています。",
     "col": {
-      "kind": "処理",
-      "source": "種別",
+      "kind": "タスク",
+      "source": "ソース",
       "model": "モデル",
       "calls": "回数",
       "ok": "成功",

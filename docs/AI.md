@@ -1,4 +1,4 @@
-# AI in MeritPass
+# AI in meritPass
 
 AI prepares evidence; people decide. Every AI step is untrusted until validated, carries a visible source label and leaves an auditable record in `ai_operations`. That record holds the provider, model, prompt version, exemplar set, tokens, latency and provider-reported cost.
 

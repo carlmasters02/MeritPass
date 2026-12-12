@@ -1,20 +1,20 @@
 # Legal, privacy and responsible-AI notes
 
-> The MeritPass team are not lawyers, and nothing here is legal advice. This page summarizes spec §27, the design choices made to reduce risk, and the questions a qualified professional in Japan must answer before commercial deployment.
+> The meritPass team are not lawyers, and nothing here is legal advice. This page summarizes spec §27, the design choices made to reduce risk, and the questions a qualified professional in Japan must answer before commercial deployment.
 
 ## Positioning
 
-MeritPass is recruitment accessibility and assessment software that an employer uses inside its own hiring process. It is not a job board, a recruitment agency or an applicant tracking system.
+meritPass is recruitment accessibility and assessment software that an employer uses inside its own hiring process. It is not a job board, a recruitment agency or an applicant tracking system.
 
-**MeritPass is designed so that employers make all hiring decisions. Its regulatory classification in Japan is under review.**
+**meritPass is designed so that employers make all hiring decisions. Its regulatory classification in Japan is under review.**
 
-No statement in this repository, the product, pitch materials or demo narration may say or imply that MeritPass is exempt from licensing or notification, is "not regulated", or is compliant because employers make the decisions.
+No statement in this repository, the product, pitch materials or demo narration may say or imply that meritPass is exempt from licensing or notification, is "not regulated", or is compliant because employers make the decisions.
 
 ## Employment Security Act (職業安定法)
 
 The Ministry of Health, Labour and Welfare (MHLW) distinguishes job placement (職業紹介, which requires a license or a notification) from recruitment information provision (募集情報等提供). Providers that collect information about jobseekers may be *specified* providers (特定募集情報等提供事業) with notification and reporting duties. Services that select candidates for the employer can be treated as job placement in substance.
 
-Design choices that **reduce identified risk factors**. They do not establish that MeritPass falls outside the Act or that no license or notification is required.
+Design choices that **reduce identified risk factors**. They do not establish that meritPass falls outside the Act or that no license or notification is required.
 - AI never selects, ranks, rejects or messages candidates about outcomes.
 - Employers make every status decision, and only after a recorded human review.
 - There is no public candidate database, search or scouting. Candidates apply only to the opportunity whose link they opened.
@@ -50,7 +50,7 @@ Design choices that **reduce identified risk factors**. They do not establish th
 | Measured, not claimed | The benchmark is reported as measured, including null results (`docs/benchmark.md`). The fairness equivalence suite (spec §25.6) is pending and will be reported the same way. |
 | Recourse | Students can request a second human look at their results. |
 
-Japan's AI Promotion Act (Act No. 53 of 2025) and the AI Basic Plan set principles rather than detailed obligations. MeritPass tracks the related guidance (OQ-45).
+Japan's AI Promotion Act (Act No. 53 of 2025) and the AI Basic Plan set principles rather than detailed obligations. meritPass tracks the related guidance (OQ-45).
 
 ## Licenses and third parties
 

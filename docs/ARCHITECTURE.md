@@ -1,6 +1,6 @@
 # Architecture
 
-MeritPass is a modular monolith: one Next.js application, a Supabase Postgres database with row-level security on every table, and two AI sponsors with different roles.
+meritPass is a modular monolith: one Next.js application, a Supabase Postgres database with row-level security on every table, and two AI sponsors with different roles.
 - **ai&** runs every live inference.
 - **Adaption** is used offline for multilingual dataset expansion and evaluation coverage.
 
@@ -15,7 +15,7 @@ flowchart LR
     E["Employer<br/>(HR, hiring manager)<br/>Japanese UI by default"]
     S["International student<br/>15 UI languages"]
     A["Platform admin"]
-    MP["MeritPass<br/>Next.js on Vercel (Tokyo)"]
+    MP["meritPass<br/>Next.js on Vercel (Tokyo)"]
     DB[("Supabase Postgres<br/>Auth · RLS · definer functions")]
     AI["ai&<br/>OpenAI-compatible inference<br/>(analysis · generation · scoring · katakana)"]
     AD["Adaption<br/>(offline only)<br/>translate · localize · adapt"]
@@ -30,7 +30,7 @@ flowchart LR
     AD -. "reviewed exemplars (synthetic data only)" .-> DB
 ```
 
-MeritPass is not a job board. Candidates arrive through the employer's own link, and there is no public candidate database, search or ranking. MeritPass is designed so that employers make all hiring decisions; its regulatory classification in Japan is under review (see [LEGAL.md](LEGAL.md)).
+meritPass is not a job board. Candidates arrive through the employer's own link, and there is no public candidate database, search or ranking. meritPass is designed so that employers make all hiring decisions; its regulatory classification in Japan is under review (see [LEGAL.md](LEGAL.md)).
 
 ## 2. The recruitment transformation workflow
 

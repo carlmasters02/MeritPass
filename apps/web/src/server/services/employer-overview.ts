@@ -30,7 +30,7 @@ export async function listOrgApplicants(s: OrgSession, q?: string) {
 
 export async function listOrgAssessments(s: OrgSession) {
   const { data, error } = await s.db.from('assessment_versions')
-    .select('id, version, status, time_limit_minutes, created_at, published_at, generated_by_operation_id, opportunity_id, opportunities(title, status), assessment_items(count)')
+    .select('id, version, status, time_limit_minutes, created_at, published_at, generated_by_operation_id, opportunity_id, opportunities!assessment_versions_opportunity_id_fkey(title, status), assessment_items(count)')
     .eq('org_id', s.orgId).in('status', ['draft', 'published']).order('created_at', { ascending: false });
   if (error) throw mapDbError(error);
   return (data ?? []).map((v) => ({

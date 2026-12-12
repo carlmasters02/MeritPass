@@ -5,10 +5,23 @@
     "source": "en",
     "reviewed": false,
     "generated": "2026-12-12",
-    "note": "Machine-translated with ai&; native review pending. Missing keys fall back to English."
+    "note": "Machine-translated with ai&; native review pending. Missing keys fall back to English.",
+    "machineVerified": {
+      "model": "deepseek-ai/deepseek-v4-pro-0813",
+      "date": "2026-12-12",
+      "method": "back-translation + meaning check, corrections re-checked",
+      "checked": 280,
+      "unreviewed": 0,
+      "ok": 279,
+      "minor": 1,
+      "major": 0,
+      "corrected": 1,
+      "removedToEnglish": 0,
+      "minorKept": 0
+    }
   },
   "common": {
-    "appName": "MeritPass",
+    "appName": "meritPass",
     "tagline": "Habilidade além das barreiras.",
     "skipToContent": "Ir para o conteúdo principal",
     "language": "Idioma",
@@ -31,7 +44,7 @@
     "navHome": "Início",
     "signOut": "Sair",
     "signIn": "Entrar",
-    "openApp": "Abrir MeritPass",
+    "openApp": "Abrir meritPass",
     "workspace": "Espaço de trabalho",
     "demo": "Demo · dados sintéticos",
     "newOpportunity": "Nova oportunidade",
@@ -59,10 +72,10 @@
   },
   "landing": {
     "headline": "Mostre o que você consegue fazer, não de onde você vem.",
-    "body": "O MeritPass transforma a descrição de uma vaga em uma avaliação curta e prática. Empregadores no Japão veem evidências de habilidades reais, e cada decisão continua sendo tomada por uma pessoa.",
+    "body": "O meritPass transforma a descrição de uma vaga em uma avaliação curta e prática. Empregadores no Japão veem evidências de habilidades reais, e cada decisão continua sendo tomada por uma pessoa.",
     "forStudents": "Sou estudante",
     "forEmployers": "Sou empregador",
-    "doors": "Escolha como usar o MeritPass",
+    "doors": "Escolha como usar o meritPass",
     "studentsBody": "Candidate-se através do link do empregador, mantenha seu nome exatamente como está escrito e mostre suas habilidades com suas próprias palavras.",
     "studentsCta": "Criar conta de estudante",
     "employersBody": "Cole uma descrição de vaga que você já utiliza. Veja quais requisitos podem excluir pessoas capacitadas e avalie a habilidade em vez disso.",
@@ -105,7 +118,7 @@
     "assessmentTitle": "A avaliação",
     "minutes": "Cerca de {n} minutos",
     "tasks": "{n, plural, one {# tarefa} other {# tarefas}}",
-    "apply": "Candidatar-se com MeritPass",
+    "apply": "Candidatar-se com meritPass",
     "haveAccount": "Eu já tenho uma conta",
     "employerView": "Você está conectado como empregador. Os candidatos se candidatam através desta página.",
     "privacy": "Suas respostas serão enviadas apenas para este empregador, e cada resultado é revisado por uma pessoa.",
@@ -216,7 +229,7 @@
       "nameBody": "Seu nome legal é mantido exatamente como você o escreve. Você também pode aprovar formatos que se adaptem aos sistemas de candidatura japoneses.",
       "nameCta": "Adicionar meu nome",
       "emptyTitle": "Nenhuma candidatura ainda",
-      "emptyBody": "Quando um empregador compartilhar um link do MeritPass, abra-o para ver a vaga e se candidatar.",
+      "emptyBody": "Quando um empregador compartilhar um link do meritPass, abra-o para ver a vaga e se candidatar.",
       "submittedOn": "Enviado em {date}",
       "started": "Iniciado em {date}",
       "resultsReady": "Resultados prontos",
@@ -315,7 +328,7 @@
         "hiragana": "Leitura em Hiragana",
         "custom": "Outro formato",
         "legal_name": "Nome legal",
-        "ascii_folded_upper": "Latinas maiúsculas"
+        "ascii_folded_upper": "Letras latinas maiúsculas"
       },
       "explain": {
         "nfc": "Parece igual; armazenado na codificação padrão que muitos sistemas esperam.",
