@@ -1,0 +1,15 @@
+Object.assign(process.env, {
+  NEXT_PUBLIC_SUPABASE_URL: 'http://127.0.0.1:54321',
+  NEXT_PUBLIC_SUPABASE_ANON_KEY: 'test-anon-key-xxxxxxxxxxxxxxxx',
+  SUPABASE_SERVICE_ROLE_KEY: 'test-service-key-xxxxxxxxxxxxx',
+  AI_PROVIDER: 'aiand',
+  AIAND_API_KEY: 'sk-test',
+  AI_MODEL_ANALYSIS: 'google/gemma-4-31b-it',
+  AI_MODEL_GENERATION: 'google/gemma-4-31b-it',
+  AI_MODEL_EVALUATION: 'google/gemma-4-31b-it',
+  AI_MODEL_SUGGEST: 'google/gemma-4-31b-it',
+  AI_DAILY_BUDGET_USD: '1',
+  AI_PRICE_TABLE_JSON: '{"google/gemma-4-31b-it":{"input":0.2,"output":0.5}}',
+  APP_BASE_URL: 'http://localhost:3000',
+  CRON_SECRET: 'test-cron-secret-1234567890',
+});

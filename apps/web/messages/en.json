@@ -1,0 +1,67 @@
+{
+  "common": {
+    "appName": "MeritPass",
+    "tagline": "Ability beyond barriers.",
+    "skipToContent": "Skip to main content",
+    "language": "Language",
+    "signIn": "Sign in",
+    "signUp": "Create account",
+    "signOut": "Sign out",
+    "demoBadge": "Demo environment — synthetic data only",
+    "loading": "Loading…",
+    "submit": "Submit",
+    "save": "Save"
+  },
+  "landing": {
+    "headline": "Show what you can do, not where you are from.",
+    "body": "MeritPass helps Japanese employers assess international students on real job skills, with human review of every result.",
+    "forStudents": "I am a student",
+    "forEmployers": "I am an employer"
+  },
+  "auth": {
+    "email": "Email",
+    "password": "Password",
+    "passwordHint": "At least 10 characters.",
+    "accountType": "Account type",
+    "student": "Student",
+    "employer": "Employer",
+    "signUpTitle": "Create your MeritPass account",
+    "signInTitle": "Sign in to MeritPass",
+    "checkEmail": "Check your email to confirm your account, then sign in.",
+    "noAccount": "No account yet?",
+    "haveAccount": "Already have an account?",
+    "accountTypeLocked": "Account type cannot be changed later."
+  },
+  "org": {
+    "createTitle": "Create your organization",
+    "createBody": "You will become the owner. You can edit the company profile later.",
+    "name": "Organization name (English)",
+    "nameJa": "Organization name (Japanese, optional)",
+    "website": "Website (https://, optional)",
+    "create": "Create organization"
+  },
+  "dashboard": {
+    "studentTitle": "Your applications",
+    "studentEmpty": "Open an application link from an employer to begin.",
+    "employerTitle": "Your opportunities",
+    "employerEmpty": "Create your first opportunity by pasting an existing job description.",
+    "adminTitle": "Administration"
+  },
+  "errors": {
+    "BAD_REQUEST": "The request could not be read.",
+    "UNAUTHENTICATED": "Please sign in.",
+    "FORBIDDEN": "You do not have access to this.",
+    "NOT_FOUND": "Not found.",
+    "INVALID_STATE": "This action is not available right now.",
+    "CONFLICT": "This was changed by someone else. Reload and try again.",
+    "DEADLINE_PASSED": "The time limit has passed.",
+    "ALREADY_EXISTS": "This already exists.",
+    "VALIDATION_FAILED": "Some fields need attention.",
+    "RATE_LIMITED": "Too many attempts. Please wait and try again.",
+    "AI_OUTPUT_INVALID": "The AI returned an unusable result. Please try again.",
+    "AI_UNAVAILABLE": "The AI service is temporarily unavailable.",
+    "AI_BUDGET_EXCEEDED": "Today's AI budget has been reached.",
+    "INTERNAL": "Something went wrong. Please try again.",
+    "INVALID_CREDENTIALS": "Email or password is incorrect, or the email is not confirmed yet."
+  }
+}

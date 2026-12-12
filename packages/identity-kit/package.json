@@ -1,0 +1,12 @@
+{
+  "name": "@meritpass/identity-kit",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": { ".": "./src/index.ts" },
+  "scripts": { "typecheck": "tsc --noEmit", "test": "vitest run", "lint": "tsc --noEmit" },
+  "dependencies": { "wanakana": "5.3.1", "encoding-japanese": "2.5.0" },
+  "devDependencies": { "vitest": "5.1.2", "typescript": "5.9.3", "@types/encoding-japanese": "2.4.0" }
+}

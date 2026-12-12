@@ -1,0 +1,26 @@
+/* Design tokens (§12.2). Provisional: the founder's UI reference may restyle — keep components on tokens only. */
+:root {
+  --mp-ink-900: #0b1f3a;
+  --mp-ink-700: #1c3557;
+  --mp-text: #3a4657;
+  --mp-text-muted: #5a6676;
+  --mp-text-disabled: #7a8595;
+  --mp-border: #d6dce3;
+  --mp-border-strong: #7f8a9b;
+  --mp-bg: #f6f7f9;
+  --mp-surface: #ffffff;
+  --mp-teal-700: #0b6b65;
+  --mp-teal-600: #0e7c74;
+  --mp-teal-50: #e7f3f1;
+  --mp-success: #17663f;
+  --mp-warning: #8a4b08;
+  --mp-warning-50: #fdf3e3;
+  --mp-danger: #a8241c;
+  --mp-info: #1f56a3;
+  --mp-radius-sm: 4px;
+  --mp-radius-md: 6px;
+  --mp-radius-lg: 8px;
+  --mp-shadow-1: 0 1px 2px rgba(11, 31, 58, 0.06);
+  --mp-font-sans: 'IBM Plex Sans', 'IBM Plex Sans JP', 'Hiragino Sans', 'Yu Gothic UI', 'Noto Sans JP', system-ui, sans-serif;
+  --mp-font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+}

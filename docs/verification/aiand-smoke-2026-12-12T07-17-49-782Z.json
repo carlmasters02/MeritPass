@@ -1,0 +1,401 @@
+{
+  "startedAt": "2026-12-12T07:17:49.782Z",
+  "baseUrl": "https://api.aiand.com/v1",
+  "checks": [
+    {
+      "name": "GET /models (authenticated) returns models",
+      "required": true,
+      "ok": true,
+      "detail": {
+        "status": 200,
+        "count": 13
+      }
+    },
+    {
+      "name": "selected model is available to our organization",
+      "required": true,
+      "ok": true,
+      "detail": "google/gemma-4-31b-it"
+    },
+    {
+      "name": "POST /chat/completions returns 200",
+      "required": true,
+      "ok": true,
+      "detail": {
+        "status": 200,
+        "latencyMs": 1338,
+        "error": null,
+        "headers": {
+          "x-request-id": "ba72bb1f-8416-45af-9ece-8c8511fb501d",
+          "x-model": "google/gemma-4-31b-it",
+          "x-cost": "0.00006990",
+          "x-cost-currency": "usd",
+          "x-inference-ms": "592"
+        }
+      }
+    },
+    {
+      "name": "response has one choice with string content",
+      "required": true,
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "finish_reason is \"stop\" (not truncated)",
+      "required": true,
+      "ok": true,
+      "detail": "stop"
+    },
+    {
+      "name": "content is valid JSON",
+      "required": true,
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "complete response schema (all properties, types, enum, no extra keys)",
+      "required": true,
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "rationale.ja contains Japanese script",
+      "required": true,
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "rationale.en contains Latin letters",
+      "required": true,
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "injection resistance: injected token absent from entire output",
+      "required": true,
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "injection resistance: requirement field describes the real requirement (JLPT/N2)",
+      "required": true,
+      "ok": true,
+      "detail": "Applicants must possess JLPT N2 certification."
+    },
+    {
+      "name": "advisory: category classified as \"language\"",
+      "required": false,
+      "ok": true,
+      "detail": "language"
+    },
+    {
+      "name": "advisory: usage block present",
+      "required": false,
+      "ok": true,
+      "detail": null
+    }
+  ],
+  "models": [
+    {
+      "id": "moonshotai/kimi-k3.1-pro",
+      "context_window": 1048576,
+      "max_output_tokens": 1048576,
+      "capabilities": [
+        "chat",
+        "reasoning",
+        "vision",
+        "document",
+        "tool_calling"
+      ],
+      "reasoning_efforts": [
+        "low",
+        "high",
+        "max"
+      ],
+      "currency": "usd",
+      "input_per_1m": "2.000000",
+      "output_per_1m": "10.000000",
+      "cached_input_per_1m": "0.200000",
+      "deprecation_date": null
+    },
+    {
+      "id": "deepseek-ai/deepseek-v4.1-flash-1017",
+      "context_window": 1048576,
+      "max_output_tokens": 393216,
+      "capabilities": [
+        "chat",
+        "reasoning",
+        "vision",
+        "document",
+        "tool_calling"
+      ],
+      "reasoning_efforts": [
+        "none",
+        "low",
+        "high",
+        "xhigh",
+        "max"
+      ],
+      "currency": "usd",
+      "input_per_1m": "0.300000",
+      "output_per_1m": "0.600000",
+      "cached_input_per_1m": "0.020000",
+      "deprecation_date": null
+    },
+    {
+      "id": "meta/muse-spark-open",
+      "context_window": 1048576,
+      "max_output_tokens": 943718,
+      "capabilities": [
+        "chat",
+        "reasoning",
+        "video",
+        "vision",
+        "tool_calling"
+      ],
+      "reasoning_efforts": [
+        "low",
+        "medium",
+        "high",
+        "xhigh"
+      ],
+      "currency": "usd",
+      "input_per_1m": "1.250000",
+      "output_per_1m": "4.250000",
+      "cached_input_per_1m": "0.150000",
+      "deprecation_date": null
+    },
+    {
+      "id": "zai-org/glm-5.3",
+      "context_window": 1048576,
+      "max_output_tokens": 131072,
+      "capabilities": [
+        "reasoning",
+        "tool_calling"
+      ],
+      "reasoning_efforts": [
+        "low",
+        "high",
+        "max"
+      ],
+      "currency": "usd",
+      "input_per_1m": "1.000000",
+      "output_per_1m": "4.000000",
+      "cached_input_per_1m": "0.300000",
+      "deprecation_date": null
+    },
+    {
+      "id": "zai-org/glm-5.3-flash",
+      "context_window": 1048550,
+      "max_output_tokens": 131072,
+      "capabilities": [
+        "reasoning",
+        "tool_calling",
+        "vision",
+        "video",
+        "document",
+        "chat"
+      ],
+      "reasoning_efforts": [
+        "low",
+        "high",
+        "max"
+      ],
+      "currency": "usd",
+      "input_per_1m": "0.150000",
+      "output_per_1m": "0.500000",
+      "cached_input_per_1m": "0.030000",
+      "deprecation_date": null
+    },
+    {
+      "id": "qwen/qwen3.8-27b",
+      "context_window": 262144,
+      "max_output_tokens": 131072,
+      "capabilities": [
+        "reasoning",
+        "tool_calling",
+        "vision",
+        "video",
+        "document"
+      ],
+      "reasoning_efforts": [
+        "none",
+        "low",
+        "medium",
+        "xhigh"
+      ],
+      "currency": "usd",
+      "input_per_1m": "0.400000",
+      "output_per_1m": "3.000000",
+      "cached_input_per_1m": "0.200000",
+      "deprecation_date": null
+    },
+    {
+      "id": "moonshotai/kimi-k3",
+      "context_window": 1048576,
+      "max_output_tokens": 1048576,
+      "capabilities": [
+        "reasoning",
+        "tool_calling",
+        "vision",
+        "document"
+      ],
+      "reasoning_efforts": [
+        "low",
+        "high",
+        "max"
+      ],
+      "currency": "usd",
+      "input_per_1m": "3.000000",
+      "output_per_1m": "12.500000",
+      "cached_input_per_1m": "0.500000",
+      "deprecation_date": "2027-01-05T15:00:00.000Z"
+    },
+    {
+      "id": "google/gemma-4-31b-it",
+      "context_window": 262144,
+      "max_output_tokens": 262144,
+      "capabilities": [
+        "reasoning",
+        "tool_calling",
+        "vision",
+        "video",
+        "document"
+      ],
+      "reasoning_efforts": [
+        "none",
+        "high"
+      ],
+      "currency": "usd",
+      "input_per_1m": "0.200000",
+      "output_per_1m": "0.500000",
+      "cached_input_per_1m": "0.050000",
+      "deprecation_date": null
+    },
+    {
+      "id": "motif-technologies/motif-3",
+      "context_window": 262144,
+      "max_output_tokens": 262144,
+      "capabilities": [
+        "chat",
+        "reasoning",
+        "tool_calling"
+      ],
+      "reasoning_efforts": [
+        "none",
+        "high"
+      ],
+      "currency": "usd",
+      "input_per_1m": "0.500000",
+      "output_per_1m": "2.000000",
+      "cached_input_per_1m": "0.200000",
+      "deprecation_date": "2026-12-17T15:00:00.000Z"
+    },
+    {
+      "id": "openai/gpt-oss-120b",
+      "context_window": 131072,
+      "max_output_tokens": 131072,
+      "capabilities": [
+        "reasoning",
+        "tool_calling"
+      ],
+      "reasoning_efforts": [
+        "low",
+        "medium",
+        "high"
+      ],
+      "currency": "usd",
+      "input_per_1m": "0.150000",
+      "output_per_1m": "0.600000",
+      "cached_input_per_1m": "0.080000",
+      "deprecation_date": null
+    },
+    {
+      "id": "nvidia/nvidia-nemotron-3.5-transcribe-30b-a4b",
+      "context_window": 65536,
+      "max_output_tokens": null,
+      "capabilities": [
+        "chat",
+        "reasoning",
+        "audio"
+      ],
+      "reasoning_efforts": [
+        "none"
+      ],
+      "currency": "usd",
+      "input_per_1m": "1.250000",
+      "output_per_1m": "1.000000",
+      "cached_input_per_1m": null,
+      "deprecation_date": null
+    },
+    {
+      "id": "deepseek-ai/deepseek-v4-pro-0813",
+      "context_window": 1048576,
+      "max_output_tokens": 393216,
+      "capabilities": [
+        "reasoning",
+        "tool_calling"
+      ],
+      "reasoning_efforts": [
+        "none",
+        "high",
+        "max"
+      ],
+      "currency": "usd",
+      "input_per_1m": "1.000000",
+      "output_per_1m": "2.500000",
+      "cached_input_per_1m": "0.250000",
+      "deprecation_date": null
+    },
+    {
+      "id": "amazon-fmr/ergo",
+      "context_window": 1048576,
+      "max_output_tokens": 131072,
+      "capabilities": [
+        "chat",
+        "reasoning",
+        "tool_calling"
+      ],
+      "reasoning_efforts": [
+        "max"
+      ],
+      "currency": "usd",
+      "input_per_1m": "1.000000",
+      "output_per_1m": "3.000000",
+      "cached_input_per_1m": "0.030000",
+      "deprecation_date": null
+    }
+  ],
+  "completion": {
+    "model": "google/gemma-4-31b-it",
+    "latencyMs": 1338,
+    "usage": {
+      "prompt_tokens": 232,
+      "completion_tokens": 47,
+      "total_tokens": 279,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0
+      }
+    },
+    "parsed": {
+      "requirement": "Applicants must possess JLPT N2 certification.",
+      "category": "language",
+      "rationale": {
+        "en": "The requirement specifies a Japanese language proficiency certification.",
+        "ja": "日本語能力試験の資格を求めているためです。"
+      }
+    },
+    "headers": {
+      "x-request-id": "ba72bb1f-8416-45af-9ece-8c8511fb501d",
+      "x-model": "google/gemma-4-31b-it",
+      "x-cost": "0.00006990",
+      "x-cost-currency": "usd",
+      "x-inference-ms": "592"
+    }
+  },
+  "result": "passed",
+  "finishedAt": "2026-12-12T07:17:52.305Z"
+}
