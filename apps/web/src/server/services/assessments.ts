@@ -7,9 +7,10 @@ import type { Json } from '@/server/db/database.types';
 type JsonObj = NonNullable<Json>;
 import { ApiError, mapDbError } from '@/server/http';
 import { log } from '@/server/log';
-import { assessmentGenerationModule, POINTS, type AssessmentGenerationInput } from '@/server/ai/prompts/assessment-generation';
+import { assessmentGenerationModule, planItems, POINTS, trimDraft, type AssessmentGenerationInput } from '@/server/ai/prompts/assessment-generation';
 import { canonicalHash, enqueueOperation, executeOperation } from '@/server/ai/run-operation';
-import { updateOperation } from '@/server/privileged/ai-operations';
+import { findRecordedOutput, insertOperation, updateOperation } from '@/server/privileged/ai-operations';
+import { AssessmentDraftOutput } from '@meritpass/contracts';
 import { storeAssessmentDraft } from '@/server/privileged/store';
 import { buildTemplateDraft, TEMPLATE_ID } from './assessment-template';
 import { getOpportunity } from './opportunities';
@@ -22,7 +23,7 @@ async function approvedSet(s: OrgSession, opportunityId: string) {
   if (!['requirements_approved', 'assessment_draft', 'published'].includes(opp.status)) throw new ApiError('INVALID_STATE');
   const { data: set } = await s.db.from('requirement_sets').select('id').eq('opportunity_id', opp.id).eq('status', 'approved').maybeSingle();
   if (!set) throw new ApiError('INVALID_STATE');
-  const { data: comps } = await s.db.from('competencies').select('key, type, is_essential, required_language, name, description').eq('set_id', set.id);
+  const { data: comps } = await s.db.from('competencies').select('key, type, is_essential, required_language, name, description, weight').eq('set_id', set.id);
   return { opp, setId: set.id, competencies: comps ?? [] };
 }
 
@@ -47,9 +48,10 @@ export async function startGeneration(s: OrgSession, opportunityId: string, targ
     title: opp.title, roleFamily: opp.role_family, targetMinutes: targetMinutes ?? 35,
     competencies: competencies.map((c) => ({
       key: c.key, type: c.type, isEssential: c.is_essential, requiredLanguage: c.required_language,
-      name: c.name as { en?: string; ja?: string }, description: c.description as { en?: string; ja?: string },
+      name: c.name as { en?: string; ja?: string }, description: c.description as { en?: string; ja?: string }, weight: c.weight,
     })),
   };
+  input.plan = planItems(input.competencies);
   const op = await enqueueOperation(assessmentGenerationModule, input, {
     orgId: s.orgId, actorId: s.userId, subjectType: 'opportunity', subjectId: opp.id, exemplarSetId: null, correlationId,
   });
@@ -57,16 +59,44 @@ export async function startGeneration(s: OrgSession, opportunityId: string, targ
   after(async () => {
     try {
       const res = await executeOperation(op.id, assessmentGenerationModule, input, []);
-      if (!res.ok) return;
-      const minutes = res.output.sections.flatMap((x) => x.items).reduce((a, i) => a + i.estimatedMinutes, 0);
-      await storeAssessmentDraft(s.userId, s.orgId, opp.id, op.id, withPoints(res.output), Math.max(10, Math.min(120, minutes || input.targetMinutes)));
-      await updateOperation(op.id, { status: 'succeeded', stage: 'done', finished_at: new Date().toISOString() });
+      const draft = res.ok ? trimDraft(input, res.output) : null;
+      if (draft) {
+        await storeDraft(s, opp.id, op.id, draft, input.targetMinutes);
+        await updateOperation(op.id, { status: 'succeeded', stage: 'done', finished_at: new Date().toISOString() });
+        return;
+      }
+      if (res.ok) await updateOperation(op.id, { status: 'failed', error_code: 'AI_OUTPUT_INVALID', finished_at: new Date().toISOString() });
+      await recordedFallback(s, opp.id, input, correlationId);
     } catch (err) {
       log.error({ opId: op.id, err: err instanceof Error ? err.message.slice(0, 200) : 'unknown' }, 'generation failed');
       await updateOperation(op.id, { status: 'failed', error_code: 'INTERNAL', finished_at: new Date().toISOString() }).catch(() => {});
     }
   });
   return { operationId: op.id, status: 'queued' as const };
+}
+
+async function storeDraft(s: OrgSession, oppId: string, opId: string, draft: NonNullable<ReturnType<typeof trimDraft>>, target: number) {
+  const minutes = draft.sections.flatMap((x) => x.items).reduce((a, i) => a + i.estimatedMinutes, 0);
+  await storeAssessmentDraft(s.userId, s.orgId, oppId, opId, withPoints(draft), Math.max(10, Math.min(120, minutes || target)));
+}
+
+/** §19.8: when live generation fails, reuse the latest successful live ai& output for the identical input, stored
+ * under a separate operation with provider='recorded' so the UI labels it "Recorded" (never presented as live). */
+async function recordedFallback(s: OrgSession, oppId: string, input: AssessmentGenerationInput, correlationId: string) {
+  const hash = canonicalHash(input);
+  const rec = await findRecordedOutput('assessment_generation', hash);
+  const parsed = rec ? AssessmentDraftOutput.safeParse(rec.output) : null;
+  const draft = parsed?.success ? trimDraft(input, parsed.data) : null;
+  if (!draft) return;
+  const op = await insertOperation({
+    kind: 'assessment_generation', orgId: s.orgId, actorId: s.userId, subjectType: 'opportunity', subjectId: oppId,
+    provider: 'recorded', model: rec!.model ?? 'recorded', promptId: assessmentGenerationModule.id,
+    promptVersion: assessmentGenerationModule.version, exemplarSetId: null, inputHash: hash, correlationId,
+  });
+  if (!op) return;
+  await storeDraft(s, oppId, op.id, draft, input.targetMinutes);
+  await updateOperation(op.id, { status: 'succeeded', stage: 'done', finished_at: new Date().toISOString() });
+  log.warn({ oppId, recordedFrom: rec!.id }, 'generation used recorded fallback');
 }
 
 export async function getVersionFull(s: OrgSession, versionId: string) {

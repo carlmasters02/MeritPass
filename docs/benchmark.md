@@ -44,6 +44,13 @@ The confidence intervals are 95% paired cluster bootstrap intervals over eval gr
 - **Main remaining errors:** Most are category confusions between `communication` and `language`, plus one `preferred` versus `essential` case. These look like label-definition ambiguity in the seed rather than a model failure, and are worth clarifying in the labeling guide.
 - **Permitted claims:** None of "Adaption improved accuracy", "improved fairness" or "B1 beats B0". The accurate statement is: *on a 17-item preliminary eval set, adding Adaption-translated exemplars produced no measurable change. All arms classified the review flag correctly in Japanese and Vietnamese, and translated variants of the same requirement received consistent review flags.*
 
+## How Adaption is presented (founder decision D-20261212-8)
+
+Adaption's role in MeritPass is **multilingual dataset expansion, localization and evaluation coverage**, not a claimed accuracy gain:
+- **Expansion:** Adaption translated the team-authored requirement-classification seed into Japanese and Vietnamese (10 new rows, labels preserved).
+- **Coverage:** the translations let us test the same requirements in three languages. That is how this benchmark shows consistent review flags across EN, JA and VI.
+- **Reporting:** the complete results above stay published unchanged, including the null result. No arm is described as better unless its confidence interval excludes zero.
+
 ## Limitations
 
 - **Sample size:** n = 17 records in 11 groups. Only 3 eval groups have translations, so the confidence intervals are wide.

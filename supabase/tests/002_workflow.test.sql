@@ -1,6 +1,9 @@
 -- pgTAP: end-to-end workflow through the §16.7 definer functions (H1 thin slice at DB level) with deny cases.
 begin;
 create extension if not exists pgtap with schema extensions;
+-- Isolation: start from empty app tables inside this transaction (rolled back at the end, so local data survives).
+truncate table public.profiles, public.organizations, public.ai_operations, public.audit_events, public.consent_records,
+  public.rate_limit_buckets, public.product_events cascade;
 select plan(52);
 
 create or replace function pg_temp.mkuser(p_id uuid, p_type text) returns void language sql as $$

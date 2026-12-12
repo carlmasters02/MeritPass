@@ -10,7 +10,19 @@ You will answer customer inquiries about delivery status by phone and email in J
 Requirements: Business-level Japanese for customer phone calls. Basic spreadsheet skills. Ability to follow written procedures accurately.
 Preferred: Experience in customer service.`;
 
-test('live generation produces a publishable draft', async ({ baseURL }) => {
+const SECURITY_JD = `Security Operations Intern — Asanoha Cyber Co., Ltd. (fictional)
+You will monitor alerts in our SIEM, triage suspicious emails reported by staff, review authentication logs, and escalate incidents to the on-call analyst following our runbook. You will write short incident notes in our ticketing system and attend a weekly team meeting.
+Requirements: Basic knowledge of networking and common attack techniques. Familiarity with Linux command line. JLPT N2 or above. Ability to work 3 days/week for 6 months.
+Preferred: Experience with Splunk or Elastic. CTF participation.`;
+const CASES = [
+  { name: 'customer support (Kitanoumi)', jd: JD, roleFamily: 'customer_support', title: 'Customer Support Associate', type: 'full_time' },
+  { name: 'security ops (demo JD)', jd: SECURITY_JD, roleFamily: 'security_ops', title: 'Security Operations Intern', type: 'internship' },
+];
+const REPEAT = Number(process.env.GEN_REPEAT ?? 1);
+const ONLY = process.env.GEN_CASE;
+
+for (const c of CASES.filter((x) => !ONLY || x.roleFamily === ONLY)) for (let n = 1; n <= REPEAT; n++)
+test(`live generation produces a publishable draft — ${c.name} #${n}`, async ({ baseURL }) => {
   const run = randomBytes(4).toString('hex');
   const password = `E2e-${randomBytes(9).toString('base64url')}`;
   const admin = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.SUPABASE_SERVICE_ROLE_KEY!, { auth: { persistSession: false } });
@@ -32,14 +44,14 @@ test('live generation produces a publishable draft', async ({ baseURL }) => {
   };
   await j(ctx.post('/api/v1/auth/sign-in', { data: { email, password } }));
   await j(ctx.post('/api/v1/organizations', { data: { name: `Kitanoumi ${run}` } }));
-  const opp = await j<{ id: string }>(ctx.post('/api/v1/opportunities', { data: { title: 'Customer Support Associate', employmentType: 'full_time', roleFamily: 'customer_support', descriptionRaw: JD } }));
+  const opp = await j<{ id: string }>(ctx.post('/api/v1/opportunities', { data: { title: c.title, employmentType: c.type, roleFamily: c.roleFamily, descriptionRaw: c.jd } }));
   const a = await wait((await j<{ operationId: string }>(ctx.post(`/api/v1/opportunities/${opp.id}/analyses`, { data: {} }))).operationId);
   expect(a.status, `analysis ${a.errorCode}`).toBe('succeeded');
   const o = await j<{ current_requirement_set_id: string }>(ctx.get(`/api/v1/opportunities/${opp.id}`));
   const set = await j<{ id: string; requirements: { id: string; flagged: boolean; ai_flags: string[] }[] }>(ctx.get(`/api/v1/opportunities/${opp.id}/requirement-sets/${o.current_requirement_set_id}`));
-  await j(ctx.put(`/api/v1/requirement-sets/${set.id}`, { data: { requirements: set.requirements.filter((r) => r.flagged).map((r) => ({ id: r.id, decision: 'keep_as_requirement', note: 'Phone support is in Japanese.' })) } }));
+  await j(ctx.put(`/api/v1/requirement-sets/${set.id}`, { data: { requirements: set.requirements.filter((r) => r.flagged).map((r) => (r.ai_flags.includes('language_certificate_gate') ? { id: r.id, decision: 'assess_instead' } : { id: r.id, decision: 'keep_as_requirement', note: 'Confirmed by the hiring team.' })) } }));
   await j(ctx.post(`/api/v1/requirement-sets/${set.id}/approve`, { data: {} }));
-  const g = await wait((await j<{ operationId: string }>(ctx.post(`/api/v1/opportunities/${opp.id}/assessment-drafts`, { data: { mode: 'ai', targetMinutes: 30 } }))).operationId);
+  const g = await wait((await j<{ operationId: string }>(ctx.post(`/api/v1/opportunities/${opp.id}/assessment-drafts`, { data: { mode: 'ai', targetMinutes: 35 } }))).operationId);
   expect(g.status, `generation ${g.errorCode}`).toBe('succeeded');
   const v = await j<{ id: string }>(ctx.get(`/api/v1/opportunities/${opp.id}/assessment-versions/current`));
   const report = await j<{ ok: boolean; problems: unknown[] }>(ctx.post(`/api/v1/assessment-versions/${v.id}/validate`, { data: {} }));

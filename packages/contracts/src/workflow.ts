@@ -25,7 +25,7 @@ export const ApproveSetInput = z.object({ expectedUpdatedAt: Stamp.optional() })
 // ===== Assessment editor (API 16–23, reduced editor in HCT) =====
 export const GenerateDraftInput = z.object({
   targetMinutes: z.number().int().min(20).max(60).optional(),
-  mode: z.enum(['ai', 'template']).default('template'), // C2 pre-applied: template default, live generation on request
+  mode: z.enum(['ai', 'template']).default('ai'), // D-20261212-8: live generation default; template = labeled fallback
 }).strict();
 export const UseTemplateInput = z.object({}).strict();
 
