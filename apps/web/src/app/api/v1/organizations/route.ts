@@ -8,8 +8,8 @@ export const POST = route(async (req) => {
   const input = await parseJson(req, OrganizationCreateInput);
   const { data: orgId, error } = await s.db.rpc('create_organization', {
     p_name: input.name,
-    p_name_ja: input.nameJa ?? null,
-    p_website: input.website ?? null,
+    p_name_ja: input.nameJa ?? undefined,
+    p_website: input.website ?? undefined,
   });
   if (error) throw mapDbError(error);
   const { data: org, error: readErr } = await s.db

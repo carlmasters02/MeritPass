@@ -2,7 +2,7 @@
 -- Actors: student A (owner), student B, employer X (org X owner), employer Y (org Y), admin, anon.
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(35);
+select plan(37);
 
 -- ---------- fixtures (as postgres) ----------
 create or replace function pg_temp.mkuser(p_id uuid, p_type text) returns void language sql as $$
@@ -110,7 +110,9 @@ select is((select count(*)::int from applications), 0, 'TST-SEC-02: org Y cannot
 select is((select count(*)::int from opportunities), 0, 'SEC-13: org Y cannot read org X opportunities');
 select is((select count(*)::int from evaluations), 0, 'SEC-13: org Y cannot read org X evaluations');
 select is((select count(*)::int from identity_records), 0, 'employers never read identity tables directly');
-select is((select count(*)::int from audit_events), 0, 'org Y cannot read org X audit events');
+select is((select count(*)::int from audit_events where org_id = (select id from organizations where name = 'Org X')), 0,
+          'org Y cannot read org X audit events');
+select is((select count(*)::int from audit_events), 1, 'org Y reads only its own audit events');
 
 -- ---------- employer X (owner org) ----------
 select pg_temp.act_as('e0000000-0000-0000-0000-0000000000e1');
@@ -120,8 +122,10 @@ select throws_ok($$ update assessment_versions set time_limit_minutes = 60 $$, '
                  'TST-SEC-05: published version rows are immutable');
 select throws_ok($$ update assessment_items set points = 5 $$, '42501', null,
                  'TST-SEC-05: items of a published version are immutable');
-select throws_ok($$ update opportunities set status = 'published' $$, '42501', null,
+select throws_ok($$ update opportunities set status = 'requirements_review' $$, '42501', null,
                  'clients cannot set opportunity status other than close');
+select throws_ok($$ update opportunities set status = 'published' $$, 'P0001', null,
+                 'illegal opportunity transitions are rejected');
 select throws_ok($$ insert into applications(opportunity_id, org_id, student_id, assessment_version_id)
                     select opportunity_id, org_id, student_id, assessment_version_id from applications limit 1 $$,
                  '42501', null, 'clients cannot insert applications directly');

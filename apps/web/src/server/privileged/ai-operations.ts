@@ -1,14 +1,17 @@
 import 'server-only';
 import { createServiceClient } from './service-client';
 import { jstDayStart } from '@/server/ai/budget';
+import type { Json } from '@/server/db/database.types';
+import type { AiOpKindT } from '@/server/ai/provider/types';
 
 // Privileged persistence for ai_operations (clients have no write grants). Callers pass a verified actor;
 // each function re-asserts that the actor may act for the org before writing (SEC-12).
 
 export interface NewOperation {
-  kind: string;
+  kind: AiOpKindT;
   orgId: string | null;
-  actorId: string;
+  /** null = system operation (e.g. evaluation after submit); the caller has verified the subject's org. */
+  actorId: string | null;
   subjectType: 'opportunity' | 'assessment_version' | 'evaluation' | 'identity';
   subjectId: string;
   provider: 'aiand' | 'mock' | 'recorded';
@@ -32,7 +35,7 @@ async function assertActor(actorId: string, orgId: string | null) {
 
 /** Inserts a queued operation. Returns null when another active op exists for the subject (unique index). */
 export async function insertOperation(op: NewOperation): Promise<{ id: string } | null> {
-  await assertActor(op.actorId, op.orgId);
+  if (op.actorId) await assertActor(op.actorId, op.orgId);
   const db = createServiceClient();
   const { data, error } = await db
     .from('ai_operations')
@@ -55,14 +58,14 @@ export type OperationPatch = Partial<{
   status: 'queued' | 'running' | 'succeeded' | 'failed' | 'cancelled';
   stage: string;
   model: string;
-  output: unknown;
+  output: Json;
   attempt_count: number;
   input_tokens: number;
   output_tokens: number;
   cost_usd_micros: number;
   latency_ms: number;
   error_code: string | null;
-  validation_errors: unknown;
+  validation_errors: Json;
   started_at: string;
   finished_at: string;
 }>;
