@@ -1,6 +1,6 @@
 # Progress
 
-Spec: PROJECT_SPEC.md v1.1.1 (frozen). Current stage: **Phase 0 — gates A2–A4 open; sponsor-independent H0 work in progress under D-20261212-3.**
+Spec: PROJECT_SPEC.md v1.1.1 (frozen). Current stage: **H1 backend complete (API thin slice passes with mock AI). Gates A2/A3/A5 open. Plan: compressed, C1–C2 pre-applied (D-20261212-6).**
 
 ## Gates
 
@@ -9,9 +9,11 @@ Spec: PROJECT_SPEC.md v1.1.1 (frozen). Current stage: **Phase 0 — gates A2–A
 | A1 ai& live | **done** (2026-12-12, exit 0) |
 | A2 Adaption V3 | todo (V1 done) |
 | A3 D-07 | blocked on A2 |
-| A4 D-12 | todo |
+| A4 D-12 | **done** (D-20261212-6) |
 | A5 approval | blocked on A1–A4 |
-| H0 … H5 | not started |
+| H0 | open: CI not yet run on GitHub; Adaption V3 pending (RLS tests run locally ✔) |
+| H1 | backend + API E2E done (`tests/e2e/demo.api.spec.ts`, mock); UI pending founder reference |
+| H2–H5 | not started |
 
 ## Phase 0 tasks
 
@@ -22,9 +24,9 @@ Spec: PROJECT_SPEC.md v1.1.1 (frozen). Current stage: **Phase 0 — gates A2–A
 | T-0.03 | in_progress | founders (run) / Claude (review) | — | §21.11 | V1 re-passed on team machine 2026-12-12 (Python 3.15, SDK 0.21.0); API reachable; key configured; awaiting dataset ID for V2–V3 |
 | T-0.04 | done | Claude | — | §14.2 | Versions pinned exactly (DV-003); all MIT/Apache/ISC/MPL-2.0 (axe dev-only) |
 | T-0.05 | todo | founders | — | §14.5 | Needs Vercel account/plan |
-| T-0.06 | in_progress | Claude / founders | — | §18.1 | Local config done (Tokyo cloud project needs founder account); local stack blocked: Docker daemon stopped |
+| T-0.06 | in_progress | Claude / founders | — | §18.1 | Local stack running; Tokyo cloud project needs founder account |
 | T-0.07 | done | Claude | — | §15, SEC-01/07/12/25/26 | pnpm monorepo, ESLint rules, authz CI check, Vitest, CI workflow, gitleaks, Dependabot, PR template |
-| T-0.08 | review | Claude | — | §16, SEC-11/13/14/30 | 3 migrations (schema, RLS, functions); pgTAP 35-assertion matrix written — not yet executed (Docker) |
+| T-0.08 | done | Claude | — | §16, SEC-11/13/14/30 | 4 migrations; pgTAP 89/89 pass locally (RLS matrix 37 + workflow 52) |
 | T-0.09 | deferred | — | — | §12 | Tokens defined; visual design waits for founder UI reference (D-20261212-3) |
 | T-0.10 | done | Claude | — | §17 | `packages/contracts` (enums, errors, auth/org inputs); 5 tests |
 | T-0.11 | todo | DATA | — | — | — |
@@ -43,9 +45,31 @@ Spec: PROJECT_SPEC.md v1.1.1 (frozen). Current stage: **Phase 0 — gates A2–A
 | T-1.08 | in_progress (HCT) | SEC-09/28 | Logger redaction, env validation, rate limiting done; audit via `write_audit()` |
 | T-1.10 | in_progress (HCT) | §19.2–19.9 | ai& + mock adapters, run-operation (budget, retries, repair, accounting), poll API 44, cron sweep; live adapter test passed |
 
+## H1 thin slice (HCT)
+
+| Task | Status | Requirements | Notes |
+|---|---|---|---|
+| T-2.01 | done (HCT, API) | FR-OPP-01..04 | API 7–10 |
+| T-2.02 | in_progress (HCT) | FR-ANL-02..04 | Prompt v1.0.0, ANL-R1..R8 (R1–R3 soft + code fallbacks), detectors R2/R5; golden tests pending live runs |
+| T-2.03 | done (HCT, mock) | FR-ANL-01 | API 11 async + `store_analysis` (atomic) |
+| T-2.05 | done (HCT, API) | FR-ANL-05..08 | API 12–14, `approve_requirement_set` |
+| T-H.01 | done (HCT) | — | §23.10 template, EN/JA, maps to approved competencies; passes ASM-R1..R9 |
+| T-3.01/02 | in_progress (HCT) | FR-ASM-01..04 | Generation prompt + ASM rules + endpoint (mode `ai`); live run pending |
+| T-3.05 | done (HCT, API) | FR-ASM-06 | Validate/publish, content hash, immutability |
+| T-3.07 | done (HCT, API) | FR-SHR-01..03 | Share links (hash only), public DTO API 26 |
+| T-4.02/03/05 | done (HCT, API) | FR-APP-01..06, FR-ATT-01..07 | API 27–35; revisions, deadline, lazy expiry, consents, snapshots |
+| T-5.01 | done (HCT) | FR-EVL-01 | Choice scoring + §23.7 aggregation, unit tests |
+| T-5.02/03 | done (HCT, mock) | FR-EVL-02..07 | Two passes, quote verification, agreement, injection heuristics, partial fallback |
+| T-5.05/06/08 | done (HCT, API) | FR-REV-01..10 | API 38–43, 53–56; per-competency review, individual confirmation, attestation, gating |
+| T-5.07 | done (HCT, API) | FR-RES-01/02 | API 36–37, released by RLS after review |
+| T-4.01 | in_progress (HCT) | FR-ID-01..10 | API 4–6 (preview, save, katakana suggestion); UI pending |
+| UI (T-1.03, T-2.04, T-3.03, T-4.04, T-5.05 UI …) | waiting | — | Founder UI reference (D-20261212-3) |
+
 Statuses: `todo`, `in_progress`, `review`, `done`, `blocked`, `deferred (HCT)`, `cut (Cn)`.
 
 ## Daily log
+
+- 2026-12-12 (evening): A4 recorded (D-20261212-6). Docker up: migrations applied, pgTAP 89/89. Migration 0004 (§16.7 workflow functions + atomic AI writers). H1 backend: contracts, prompt modules (analysis, generation, evaluation, katakana), mock fixtures, T-H.01 template, ~40 API routes. `demo.api.spec.ts` passes end to end with mock AI. Unit tests 59 pass.
 
 - 2026-12-12 (pm): A1 passed. D-20261212-3 exception recorded. Foundation built: monorepo, migrations + pgTAP (pending Docker), auth/authz/security, identity-kit, ai& adapter. Unit tests 47 pass (5 contracts, 18 identity, 24 web); `next build` passes.
 - 2026-12-12: Kit extracted into repo. Team machine: Node 24.19, pnpm 9.15, Docker 29.10, Python 3.15 (venv `.venv`, `adaption==0.21.0`). Supabase CLI not installed (runs via `pnpm dlx`/npx at H0). Live runner `tools/verify/run_live.sh` reads keys from gitignored `.env.local`.

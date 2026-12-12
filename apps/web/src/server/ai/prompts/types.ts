@@ -1,7 +1,9 @@
 import type { z } from 'zod';
 import type { AiOpKindT } from '../provider/types';
 
-export interface RuleViolation { rule: string; path?: string; message: string }
+/** `soft` violations trigger one repair round; if still present, the output is accepted and the module's
+ * deterministic fallback is applied by its mapper (e.g. ANL-R1/R2/R3). */
+export interface RuleViolation { rule: string; path?: string; message: string; soft?: boolean }
 
 export interface Exemplar { id: string; payload: unknown }
 

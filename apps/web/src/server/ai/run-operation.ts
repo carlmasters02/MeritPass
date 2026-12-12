@@ -8,6 +8,7 @@ import { getProvider } from './provider';
 import { AiProviderError, type AiProvider } from './provider/types';
 import type { Exemplar, PromptModule, RuleViolation } from './prompts/types';
 import { repairInstruction, validateOutput } from './validate';
+import type { Json } from '@/server/db/database.types';
 
 export type OpErrorCode = 'AI_OUTPUT_INVALID' | 'AI_UNAVAILABLE' | 'AI_BUDGET_EXCEEDED' | 'AI_AUTH' | 'TIMEOUT';
 
@@ -94,19 +95,22 @@ export async function executeOperation<I, O>(
       ?? estimateCostUsdMicros(e.AI_PRICE_TABLE_JSON, model, result.usage?.inputTokens ?? 0, result.usage?.outputTokens ?? 0);
 
     const v = validateOutput(result.rawText, result.finishReason, module.outputSchema, module.ruleChecks, input);
-    if (v.ok) {
+    const softOnly = !v.ok && v.value !== undefined && v.violations.every((x) => x.soft);
+    if (v.ok || (softOnly && validationRound === 1)) {
+      const value = v.ok ? v.value : v.value!;
       await persist.update(opId, {
-        status: 'succeeded', stage: 'saving', output: v.value, attempt_count: attempts, input_tokens: inTok,
+        status: 'running', stage: 'saving', output: value as Json, // caller marks succeeded after storing rows
+        validation_errors: v.ok ? null : (v.violations as unknown as Json), attempt_count: attempts, input_tokens: inTok,
         output_tokens: outTok, cost_usd_micros: cost, latency_ms: latency, model: result.model, finished_at: new Date().toISOString(),
       });
-      return { ok: true, output: v.value };
+      return { ok: true, output: value };
     }
     lastViolations = v.violations;
     userMsg = `${user}\n\n${repairInstruction(v.violations)}`;
   }
 
   await persist.update(opId, {
-    status: 'failed', error_code: 'AI_OUTPUT_INVALID', validation_errors: lastViolations, attempt_count: attempts,
+    status: 'failed', error_code: 'AI_OUTPUT_INVALID', validation_errors: lastViolations as unknown as Json, attempt_count: attempts,
     input_tokens: inTok, output_tokens: outTok, cost_usd_micros: cost, latency_ms: latency, finished_at: new Date().toISOString(),
   });
   return { ok: false, errorCode: 'AI_OUTPUT_INVALID', violations: lastViolations };

@@ -3,7 +3,7 @@ import type { RuleViolation } from './prompts/types';
 
 export type ValidationOutcome<O> =
   | { ok: true; value: O }
-  | { ok: false; violations: RuleViolation[] };
+  | { ok: false; violations: RuleViolation[]; value?: O };
 
 /** AI output is untrusted: parse → Zod (strict) → deterministic rule checks. Nothing is written before this passes. */
 export function validateOutput<I, O>(
@@ -30,7 +30,7 @@ export function validateOutput<I, O>(
     };
   }
   const violations = rules(input, res.data);
-  return violations.length ? { ok: false, violations } : { ok: true, value: res.data };
+  return violations.length ? { ok: false, violations, value: res.data } : { ok: true, value: res.data };
 }
 
 export function repairInstruction(violations: RuleViolation[]): string {

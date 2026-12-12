@@ -89,7 +89,7 @@ describe('executeOperation', () => {
     expect(r).toEqual({ ok: true, output: { requirement: 'JLPT N2' } });
     expect(calls[1]).toContain('rejected by validation');
     const last = p.update.mock.calls.at(-1)![1];
-    expect(last).toMatchObject({ status: 'succeeded', attempt_count: 2, input_tokens: 20, cost_usd_micros: 2 });
+    expect(last).toMatchObject({ status: 'running', stage: 'saving', attempt_count: 2, input_tokens: 20, cost_usd_micros: 2 });
   });
   it('fails with AI_OUTPUT_INVALID after the repair also fails', async () => {
     const provider: AiProvider = { name: 'aiand', completeStructured: async () => result('{"requirement":"hacked"}') };

@@ -7,6 +7,7 @@ const config = [
   { ignores: ['.next/**', 'node_modules/**', 'next-env.d.ts', 'src/server/db/database.types.ts', 'playwright-report/**'] },
   {
     rules: {
+      '@typescript-eslint/no-unused-vars': ['warn', { argsIgnorePattern: '^_', varsIgnorePattern: '^_', destructuredArrayIgnorePattern: '^_' }],
       // SEC-07
       'react/no-danger': 'error',
       'no-restricted-syntax': ['error', { selector: "JSXAttribute[name.name='dangerouslySetInnerHTML']", message: 'SEC-07: no dangerouslySetInnerHTML' }],

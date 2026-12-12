@@ -130,6 +130,8 @@ export function mapDbError(error: { code?: string; message?: string } | null): A
   if (msg.startsWith('ALREADY_EXISTS') || error?.code === '23505') return new ApiError('ALREADY_EXISTS');
   if (msg.startsWith('INVALID_STATE')) return new ApiError('INVALID_STATE');
   if (msg.startsWith('DEADLINE_PASSED')) return new ApiError('DEADLINE_PASSED');
+  if (msg.startsWith('CONFLICT')) return new ApiError('CONFLICT');
+  if (msg.startsWith('VALIDATION_FAILED')) return new ApiError('VALIDATION_FAILED', undefined, [{ path: '', issue: msg.replace(/^VALIDATION_FAILED:\s*/, '').slice(0, 200) }]);
   if (msg.startsWith('FORBIDDEN') || error?.code === '42501') return new ApiError('NOT_FOUND'); // no existence leak
   if (error?.code === '23514' || error?.code === '22023' || error?.code === '22001') return new ApiError('VALIDATION_FAILED');
   return new ApiError('INTERNAL');
