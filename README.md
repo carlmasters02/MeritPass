@@ -124,7 +124,7 @@ The full diagrams are in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): request l
 - optionally Python 3.12+ for the dataset and verification tools.
 
 ```bash
-git clone https://github.com/carlmasters02/MeritPass.git && cd MeritPass
+git clone https://github.com/carlmasters02/MeritPass.git && cd MeritPass   # skip if you already have a checkout
 pnpm install
 cp .env.example .env                 # fill in values; .env is gitignored
 pnpm exec supabase start             # local Postgres + Auth
@@ -132,20 +132,38 @@ pnpm db:reset                        # migrations + reviewed exemplars
 pnpm dev                             # http://localhost:3000
 ```
 
-**Demo data.** Set `NEXT_PUBLIC_DEMO_MODE=true` and a `DEMO_PASSWORD` in `.env`, start the app, then run:
+**Demo data.**
+1. In `.env`, set:
+   - `NEXT_PUBLIC_DEMO_MODE=true`;
+   - a `DEMO_PASSWORD` of at least 12 characters;
+   - a `CRON_SECRET`;
+   - `APP_BASE_URL` (default `http://localhost:3000`).
+2. Start the app.
+3. Run:
 
 ```bash
-pnpm demo:reset   # ≈ 0.4 s; synthetic orgs, accounts, a draft job and a published job with three applications
+pnpm demo:reset   # ≈ 4 s; synthetic orgs, accounts, a draft job and a published job with three applications
 ```
 
-Demo accounts (all sharing `DEMO_PASSWORD`):
+The reset re-creates every demo account. The three seeded applications are then evaluated in the background by the configured AI provider; with `AI_PROVIDER=aiand`, these are live calls.
 
-| Role | Email |
-|---|---|
-| Employer (Japanese UI) | `sato.haruka@asanoha.example.jp` |
-| Employer (Japanese UI) | `hr@kitanoumi.example.jp` |
-| Students | `anh@students.example.jp`, `kalinda@students.example.jp`, `maria@students.example.jp` |
-| Admin | `admin@meritpass.example.jp` |
+Run `pnpm demo:reset` again whenever you need to:
+- start a demo from a clean state;
+- apply a changed `DEMO_PASSWORD` (restart the app first);
+- recover after `pnpm db:reset`, which deletes all accounts.
+
+Sign in at `http://localhost:3000/en/auth/sign-in`. All demo accounts share `DEMO_PASSWORD`.
+
+| Role | Email | Opens in |
+|---|---|---|
+| Employer | `sato.haruka@asanoha.example.jp` | Japanese employer dashboard |
+| Employer | `hr@kitanoumi.example.jp` | Japanese employer dashboard |
+| Students | `anh@students.example.jp`, `kalinda@students.example.jp`, `maria@students.example.jp` | Student portal, in the language of the sign-in page |
+| Admin | `admin@meritpass.example.jp` | Japanese admin pages |
+
+- **Languages.** Employers and admins open in Japanese, the product default. The **English** button in the top bar switches the language and remembers it until the next `demo:reset`.
+- **Sign-in limit.** Sign-in is limited to 10 attempts per 15 minutes per IP address.
+- **Slow first request.** With local Supabase on some networks, the first request after a pause can take several seconds.
 
 **Live AI.** Set `AI_PROVIDER=aiand` and `AIAND_API_KEY`. With `AI_PROVIDER=mock`, every AI step runs offline with clearly labeled simulated output.
 
