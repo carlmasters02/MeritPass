@@ -7,10 +7,13 @@ import { SignOutButton } from '@/components/forms/sign-out-button';
 import { NavLink } from './nav-link';
 import { LanguageSwitch } from './language-switch';
 import { Wordmark } from './wordmark';
+import { transitionTexts } from '@/i18n/transition-texts';
+import { EMPLOYER_LOCALES } from '@/i18n/routing';
 
 // Designer prototype layout: dark sidebar (lockup, workspace card, nav, sign-out), sticky white header, canvas work area.
 export async function AppShell({ children }: { children: React.ReactNode }) {
-  const [t, locale, session] = await Promise.all([getTranslations('shell'), getLocale(), getSession()]);
+  const [t, tt, locale, session] = await Promise.all([getTranslations('shell'), getTranslations('transition'), getLocale(), getSession()]);
+  const switchTexts = await transitionTexts(session?.accountType === 'student' ? undefined : EMPLOYER_LOCALES);
   const org = session?.accountType === 'employer' ? await getMyOrg(session) : null;
   let orgName: string | null = null;
   if (org && session) {
@@ -40,7 +43,7 @@ export async function AppShell({ children }: { children: React.ReactNode }) {
       <aside className="bg-sidebar text-sidebar-text lg:sticky lg:top-0 lg:flex lg:h-dvh lg:flex-col">
         <div className="flex items-center justify-between gap-3 px-4 py-3 lg:h-20 lg:px-7 lg:py-0">
           <Link href="/dashboard" className="rounded-control"><Wordmark tone="light" /></Link>
-          <div className="lg:hidden"><SignOutButton label={t('signOut')} compact onDark /></div>
+          <div className="lg:hidden"><SignOutButton label={t('signOut')} leavingLabel={tt('signingOut')} compact onDark /></div>
         </div>
         {orgName && (
           <div className="mx-5 mb-6 hidden items-center gap-3 rounded-control border border-sidebar-raise bg-sidebar-raise p-3 lg:flex">
@@ -53,7 +56,7 @@ export async function AppShell({ children }: { children: React.ReactNode }) {
         </nav>
         <div className="mt-auto hidden space-y-3 px-4 pb-5 lg:block">
           {demo && <p className="rounded-control bg-caution-tint px-3 py-2 text-xs font-semibold text-caution-ink">{t('demo')}</p>}
-          <SignOutButton label={t('signOut')} icon={<LogOut aria-hidden className="size-4.5" />} onDark />
+          <SignOutButton label={t('signOut')} leavingLabel={tt('signingOut')} icon={<LogOut aria-hidden className="size-4.5" />} onDark />
         </div>
       </aside>
       <div className="min-w-0">
@@ -72,7 +75,7 @@ export async function AppShell({ children }: { children: React.ReactNode }) {
             </p>
           )}
           <div className="ml-auto flex items-center gap-2">
-            <LanguageSwitch mode={session?.accountType === 'student' ? 'student' : 'employer'} label={t('language')} />
+            <LanguageSwitch mode={session?.accountType === 'student' ? 'student' : 'employer'} label={t('language')} texts={switchTexts} />
             {session?.accountType === 'employer' && org && (
               <LinkButton href="/employer/opportunities/new" variant="primary"><Plus aria-hidden className="size-4" />{t('newOpportunity')}</LinkButton>
             )}

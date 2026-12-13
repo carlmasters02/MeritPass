@@ -8,16 +8,32 @@
     "note": "Machine-translated with ai&; native review pending. Missing keys fall back to English.",
     "machineVerified": {
       "model": "deepseek-ai/deepseek-v4-pro-0813",
-      "date": "2026-12-12",
-      "method": "back-translation + meaning check, corrections re-checked",
-      "checked": 280,
+      "date": "2026-12-13",
+      "method": "back-translation + meaning check + Unicode script check; corrections re-checked",
+      "checked": 5,
       "unreviewed": 0,
-      "ok": 277,
-      "minor": 2,
-      "major": 1,
-      "corrected": 3,
+      "ok": 5,
+      "minor": 0,
+      "major": 0,
+      "corrected": 0,
       "removedToEnglish": 0,
-      "minorKept": 0
+      "minorKept": 0,
+      "scope": "namespaces: transition",
+      "history": [
+        {
+          "model": "deepseek-ai/deepseek-v4-pro-0813",
+          "date": "2026-12-12",
+          "method": "back-translation + meaning check, corrections re-checked",
+          "checked": 280,
+          "unreviewed": 0,
+          "ok": 277,
+          "minor": 2,
+          "major": 1,
+          "corrected": 3,
+          "removedToEnglish": 0,
+          "minorKept": 0
+        }
+      ]
     }
   },
   "common": {
@@ -381,5 +397,12 @@
         "not_nfc": "Tu nombre usa una codificación poco común. A continuación se ofrece un formato estándar."
       }
     }
+  },
+  "transition": {
+    "switchTitle": "¿Cambiar a {language}?",
+    "switchBody": "Cualquier cosa que hayas escrito en esta página y que aún no hayas guardado se perderá.",
+    "stay": "Seguir editando",
+    "switch": "Cambiar idioma",
+    "signingOut": "Cerrando sesión…"
   }
 }

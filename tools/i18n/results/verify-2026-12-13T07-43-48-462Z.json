@@ -1,0 +1,190 @@
+{
+  "date": "2026-12-13",
+  "reviewer": "deepseek-ai/deepseek-v4-pro-0813",
+  "usage": {
+    "in": 8794,
+    "out": 3283
+  },
+  "summary": {
+    "ja": {
+      "checked": 5,
+      "unreviewed": 0,
+      "ok": 5,
+      "minor": 0,
+      "major": 0,
+      "corrected": 0,
+      "removedToEnglish": 0,
+      "minorKept": 0
+    },
+    "zh": {
+      "checked": 5,
+      "unreviewed": 0,
+      "ok": 5,
+      "minor": 0,
+      "major": 0,
+      "corrected": 0,
+      "removedToEnglish": 0,
+      "minorKept": 0
+    },
+    "ko": {
+      "checked": 5,
+      "unreviewed": 0,
+      "ok": 4,
+      "minor": 1,
+      "major": 0,
+      "corrected": 1,
+      "removedToEnglish": 0,
+      "minorKept": 0
+    },
+    "vi": {
+      "checked": 5,
+      "unreviewed": 0,
+      "ok": 5,
+      "minor": 0,
+      "major": 0,
+      "corrected": 0,
+      "removedToEnglish": 0,
+      "minorKept": 0
+    },
+    "ne": {
+      "checked": 5,
+      "unreviewed": 0,
+      "ok": 5,
+      "minor": 0,
+      "major": 0,
+      "corrected": 0,
+      "removedToEnglish": 0,
+      "minorKept": 0
+    },
+    "id": {
+      "checked": 5,
+      "unreviewed": 0,
+      "ok": 5,
+      "minor": 0,
+      "major": 0,
+      "corrected": 0,
+      "removedToEnglish": 0,
+      "minorKept": 0
+    },
+    "my": {
+      "checked": 5,
+      "unreviewed": 0,
+      "ok": 5,
+      "minor": 0,
+      "major": 0,
+      "corrected": 0,
+      "removedToEnglish": 0,
+      "minorKept": 0
+    },
+    "th": {
+      "checked": 5,
+      "unreviewed": 0,
+      "ok": 5,
+      "minor": 0,
+      "major": 0,
+      "corrected": 0,
+      "removedToEnglish": 0,
+      "minorKept": 0
+    },
+    "mn": {
+      "checked": 5,
+      "unreviewed": 0,
+      "ok": 5,
+      "minor": 0,
+      "major": 0,
+      "corrected": 0,
+      "removedToEnglish": 0,
+      "minorKept": 0
+    },
+    "si": {
+      "checked": 5,
+      "unreviewed": 0,
+      "ok": 5,
+      "minor": 0,
+      "major": 0,
+      "corrected": 0,
+      "removedToEnglish": 0,
+      "minorKept": 0
+    },
+    "bn": {
+      "checked": 5,
+      "unreviewed": 0,
+      "ok": 5,
+      "minor": 0,
+      "major": 0,
+      "corrected": 0,
+      "removedToEnglish": 0,
+      "minorKept": 0
+    },
+    "es": {
+      "checked": 5,
+      "unreviewed": 0,
+      "ok": 5,
+      "minor": 0,
+      "major": 0,
+      "corrected": 0,
+      "removedToEnglish": 0,
+      "minorKept": 0
+    },
+    "pt": {
+      "checked": 5,
+      "unreviewed": 0,
+      "ok": 4,
+      "minor": 0,
+      "major": 1,
+      "corrected": 1,
+      "removedToEnglish": 0,
+      "minorKept": 0
+    },
+    "fr": {
+      "checked": 5,
+      "unreviewed": 0,
+      "ok": 5,
+      "minor": 0,
+      "major": 0,
+      "corrected": 0,
+      "removedToEnglish": 0,
+      "minorKept": 0
+    }
+  },
+  "details": {
+    "ja": [],
+    "zh": [],
+    "ko": [
+      {
+        "key": "transition.switchBody",
+        "verdict": "minor",
+        "issue": "The translation omits the context that the unsaved content is specifically what was typed on this page.",
+        "source": "Anything you have typed on this page that is not saved yet will be lost.",
+        "before": "저장되지 않은 내용은 모두 삭제됩니다.",
+        "backTranslation": "All unsaved content will be deleted.",
+        "after": "이 페이지에서 입력했지만 아직 저장되지 않은 내용은 모두 삭제됩니다.",
+        "action": "corrected",
+        "recheck": "minor"
+      }
+    ],
+    "vi": [],
+    "ne": [],
+    "id": [],
+    "my": [],
+    "th": [],
+    "mn": [],
+    "si": [],
+    "bn": [],
+    "es": [],
+    "pt": [
+      {
+        "key": "transition.signingOut",
+        "verdict": "major",
+        "issue": "The translation means 'leaving' in general, not specifically 'signing out' of an account.",
+        "source": "Signing out…",
+        "before": "Saindo…",
+        "backTranslation": "Leaving…",
+        "after": "Saindo da conta…",
+        "action": "corrected",
+        "recheck": "ok"
+      }
+    ],
+    "fr": []
+  }
+}

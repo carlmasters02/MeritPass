@@ -915,5 +915,12 @@
     "reset": "Reset demo",
     "resetDone": "Demo reset in {ms} ms",
     "signInAgain": "Sign in again with the demo accounts. Pre-built job link:"
+  },
+  "transition": {
+    "switchTitle": "Switch to {language}?",
+    "switchBody": "Anything you have typed on this page that is not saved yet will be lost.",
+    "stay": "Keep editing",
+    "switch": "Switch language",
+    "signingOut": "Signing out…"
   }
 }

@@ -1,4 +1,4 @@
-import type { AnchorHTMLAttributes, ButtonHTMLAttributes, ComponentProps, HTMLAttributes, ReactNode } from 'react';
+import type { AnchorHTMLAttributes, ComponentProps, HTMLAttributes, ReactNode } from 'react';
 import { Link } from '@/i18n/navigation';
 import { cn } from '@/lib/cn';
 
@@ -18,7 +18,7 @@ export const buttonClass = (variant: Variant = 'secondary', size: keyof typeof s
   cn(base, sizes[size], variants[variant], className);
 
 export function Button({ variant = 'secondary', size = 'md', className, type = 'button', ...props }:
-  ButtonHTMLAttributes<HTMLButtonElement> & { variant?: Variant; size?: keyof typeof sizes }) {
+  ComponentProps<'button'> & { variant?: Variant; size?: keyof typeof sizes }) {
   return <button type={type} className={buttonClass(variant, size, className)} {...props} />;
 }
 

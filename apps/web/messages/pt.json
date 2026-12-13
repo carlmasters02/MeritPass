@@ -8,16 +8,32 @@
     "note": "Machine-translated with ai&; native review pending. Missing keys fall back to English.",
     "machineVerified": {
       "model": "deepseek-ai/deepseek-v4-pro-0813",
-      "date": "2026-12-12",
-      "method": "back-translation + meaning check, corrections re-checked",
-      "checked": 280,
+      "date": "2026-12-13",
+      "method": "back-translation + meaning check + Unicode script check; corrections re-checked",
+      "checked": 5,
       "unreviewed": 0,
-      "ok": 279,
-      "minor": 1,
-      "major": 0,
+      "ok": 4,
+      "minor": 0,
+      "major": 1,
       "corrected": 1,
       "removedToEnglish": 0,
-      "minorKept": 0
+      "minorKept": 0,
+      "scope": "namespaces: transition",
+      "history": [
+        {
+          "model": "deepseek-ai/deepseek-v4-pro-0813",
+          "date": "2026-12-12",
+          "method": "back-translation + meaning check, corrections re-checked",
+          "checked": 280,
+          "unreviewed": 0,
+          "ok": 279,
+          "minor": 1,
+          "major": 0,
+          "corrected": 1,
+          "removedToEnglish": 0,
+          "minorKept": 0
+        }
+      ]
     }
   },
   "common": {
@@ -381,5 +397,12 @@
         "not_nfc": "Seu nome usa uma codificação incomum. Um formato padrão é oferecido abaixo."
       }
     }
+  },
+  "transition": {
+    "switchTitle": "Mudar para {language}?",
+    "switchBody": "Qualquer coisa que você tenha digitado nesta página e que ainda não tenha sido salva será perdida.",
+    "stay": "Continuar editando",
+    "switch": "Mudar idioma",
+    "signingOut": "Saindo da conta…"
   }
 }

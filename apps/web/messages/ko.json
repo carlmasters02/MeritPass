@@ -8,16 +8,32 @@
     "note": "Machine-translated with ai&; native review pending. Missing keys fall back to English.",
     "machineVerified": {
       "model": "deepseek-ai/deepseek-v4-pro-0813",
-      "date": "2026-12-12",
-      "method": "back-translation + meaning check, corrections re-checked",
-      "checked": 280,
+      "date": "2026-12-13",
+      "method": "back-translation + meaning check + Unicode script check; corrections re-checked",
+      "checked": 5,
       "unreviewed": 0,
-      "ok": 280,
-      "minor": 0,
+      "ok": 4,
+      "minor": 1,
       "major": 0,
-      "corrected": 0,
+      "corrected": 1,
       "removedToEnglish": 0,
-      "minorKept": 0
+      "minorKept": 0,
+      "scope": "namespaces: transition",
+      "history": [
+        {
+          "model": "deepseek-ai/deepseek-v4-pro-0813",
+          "date": "2026-12-12",
+          "method": "back-translation + meaning check, corrections re-checked",
+          "checked": 280,
+          "unreviewed": 0,
+          "ok": 280,
+          "minor": 0,
+          "major": 0,
+          "corrected": 0,
+          "removedToEnglish": 0,
+          "minorKept": 0
+        }
+      ]
     }
   },
   "common": {
@@ -381,5 +397,12 @@
         "not_nfc": "이름에 일반적이지 않은 인코딩이 사용되었습니다. 아래에서 표준 형식을 제공합니다."
       }
     }
+  },
+  "transition": {
+    "switchTitle": "{language}(으)로 변경하시겠습니까?",
+    "switchBody": "이 페이지에서 입력했지만 아직 저장되지 않은 내용은 모두 삭제됩니다.",
+    "stay": "계속 편집하기",
+    "switch": "언어 변경하기",
+    "signingOut": "로그아웃 중…"
   }
 }

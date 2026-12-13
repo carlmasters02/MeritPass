@@ -77,7 +77,12 @@ if (env.AI_PROVIDER === 'aiand') {
 // 5. Build only when the code or the public settings changed
 say('Checking the app build…');
 const head = run('git', ['rev-parse', 'HEAD']).stdout?.trim() || 'no-git';
-const dirty = run('git', ['status', '--porcelain', '--', 'apps', 'packages']).stdout?.trim() || '';
+// Uncommitted work counts by CONTENT (not just file names), so a second edit to the same file still triggers a rebuild.
+const dirty = [
+  run('git', ['diff', 'HEAD', '--', 'apps', 'packages'], { maxBuffer: 64 * 1024 * 1024 }).stdout || '',
+  ...(run('git', ['ls-files', '--others', '--exclude-standard', '--', 'apps', 'packages']).stdout || '').split(/\r?\n/).filter(Boolean)
+    .map((f) => { try { return `${f}:${createHash('sha256').update(fs.readFileSync(path.join(ROOT, f))).digest('hex')}`; } catch { return f; } }),
+].join('\n');
 const pub = Object.entries(env).filter(([k]) => k.startsWith('NEXT_PUBLIC_')).sort().map(([k, v]) => `${k}=${v}`).join('\n');
 const want = createHash('sha256').update(`${head}\n${dirty}\n${pub}`).digest('hex');
 const have = fs.existsSync(STAMP) ? fs.readFileSync(STAMP, 'utf8') : '';

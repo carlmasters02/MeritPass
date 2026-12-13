@@ -95,7 +95,8 @@ const summary = {}; const details = {};
 for (const locale of targets) {
   const path = join(MSG, `${locale}.json`);
   const file = JSON.parse(readFileSync(path, 'utf8'));
-  const items = flatten(file).filter(([k]) => !k.startsWith('_meta.')).map(([k, tr], i) => ({ id: String(i), key: k, tr, src: get(en, k) }))
+  const only = process.env.I18N_NS?.split(',').filter(Boolean);
+  const items = flatten(file).filter(([k]) => !k.startsWith('_meta.') && (!only || only.some((n) => k.startsWith(`${n}.`)))).map(([k, tr], i) => ({ id: String(i), key: k, tr, src: get(en, k) }))
     .filter((x) => typeof x.src === 'string');
   const verdicts = new Map(); let unreviewed = 0;
   const chunks = []; for (let i = 0; i < items.length; i += CHUNK) chunks.push(items.slice(i, i + CHUNK));
@@ -135,7 +136,7 @@ for (const locale of targets) {
     minor: [...verdicts.values()].filter((v) => v.verdict === 'minor').length, major: [...verdicts.values()].filter((v) => v.verdict === 'major').length,
     corrected: fixed, removedToEnglish: dropped, minorKept: keptMinor };
   file._meta = { ...(file._meta ?? { source: 'en', reviewed: false, note: 'Team-written; native review pending.' }),
-    machineVerified: { model: REVIEWER, date, method: 'back-translation + meaning check + Unicode script check; corrections re-checked', ...counts,
+    machineVerified: { model: REVIEWER, date, method: 'back-translation + meaning check + Unicode script check; corrections re-checked', ...counts, ...(process.env.I18N_NS ? { scope: `namespaces: ${process.env.I18N_NS}` } : {}),
       history: [...(file._meta?.machineVerified?.history ?? []), ...(file._meta?.machineVerified ? [(({ history, ...h }) => h)(file._meta.machineVerified)] : [])] } };
   const { _meta, ...rest } = file;
   writeFileSync(path, JSON.stringify({ _meta, ...rest }, null, 2) + '\n');

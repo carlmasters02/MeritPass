@@ -8,16 +8,32 @@
     "note": "Machine-translated with ai&; native review pending. Missing keys fall back to English.",
     "machineVerified": {
       "model": "deepseek-ai/deepseek-v4-pro-0813",
-      "date": "2026-12-12",
-      "method": "back-translation + meaning check, corrections re-checked",
-      "checked": 280,
+      "date": "2026-12-13",
+      "method": "back-translation + meaning check + Unicode script check; corrections re-checked",
+      "checked": 5,
       "unreviewed": 0,
-      "ok": 261,
-      "minor": 17,
-      "major": 2,
-      "corrected": 19,
+      "ok": 5,
+      "minor": 0,
+      "major": 0,
+      "corrected": 0,
       "removedToEnglish": 0,
-      "minorKept": 0
+      "minorKept": 0,
+      "scope": "namespaces: transition",
+      "history": [
+        {
+          "model": "deepseek-ai/deepseek-v4-pro-0813",
+          "date": "2026-12-12",
+          "method": "back-translation + meaning check, corrections re-checked",
+          "checked": 280,
+          "unreviewed": 0,
+          "ok": 261,
+          "minor": 17,
+          "major": 2,
+          "corrected": 19,
+          "removedToEnglish": 0,
+          "minorKept": 0
+        }
+      ]
     }
   },
   "common": {
@@ -381,5 +397,12 @@
         "not_nfc": "သင့်အမည်တွင် အသုံးနည်းသော အနုစိတ်ကုဒ် (encoding) ကို အသုံးပြုထားပါသည်။ စံပုံစံတစ်ခုကို အောက်တွင် ဖော်ပြထားပါသည်။"
       }
     }
+  },
+  "transition": {
+    "switchTitle": "{language} သို့ ပြောင်းမလား။",
+    "switchBody": "ဤစာမျက်နှာတွင် သိမ်းဆည်းထားခြင်းမရှိသော ရိုက်ထည့်ထားသည့် အချက်အလက်များအားလုံး ပျက်သွားမည်ဖြစ်သည်။",
+    "stay": "ဆက်လက်ပြင်ဆင်မည်",
+    "switch": "ဘာသာစကားပြောင်းမည်",
+    "signingOut": "ထွက်ခွာနေသည်…"
   }
 }

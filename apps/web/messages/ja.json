@@ -5,16 +5,17 @@
     "note": "Team-written; native review pending.",
     "machineVerified": {
       "model": "deepseek-ai/deepseek-v4-pro-0813",
-      "date": "2026-12-12",
+      "date": "2026-12-13",
       "method": "back-translation + meaning check + Unicode script check; corrections re-checked",
-      "checked": 730,
+      "checked": 5,
       "unreviewed": 0,
-      "ok": 728,
+      "ok": 5,
       "minor": 0,
-      "major": 2,
-      "corrected": 1,
+      "major": 0,
+      "corrected": 0,
       "removedToEnglish": 0,
       "minorKept": 0,
+      "scope": "namespaces: transition",
       "history": [
         {
           "model": "deepseek-ai/deepseek-v4-pro-0813",
@@ -26,6 +27,19 @@
           "minor": 1,
           "major": 5,
           "corrected": 6,
+          "removedToEnglish": 0,
+          "minorKept": 0
+        },
+        {
+          "model": "deepseek-ai/deepseek-v4-pro-0813",
+          "date": "2026-12-12",
+          "method": "back-translation + meaning check + Unicode script check; corrections re-checked",
+          "checked": 730,
+          "unreviewed": 0,
+          "ok": 728,
+          "minor": 0,
+          "major": 2,
+          "corrected": 1,
           "removedToEnglish": 0,
           "minorKept": 0
         }
@@ -948,5 +962,12 @@
     "reset": "デモをリセット",
     "resetDone": "{ms}ミリ秒でリセットしました",
     "signInAgain": "デモアカウントで再ログインしてください。作成済みの募集リンク："
+  },
+  "transition": {
+    "switchTitle": "{language}に切り替えますか？",
+    "switchBody": "このページで入力した内容のうち、まだ保存されていないものは失われます。",
+    "stay": "編集を続ける",
+    "switch": "言語を切り替える",
+    "signingOut": "ログアウトしています…"
   }
 }

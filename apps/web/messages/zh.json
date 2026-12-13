@@ -8,16 +8,32 @@
     "note": "Machine-translated with ai&; native review pending. Missing keys fall back to English.",
     "machineVerified": {
       "model": "deepseek-ai/deepseek-v4-pro-0813",
-      "date": "2026-12-12",
-      "method": "back-translation + meaning check, corrections re-checked",
-      "checked": 280,
+      "date": "2026-12-13",
+      "method": "back-translation + meaning check + Unicode script check; corrections re-checked",
+      "checked": 5,
       "unreviewed": 0,
-      "ok": 280,
+      "ok": 5,
       "minor": 0,
       "major": 0,
       "corrected": 0,
       "removedToEnglish": 0,
-      "minorKept": 0
+      "minorKept": 0,
+      "scope": "namespaces: transition",
+      "history": [
+        {
+          "model": "deepseek-ai/deepseek-v4-pro-0813",
+          "date": "2026-12-12",
+          "method": "back-translation + meaning check, corrections re-checked",
+          "checked": 280,
+          "unreviewed": 0,
+          "ok": 280,
+          "minor": 0,
+          "major": 0,
+          "corrected": 0,
+          "removedToEnglish": 0,
+          "minorKept": 0
+        }
+      ]
     }
   },
   "common": {
@@ -381,5 +397,12 @@
         "not_nfc": "你的姓名使用了不常见的编码。下方提供了标准格式。"
       }
     }
+  },
+  "transition": {
+    "switchTitle": "切换到 {language}？",
+    "switchBody": "此页面上任何尚未保存的输入内容都将丢失。",
+    "stay": "继续编辑",
+    "switch": "切换语言",
+    "signingOut": "正在退出登录…"
   }
 }

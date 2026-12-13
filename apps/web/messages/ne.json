@@ -8,16 +8,17 @@
     "note": "Machine-translated with ai&; native review pending. Missing keys fall back to English.",
     "machineVerified": {
       "model": "deepseek-ai/deepseek-v4-pro-0813",
-      "date": "2026-12-12",
+      "date": "2026-12-13",
       "method": "back-translation + meaning check + Unicode script check; corrections re-checked",
-      "checked": 280,
+      "checked": 5,
       "unreviewed": 0,
-      "ok": 276,
-      "minor": 1,
-      "major": 3,
-      "corrected": 3,
-      "removedToEnglish": 1,
+      "ok": 5,
+      "minor": 0,
+      "major": 0,
+      "corrected": 0,
+      "removedToEnglish": 0,
       "minorKept": 0,
+      "scope": "namespaces: transition",
       "history": [
         {
           "model": "deepseek-ai/deepseek-v4-pro-0813",
@@ -30,6 +31,19 @@
           "major": 3,
           "corrected": 4,
           "removedToEnglish": 0,
+          "minorKept": 0
+        },
+        {
+          "model": "deepseek-ai/deepseek-v4-pro-0813",
+          "date": "2026-12-12",
+          "method": "back-translation + meaning check + Unicode script check; corrections re-checked",
+          "checked": 280,
+          "unreviewed": 0,
+          "ok": 276,
+          "minor": 1,
+          "major": 3,
+          "corrected": 3,
+          "removedToEnglish": 1,
           "minorKept": 0
         }
       ]
@@ -395,5 +409,12 @@
         "not_nfc": "तपाईंको नामले असामान्य इन्कोडिङ प्रयोग गर्छ। एक मानक ढाँचा तल प्रस्ताव गरिएको छ।"
       }
     }
+  },
+  "transition": {
+    "switchTitle": "{language} मा परिवर्तन गर्ने?",
+    "switchBody": "यस पृष्ठमा तपाईंले टाइप गर्नुभएको तर अहिलेसम्म सुरक्षित नगरिएको कुनै पनि कुरा हराउनेछ।",
+    "stay": "सम्पादन जारी राख्नुहोस्",
+    "switch": "भाषा परिवर्तन गर्नुहोस्",
+    "signingOut": "साइन आउट हुँदैछ…"
   }
 }

@@ -8,16 +8,32 @@
     "note": "Machine-translated with ai&; native review pending. Missing keys fall back to English.",
     "machineVerified": {
       "model": "deepseek-ai/deepseek-v4-pro-0813",
-      "date": "2026-12-12",
-      "method": "back-translation + meaning check, corrections re-checked",
-      "checked": 279,
+      "date": "2026-12-13",
+      "method": "back-translation + meaning check + Unicode script check; corrections re-checked",
+      "checked": 5,
       "unreviewed": 0,
-      "ok": 276,
-      "minor": 2,
-      "major": 1,
-      "corrected": 2,
-      "removedToEnglish": 1,
-      "minorKept": 0
+      "ok": 5,
+      "minor": 0,
+      "major": 0,
+      "corrected": 0,
+      "removedToEnglish": 0,
+      "minorKept": 0,
+      "scope": "namespaces: transition",
+      "history": [
+        {
+          "model": "deepseek-ai/deepseek-v4-pro-0813",
+          "date": "2026-12-12",
+          "method": "back-translation + meaning check, corrections re-checked",
+          "checked": 279,
+          "unreviewed": 0,
+          "ok": 276,
+          "minor": 2,
+          "major": 1,
+          "corrected": 2,
+          "removedToEnglish": 1,
+          "minorKept": 0
+        }
+      ]
     }
   },
   "common": {
@@ -379,5 +395,12 @@
         "not_nfc": "ชื่อของคุณใช้การเข้ารหัสที่ไม่ปกติ เรามีรูปแบบมาตรฐานให้เลือกด้านล่าง"
       }
     }
+  },
+  "transition": {
+    "switchTitle": "เปลี่ยนเป็นภาษา {language} ใช่หรือไม่?",
+    "switchBody": "ข้อมูลใดๆ ที่คุณพิมพ์ในหน้านี้และยังไม่ได้บันทึกจะหายไป",
+    "stay": "แก้ไขต่อ",
+    "switch": "เปลี่ยนภาษา",
+    "signingOut": "กำลังออกจากระบบ…"
   }
 }

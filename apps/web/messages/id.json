@@ -8,16 +8,32 @@
     "note": "Machine-translated with ai&; native review pending. Missing keys fall back to English.",
     "machineVerified": {
       "model": "deepseek-ai/deepseek-v4-pro-0813",
-      "date": "2026-12-12",
-      "method": "back-translation + meaning check, corrections re-checked",
-      "checked": 280,
+      "date": "2026-12-13",
+      "method": "back-translation + meaning check + Unicode script check; corrections re-checked",
+      "checked": 5,
       "unreviewed": 0,
-      "ok": 276,
-      "minor": 4,
+      "ok": 5,
+      "minor": 0,
       "major": 0,
-      "corrected": 4,
+      "corrected": 0,
       "removedToEnglish": 0,
-      "minorKept": 0
+      "minorKept": 0,
+      "scope": "namespaces: transition",
+      "history": [
+        {
+          "model": "deepseek-ai/deepseek-v4-pro-0813",
+          "date": "2026-12-12",
+          "method": "back-translation + meaning check, corrections re-checked",
+          "checked": 280,
+          "unreviewed": 0,
+          "ok": 276,
+          "minor": 4,
+          "major": 0,
+          "corrected": 4,
+          "removedToEnglish": 0,
+          "minorKept": 0
+        }
+      ]
     }
   },
   "common": {
@@ -381,5 +397,12 @@
         "not_nfc": "Nama Anda menggunakan pengodean yang tidak umum. Format standar ditawarkan di bawah ini."
       }
     }
+  },
+  "transition": {
+    "switchTitle": "Beralih ke {language}?",
+    "switchBody": "Apapun yang telah Anda ketik di halaman ini yang belum disimpan akan hilang.",
+    "stay": "Lanjutkan mengedit",
+    "switch": "Beralih bahasa",
+    "signingOut": "Keluar…"
   }
 }

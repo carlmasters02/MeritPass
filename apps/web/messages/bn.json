@@ -8,16 +8,32 @@
     "note": "Machine-translated with ai&; native review pending. Missing keys fall back to English.",
     "machineVerified": {
       "model": "deepseek-ai/deepseek-v4-pro-0813",
-      "date": "2026-12-12",
-      "method": "back-translation + meaning check, corrections re-checked",
-      "checked": 280,
+      "date": "2026-12-13",
+      "method": "back-translation + meaning check + Unicode script check; corrections re-checked",
+      "checked": 5,
       "unreviewed": 0,
-      "ok": 280,
+      "ok": 5,
       "minor": 0,
       "major": 0,
       "corrected": 0,
       "removedToEnglish": 0,
-      "minorKept": 0
+      "minorKept": 0,
+      "scope": "namespaces: transition",
+      "history": [
+        {
+          "model": "deepseek-ai/deepseek-v4-pro-0813",
+          "date": "2026-12-12",
+          "method": "back-translation + meaning check, corrections re-checked",
+          "checked": 280,
+          "unreviewed": 0,
+          "ok": 280,
+          "minor": 0,
+          "major": 0,
+          "corrected": 0,
+          "removedToEnglish": 0,
+          "minorKept": 0
+        }
+      ]
     }
   },
   "common": {
@@ -381,5 +397,12 @@
         "not_nfc": "আপনার নামে একটি অস্বাভাবিক এনকোডিং ব্যবহৃত হয়েছে। নিচে একটি স্ট্যান্ডার্ড ফর্ম দেওয়া হয়েছে।"
       }
     }
+  },
+  "transition": {
+    "switchTitle": "{language}-এ পরিবর্তন করবেন?",
+    "switchBody": "এই পৃষ্ঠায় আপনার টাইপ করা যা কিছু এখনও সেভ করা হয়নি, তা মুছে যাবে।",
+    "stay": "এডিট করা চালিয়ে যান",
+    "switch": "ভাষা পরিবর্তন করুন",
+    "signingOut": "সাইন আউট করা হচ্ছে…"
   }
 }
