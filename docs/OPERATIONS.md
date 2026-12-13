@@ -31,7 +31,9 @@ All settings live in one gitignored `.env` at the repository root, with mode 600
 |---|---|
 | Apply migrations locally | `pnpm db:reset` |
 | Regenerate DB types | `pnpm db:types` |
-| Reset the demo (≈ 0.4 s) | `pnpm demo:reset` (bearer), or Admin → Demo in the app |
+| Start everything and verify logins | `pnpm demo:up` (also repairs `.env`, resets the demo and tests every demo login) |
+| Reset the demo (≈ 4 s) | `pnpm demo:reset` (bearer), or Admin → Demo in the app |
+| Test demo logins | `pnpm demo:check` |
 | Verify ai& | `node tools/verify/aiand_smoke.mjs` or `tools/verify/run_live.sh aiand` |
 | Verify Adaption (estimates only, no credits) | `tools/verify/run_live.sh adaption` |
 | Re-run the benchmark | Bump `benchmarkId` in `tools/bench/config.json`, then `tools/bench/run.sh` |

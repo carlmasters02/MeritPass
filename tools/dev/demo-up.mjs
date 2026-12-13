@@ -90,6 +90,10 @@ const restartNeeded = needBuild || envChanged;
 if (restartNeeded && stopOurs()) {
   for (let i = 0; i < 20 && (await portBusy()); i++) await new Promise((r) => setTimeout(r, 500));
 }
+if (restartNeeded && (await portBusy())) {
+  if (!(await healthy())) fail(`Something else is using port ${PORT}. Close it, or run with another port, e.g.  PORT=3001 pnpm demo:up`);
+  fail(`An older copy of the app is still running on port ${PORT}. Close that Terminal window (or press Ctrl+C in it), then run: pnpm demo:up`);
+}
 if (needBuild) {
   console.log('  Building the app (about 1–2 minutes)…');
   if (run('pnpm', ['build'], { stdio: 'inherit' }).status !== 0) fail('The build failed (see the messages above).');

@@ -123,12 +123,34 @@ The full diagrams are in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): request l
 - Docker, for local Supabase;
 - optionally Python 3.12+ for the dataset and verification tools.
 
+**Fastest way: one command.** It works on Mac, Windows and Linux.
+
 ```bash
 git clone https://github.com/carlmasters02/MeritPass.git && cd MeritPass   # skip if you already have a checkout
+corepack enable                       # once, provides pnpm
 pnpm install
+pnpm demo:up
+```
+
+`pnpm demo:up` does all of this, and is safe to run again at any time:
+1. checks that Docker is running;
+2. starts local Supabase;
+3. creates or repairs `.env` (local database keys, a generated `CRON_SECRET`, offline AI if no ai& key);
+4. builds the app if the code changed;
+5. starts the app in the background on `:3000`;
+6. resets the demo data;
+7. **signs in to every demo account and prints PASS or FAIL**, with the password to use on this computer.
+
+Related commands:
+- `pnpm demo:check` repeats the login test.
+- `pnpm demo:down` stops the app.
+
+**Manual setup, for development:**
+
+```bash
 cp .env.example .env                 # fill in values; .env is gitignored
-pnpm exec supabase start             # local Postgres + Auth
-pnpm db:reset                        # migrations + reviewed exemplars
+pnpm exec supabase start             # local Postgres + Auth; copy its API URL and keys into .env
+pnpm db:reset                        # migrations + reviewed exemplars (deletes all accounts)
 pnpm dev                             # http://localhost:3000
 ```
 
@@ -152,7 +174,7 @@ Run `pnpm demo:reset` again whenever you need to:
 - apply a changed `DEMO_PASSWORD` (restart the app first);
 - recover after `pnpm db:reset`, which deletes all accounts.
 
-Sign in at `http://localhost:3000/en/auth/sign-in`. All demo accounts share `DEMO_PASSWORD`. For a scripted walkthrough, follow [LIVEDEMO.md](LIVEDEMO.md).
+Sign in at `http://localhost:3000/en/auth/sign-in`. All demo accounts share `DEMO_PASSWORD` from **this computer's** `.env`: each computer has its own, and `pnpm demo:up` prints it. For a scripted walkthrough, follow [LIVEDEMO.md](LIVEDEMO.md).
 
 | Role | Email | Opens in |
 |---|---|---|

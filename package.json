@@ -18,7 +18,7 @@
     "db:types": "supabase gen types typescript --local > apps/web/src/server/db/database.types.ts",
     "verify:aiand": "tools/verify/run_live.sh aiand",
     "verify:adaption": "tools/verify/run_live.sh adaption",
-    "demo:reset": "tools/demo/reset.sh",
+    "demo:reset": "node tools/dev/demo-reset.mjs",
     "demo:up": "node tools/dev/demo-up.mjs",
     "demo:down": "node tools/dev/demo-down.mjs",
     "demo:check": "node tools/dev/login-check.mjs"

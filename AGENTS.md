@@ -133,7 +133,7 @@ pnpm build && pnpm --filter @meritpass/web start   # production mode on :3000 (s
 pnpm demo:reset                   # synthetic demo orgs, accounts, jobs and applications (~4 s)
 ```
 
-Demo accounts and the sign-in URL are in [README.md](README.md). Use `pnpm dev` for live reloading. Set `AI_PROVIDER=aiand` for live AI or `mock` for offline work; the mock's output is labeled simulated.
+**Quickest:** run `pnpm demo:up`. It does all of the above, repairs `.env`, and proves every demo login works; `pnpm demo:check` re-tests logins and `pnpm demo:down` stops the app. Demo accounts and the sign-in URL are in [README.md](README.md). Use `pnpm dev` for live reloading. Set `AI_PROVIDER=aiand` for live AI or `mock` for offline work; the mock's output is labeled simulated.
 
 **Known local pitfalls**
 - **Slow first request.** On some networks, the first request after a few seconds of quiet stalls for about 4 s. The cause is a DNS lookup inside the local Supabase gateway (Kong). It is not an app bug.

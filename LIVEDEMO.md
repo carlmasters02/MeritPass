@@ -14,42 +14,42 @@ Everything in the demo is made up. No real people or companies are involved.
 
 ---
 
-## Part 1: Before the demo (about 15 minutes before)
+## Part 1: Before the demo (about 10 minutes before)
 
-If you have never used Terminal, ask a teammate to do Part 1 for you. It only needs to be done once per demo.
+You need three free programs installed once:
+- **Docker Desktop**, which must be open and running;
+- **Node.js 24**;
+- **pnpm**: after installing Node, run `corepack enable` once in Terminal.
 
-### 1. Start the app
+### One command does everything
 
 1. Open the **Terminal** app.
 2. Go to the project folder, the one that contains `README.md`:
    - Type `cd ` (with a space after it).
    - Drag the project folder into the Terminal window.
    - Press **Enter**.
-3. Type each line below and press **Enter** after each one. Wait for each to finish before typing the next.
+3. Type this and press **Enter**:
 
    ```bash
-   pnpm exec supabase start
-   pnpm build
-   pnpm --filter @meritpass/web start
+   pnpm demo:up
    ```
 
-4. The last command keeps running, and that is correct. **Leave this window open during the whole demo.** Closing it stops the app.
+4. Wait. The first time takes several minutes; after that, about 1 minute. It goes through 8 steps:
+   - it checks Docker;
+   - it starts the database;
+   - it fixes the settings file;
+   - it builds and starts the app;
+   - it loads fresh demo data;
+   - it **tests every demo login for you**.
+5. It is ready when you see **"All 6 demo accounts can sign in."** Right below that line, it prints the **password** to use on this computer.
+6. **Wait 1 more minute** before starting the demo. The app is scoring the sample applications in the background.
 
-### 2. Load fresh demo data
+If it says **STOPPED**, it tells you what to do in plain words, for example to open Docker or to close an older app window. Do that, then run `pnpm demo:up` again.
 
-1. Open a **second** Terminal window and go to the project folder again, as in step 1.2.
-2. Type this and press **Enter**:
+**To check logins again at any time:** `pnpm demo:check`.
+**To stop the app afterwards:** `pnpm demo:down`.
 
-   ```bash
-   pnpm demo:reset
-   ```
-
-3. A few seconds later, a line starting with `{"seedVersion"` appears. That means it worked.
-4. **Wait 1 minute** before going on. The app is preparing the sample applications in the background.
-
-### 3. Get the demo password
-
-All demo accounts share one password. It is the `DEMO_PASSWORD` line in the project's `.env` file. Ask the person who set up the laptop for it. Never show the password on screen.
+Never show the password on screen during the demo.
 
 ---
 
@@ -68,7 +68,7 @@ Put them side by side or switch between them. Pressing **Alt + Tab** (Mac: **Cmd
 
 1. Go to **http://localhost:3000/en/auth/sign-in**.
 2. Email: `sato.haruka@asanoha.example.jp`
-3. Password: the demo password.
+3. Password: the one `pnpm demo:up` printed on this computer.
 4. Click **Sign in**.
 5. **Wait up to 10 seconds.** The button says "Loading…" until the page opens. Don't click again.
 6. The dashboard opens **in Japanese**. That is the default for Japanese employers. Click **English** in the top-right corner to switch.
@@ -78,7 +78,7 @@ Put them side by side or switch between them. Pressing **Alt + Tab** (Mac: **Cmd
 
 1. Go to **http://localhost:3000/en/auth/sign-in**.
 2. Email: `kalinda@students.example.jp`
-3. Password: the same demo password.
+3. Password: the same one.
 4. Click **Sign in** and wait up to 10 seconds.
 5. You should see **"Your applications"**.
 
@@ -212,13 +212,13 @@ You are ready. Start in the **Employer window**.
 | What you see | What to do |
 |---|---|
 | Nothing happens after clicking **Sign in** | Wait 10 seconds. Don't click again. |
-| "Email or password is incorrect" | Check the email for typos and type the password again. |
-| "Too many attempts" | Sign-in is paused for 15 minutes. Use the other window if it is already signed in, or ask the technical helper. |
+| "Email or password is incorrect" | Use the password printed by `pnpm demo:up` on **this** computer (each computer has its own). Run `pnpm demo:up` again if unsure. |
+| "Too many attempts" | Sign-in is paused for 15 minutes. Use the other window if it is already signed in, or run `pnpm demo:up` again. |
 | "Something went wrong" | Press **F5** (Mac: **Cmd + R**) to refresh the page, then try again. |
 | Analysis or generation takes more than 2 minutes | Refresh the page. If it is still stuck, use **Use the template instead** (step 3). |
-| Kalinda's application has no **View** but **See results** | The review was already completed in an earlier run. Ask the helper to reset the demo (below). |
+| Kalinda's application has no **View** but **See results** | The review was already completed in an earlier run. Run `pnpm demo:up` again. |
 | A page shows "Sign in" unexpectedly | The demo data was reset. Sign in again in that window (Part 2). |
-| The page doesn't load at all | The app stopped. Ask the helper to repeat Part 1, step 1. |
+| The page doesn't load at all | The app stopped. Run `pnpm demo:up` again. |
 
 ---
 
@@ -226,14 +226,14 @@ You are ready. Start in the **Employer window**.
 
 Each run changes the data: the job gets approved and Kalinda gets reviewed. Before the next run:
 
-1. In the **second** Terminal window, type `pnpm demo:reset` and press **Enter**.
-2. Wait 1 minute.
+1. In Terminal, in the project folder, type `pnpm demo:up` and press **Enter**.
+2. When it says "All 6 demo accounts can sign in", wait 1 more minute.
 3. **Sign in again in both windows** (Part 2). A reset signs everyone out.
 
 ### For the technical helper
 
 - **The demo uses live AI by default.** It uses live ai& when `.env` contains `AI_PROVIDER=aiand`. Set `AI_PROVIDER=mock` for an offline demo; restart the app after changing it, and remember the "Simulated output" rule above.
-- **Never run `pnpm db:reset` during an event.** It deletes all accounts. If it happens, run `pnpm demo:reset` again.
+- **Never run `pnpm db:reset` during an event.** It deletes all accounts. If it happens, run `pnpm demo:up` again.
 - **Lifting a sign-in lockout early** (local only):
 
   ```bash
