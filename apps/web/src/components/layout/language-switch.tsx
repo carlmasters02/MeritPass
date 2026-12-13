@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useLocale } from 'next-intl';
 import { Languages } from 'lucide-react';
 import { usePathname, useRouter } from '@/i18n/navigation';
-import { LOCALE_NAMES, STUDENT_LOCALES, type AppLocale } from '@/i18n/routing';
+import { LOCALE_NAMES, STUDENT_LOCALES, isEmployerLocale, type AppLocale } from '@/i18n/routing';
 import type { TransitionTexts } from '@/i18n/transition-texts';
 import { Button } from '@/components/ui/primitives';
 
@@ -12,7 +12,9 @@ import { Button } from '@/components/ui/primitives';
  * Switching re-renders the page and drops anything typed but not yet saved, so when the page has unsaved typing
  * we first ask for confirmation in BOTH the current and the target language (each block marked with its lang).
  */
-export function LanguageSwitch({ mode, label, texts }: { mode: 'employer' | 'student'; label: string; texts: Record<string, TransitionTexts> }) {
+export function LanguageSwitch({ mode, label, texts, groups }: { mode: 'employer' | 'student'; label: string; texts: Record<string, TransitionTexts>;
+  /** Public pages: label which languages also cover employer screens (EN/JA) and which are student-only. */
+  groups?: { both: string; students: string } }) {
   const locale = useLocale() as AppLocale;
   const path = usePathname();
   const router = useRouter();
@@ -95,7 +97,12 @@ export function LanguageSwitch({ mode, label, texts }: { mode: 'employer' | 'stu
         <Languages aria-hidden className="pointer-events-none absolute left-2.5 size-4 text-primary-strong" />
         <select value={locale} onChange={(e) => request(e.target.value as AppLocale)} disabled={switching}
           className="h-9 appearance-none rounded-control bg-transparent pl-8 pr-3 text-sm font-semibold text-primary-strong hover:bg-primary-wash">
-          {STUDENT_LOCALES.map((l) => <option key={l} value={l} lang={l}>{LOCALE_NAMES[l]}</option>)}
+          {groups ? (
+            <>
+              <optgroup label={groups.both}>{STUDENT_LOCALES.filter((l) => isEmployerLocale(l)).map((l) => <option key={l} value={l} lang={l}>{LOCALE_NAMES[l]}</option>)}</optgroup>
+              <optgroup label={groups.students}>{STUDENT_LOCALES.filter((l) => !isEmployerLocale(l)).map((l) => <option key={l} value={l} lang={l}>{LOCALE_NAMES[l]}</option>)}</optgroup>
+            </>
+          ) : STUDENT_LOCALES.map((l) => <option key={l} value={l} lang={l}>{LOCALE_NAMES[l]}</option>)}
         </select>
       </label>
       {confirm}

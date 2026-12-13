@@ -1,0 +1,189 @@
+{
+  "date": "2026-12-13",
+  "reviewer": "deepseek-ai/deepseek-v4-pro-0813",
+  "usage": {
+    "in": 7875,
+    "out": 2036
+  },
+  "summary": {
+    "ja": {
+      "checked": 3,
+      "unreviewed": 0,
+      "ok": 3,
+      "minor": 0,
+      "major": 0,
+      "corrected": 0,
+      "removedToEnglish": 0,
+      "minorKept": 0
+    },
+    "zh": {
+      "checked": 3,
+      "unreviewed": 0,
+      "ok": 3,
+      "minor": 0,
+      "major": 0,
+      "corrected": 0,
+      "removedToEnglish": 0,
+      "minorKept": 0
+    },
+    "ko": {
+      "checked": 3,
+      "unreviewed": 0,
+      "ok": 3,
+      "minor": 0,
+      "major": 0,
+      "corrected": 0,
+      "removedToEnglish": 0,
+      "minorKept": 0
+    },
+    "vi": {
+      "checked": 3,
+      "unreviewed": 0,
+      "ok": 3,
+      "minor": 0,
+      "major": 0,
+      "corrected": 0,
+      "removedToEnglish": 0,
+      "minorKept": 0
+    },
+    "ne": {
+      "checked": 3,
+      "unreviewed": 0,
+      "ok": 3,
+      "minor": 0,
+      "major": 0,
+      "corrected": 0,
+      "removedToEnglish": 0,
+      "minorKept": 0
+    },
+    "id": {
+      "checked": 3,
+      "unreviewed": 0,
+      "ok": 3,
+      "minor": 0,
+      "major": 0,
+      "corrected": 0,
+      "removedToEnglish": 0,
+      "minorKept": 0
+    },
+    "my": {
+      "checked": 3,
+      "unreviewed": 0,
+      "ok": 3,
+      "minor": 0,
+      "major": 0,
+      "corrected": 0,
+      "removedToEnglish": 0,
+      "minorKept": 0
+    },
+    "th": {
+      "checked": 3,
+      "unreviewed": 0,
+      "ok": 3,
+      "minor": 0,
+      "major": 0,
+      "corrected": 0,
+      "removedToEnglish": 0,
+      "minorKept": 0
+    },
+    "mn": {
+      "checked": 3,
+      "unreviewed": 0,
+      "ok": 3,
+      "minor": 0,
+      "major": 0,
+      "corrected": 0,
+      "removedToEnglish": 0,
+      "minorKept": 0
+    },
+    "si": {
+      "checked": 3,
+      "unreviewed": 0,
+      "ok": 3,
+      "minor": 0,
+      "major": 0,
+      "corrected": 0,
+      "removedToEnglish": 0,
+      "minorKept": 0
+    },
+    "bn": {
+      "checked": 3,
+      "unreviewed": 0,
+      "ok": 1,
+      "minor": 2,
+      "major": 0,
+      "corrected": 2,
+      "removedToEnglish": 0,
+      "minorKept": 0
+    },
+    "es": {
+      "checked": 3,
+      "unreviewed": 0,
+      "ok": 3,
+      "minor": 0,
+      "major": 0,
+      "corrected": 0,
+      "removedToEnglish": 0,
+      "minorKept": 0
+    },
+    "pt": {
+      "checked": 3,
+      "unreviewed": 0,
+      "ok": 3,
+      "minor": 0,
+      "major": 0,
+      "corrected": 0,
+      "removedToEnglish": 0,
+      "minorKept": 0
+    },
+    "fr": {
+      "checked": 3,
+      "unreviewed": 0,
+      "ok": 3,
+      "minor": 0,
+      "major": 0,
+      "corrected": 0,
+      "removedToEnglish": 0,
+      "minorKept": 0
+    }
+  },
+  "details": {
+    "ja": [],
+    "zh": [],
+    "ko": [],
+    "vi": [],
+    "ne": [],
+    "id": [],
+    "my": [],
+    "th": [],
+    "mn": [],
+    "si": [],
+    "bn": [
+      {
+        "key": "langMenu.groupBoth",
+        "verdict": "minor",
+        "issue": "The plural 'students' is translated as singular 'শিক্ষার্থী'.",
+        "source": "Employers and students",
+        "before": "নিয়োগকর্তা এবং শিক্ষার্থী",
+        "backTranslation": "Employer and student",
+        "after": "নিয়োগকর্তা এবং শিক্ষার্থীরা",
+        "action": "corrected",
+        "recheck": "ok"
+      },
+      {
+        "key": "langMenu.groupStudents",
+        "verdict": "minor",
+        "issue": "The plural 'Students' is translated as singular 'শিক্ষার্থী'.",
+        "source": "Students",
+        "before": "শিক্ষার্থী",
+        "backTranslation": "Student",
+        "after": "শিক্ষার্থীরা",
+        "action": "corrected",
+        "recheck": "ok"
+      }
+    ],
+    "es": [],
+    "pt": [],
+    "fr": []
+  }
+}

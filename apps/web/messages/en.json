@@ -922,5 +922,10 @@
     "stay": "Keep editing",
     "switch": "Switch language",
     "signingOut": "Signing out…"
+  },
+  "langMenu": {
+    "groupBoth": "Employers and students",
+    "groupStudents": "Students",
+    "employerNote": "Employer accounts use English or Japanese. Student accounts can use all 15 languages."
   }
 }

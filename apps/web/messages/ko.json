@@ -10,15 +10,15 @@
       "model": "deepseek-ai/deepseek-v4-pro-0813",
       "date": "2026-12-13",
       "method": "back-translation + meaning check + Unicode script check; corrections re-checked",
-      "checked": 5,
+      "checked": 3,
       "unreviewed": 0,
-      "ok": 4,
-      "minor": 1,
+      "ok": 3,
+      "minor": 0,
       "major": 0,
-      "corrected": 1,
+      "corrected": 0,
       "removedToEnglish": 0,
       "minorKept": 0,
-      "scope": "namespaces: transition",
+      "scope": "namespaces: langMenu",
       "history": [
         {
           "model": "deepseek-ai/deepseek-v4-pro-0813",
@@ -32,6 +32,20 @@
           "corrected": 0,
           "removedToEnglish": 0,
           "minorKept": 0
+        },
+        {
+          "model": "deepseek-ai/deepseek-v4-pro-0813",
+          "date": "2026-12-13",
+          "method": "back-translation + meaning check + Unicode script check; corrections re-checked",
+          "checked": 5,
+          "unreviewed": 0,
+          "ok": 4,
+          "minor": 1,
+          "major": 0,
+          "corrected": 1,
+          "removedToEnglish": 0,
+          "minorKept": 0,
+          "scope": "namespaces: transition"
         }
       ]
     }
@@ -404,5 +418,10 @@
     "stay": "계속 편집하기",
     "switch": "언어 변경하기",
     "signingOut": "로그아웃 중…"
+  },
+  "langMenu": {
+    "groupBoth": "기업 및 학생",
+    "groupStudents": "학생",
+    "employerNote": "기업 계정은 영어 또는 일본어를 사용합니다. 학생 계정은 15개 모든 언어를 사용할 수 있습니다."
   }
 }

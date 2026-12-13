@@ -177,6 +177,8 @@ test('employer and student portals, end to end in the browser', async ({ browser
       await expect(save).toBeEnabled({ timeout: 30_000 });
     }
     await save.click();
+    // Wait until the review is actually recorded (the button becomes "Update review"), not just until it is clickable.
+    await expect(region.getByRole('button', { name: ja.review.updateReview, exact: true })).toBeVisible({ timeout: 30_000 });
     await expect(save).toBeEnabled({ timeout: 30_000 });
   }
   await expect(e.locator('#attest')).toBeEnabled({ timeout: 30_000 });

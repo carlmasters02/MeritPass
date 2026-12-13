@@ -10,15 +10,15 @@
       "model": "deepseek-ai/deepseek-v4-pro-0813",
       "date": "2026-12-13",
       "method": "back-translation + meaning check + Unicode script check; corrections re-checked",
-      "checked": 5,
+      "checked": 3,
       "unreviewed": 0,
-      "ok": 5,
+      "ok": 3,
       "minor": 0,
       "major": 0,
       "corrected": 0,
       "removedToEnglish": 0,
       "minorKept": 0,
-      "scope": "namespaces: transition",
+      "scope": "namespaces: langMenu",
       "history": [
         {
           "model": "deepseek-ai/deepseek-v4-pro-0813",
@@ -45,6 +45,20 @@
           "corrected": 3,
           "removedToEnglish": 1,
           "minorKept": 0
+        },
+        {
+          "model": "deepseek-ai/deepseek-v4-pro-0813",
+          "date": "2026-12-13",
+          "method": "back-translation + meaning check + Unicode script check; corrections re-checked",
+          "checked": 5,
+          "unreviewed": 0,
+          "ok": 5,
+          "minor": 0,
+          "major": 0,
+          "corrected": 0,
+          "removedToEnglish": 0,
+          "minorKept": 0,
+          "scope": "namespaces: transition"
         }
       ]
     }
@@ -416,5 +430,10 @@
     "stay": "सम्पादन जारी राख्नुहोस्",
     "switch": "भाषा परिवर्तन गर्नुहोस्",
     "signingOut": "साइन आउट हुँदैछ…"
+  },
+  "langMenu": {
+    "groupBoth": "नियोक्ताहरू र विद्यार्थीहरू",
+    "groupStudents": "विद्यार्थीहरू",
+    "employerNote": "नियोक्ता खाताहरूले अंग्रेजी वा जापानी भाषा प्रयोग गर्छन्। विद्यार्थी खाताहरूले सबै १५ भाषाहरू प्रयोग गर्न सक्छन्।"
   }
 }
