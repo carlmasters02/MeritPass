@@ -90,18 +90,22 @@ Without the ai& key, meritPass runs in **offline mock mode**. Everything works, 
 
 ---
 
-## Part 2: Set up two browser windows (5 minutes before)
+## Part 2: Set up two browser tabs (5 minutes before)
 
-You will play two people at once: **the employer** and **the student**. Each needs its own window, or signing in as one signs out the other.
+You will play two people at once: **the employer** and **the student**.
 
-| Window | How to open it | You sign in as |
+**The one rule:** the two tabs must use **two different addresses**. The browser keeps one sign-in per address, so if both tabs use the same address, signing in as the student signs the employer out.
+
+| Tab | Address (type it exactly) | You sign in as |
 |---|---|---|
-| **Employer window** | A normal browser window | Employer |
-| **Student window** | A **private** window: Chrome **Ctrl + Shift + N** (Mac: **Cmd + Shift + N**); Firefox **Ctrl + Shift + P** | Student |
+| **Employer tab** | **http://localhost:3000/en/auth/sign-in** | Employer |
+| **Student tab** | **http://127.0.0.1:3000/en/auth/sign-in** | Student |
 
-Put them side by side or switch between them. Pressing **Alt + Tab** (Mac: **Cmd + Tab**) switches windows.
+Both addresses open the same app on this computer.
+- To open a new tab, press **Ctrl + T** (Mac: **Cmd + T**).
+- To switch between tabs, press **Ctrl + Tab** (Mac: **Cmd + Option + →**), or click the tab.
 
-### Employer window
+### Employer tab
 
 1. Go to **http://localhost:3000/en/auth/sign-in**.
 2. Email: `sato.haruka@asanoha.example.jp`
@@ -111,15 +115,22 @@ Put them side by side or switch between them. Pressing **Alt + Tab** (Mac: **Cmd
 6. The dashboard opens **in Japanese**. That is the default for Japanese employers. Click **English** in the top-right corner to switch.
 7. You should now see **"Welcome back, Sato Haruka"**.
 
-### Student window
+### Student tab
 
-1. Go to **http://localhost:3000/en/auth/sign-in**.
+1. Open a **new tab** and go to **http://127.0.0.1:3000/en/auth/sign-in**. Note the numbers: `127.0.0.1`, not `localhost`.
 2. Email: `kalinda@students.example.jp`
 3. Password: the same one.
 4. Click **Sign in** and wait up to 10 seconds.
 5. You should see **"Your applications"**.
+6. Switch back to the employer tab and reload it. It should still say "Welcome back, Sato Haruka". If it shows the student page instead, both tabs are on the same address: fix the student tab's address and sign in again.
 
-You are ready. Start in the **Employer window**.
+**Alternative:** put the student in a **private window**:
+- Chrome: **Ctrl + Shift + N** (Mac: **Cmd + Shift + N**);
+- Firefox: **Ctrl + Shift + P**.
+
+Then the student can also use `localhost`.
+
+You are ready. Start in the **Employer tab**.
 
 ---
 
@@ -127,7 +138,7 @@ You are ready. Start in the **Employer window**.
 
 ### Step 1: The employer dashboard (20 seconds)
 
-**Employer window.** You are on the dashboard.
+**Employer tab.** You are on the dashboard.
 
 > **Say:** "This is a Japanese employer hiring a security operations intern. Many international students are screened out by proxies, like a language certificate, before anyone sees what they can actually do. meritPass helps the employer test the ability itself, and every decision stays with the employer."
 
@@ -167,7 +178,7 @@ You are ready. Start in the **Employer window**.
 
 ### Step 4: The student's side (about 1 minute)
 
-**Switch to the Student window.** You are signed in as Kalinda, who has already applied and taken the test.
+**Switch to the Student tab.** You are signed in as Kalinda, who has already applied and taken the test.
 
 1. On **Your applications**, click **View**.
 2. Point at the grey box: **"The employer has not finished the review yet."**
@@ -187,7 +198,7 @@ You are ready. Start in the **Employer window**.
 
 ### Step 5: The employer reviews the evidence (about 2 minutes)
 
-**Switch to the Employer window.**
+**Switch to the Employer tab.**
 
 1. In the left menu, click **Applicants**.
 2. Click **Kalinda**. Her card says **"Flags to resolve"**.
@@ -218,7 +229,7 @@ You are ready. Start in the **Employer window**.
 
 ### Step 6: The student sees the results (30 seconds)
 
-**Switch to the Student window.**
+**Switch to the Student tab.**
 
 1. In the left menu, click **Applications**.
 2. The application now says **Results ready**. Click **See results**.
@@ -250,11 +261,13 @@ You are ready. Start in the **Employer window**.
 |---|---|
 | Nothing happens after clicking **Sign in** | Wait 10 seconds. Don't click again. |
 | "Email or password is incorrect" | Use the password printed by `pnpm demo:up` on **this** computer (each computer has its own). Run `pnpm demo:up` again if unsure. |
-| "Too many attempts" | Sign-in is paused for 15 minutes. Use the other window if it is already signed in, or run `pnpm demo:up` again. |
+| "Too many attempts" | Sign-in is paused for 15 minutes. Use the other tab if it is already signed in, or run `pnpm demo:up` again. |
+| You open an employer's share link in the student tab and it shows the employer | Share links start with `localhost`. In the student tab, change `localhost` to `127.0.0.1` in the address bar and press Enter. |
+| The employer tab suddenly shows the student pages (or the reverse) | Both tabs are on the same address. Use `localhost` for the employer and `127.0.0.1` for the student (Part 2), and sign in again. |
 | "Something went wrong" | Press **F5** (Mac: **Cmd + R**) to refresh the page, then try again. |
 | Analysis or generation takes more than 2 minutes | Refresh the page. If it is still stuck, use **Use the template instead** (step 3). |
 | Kalinda's application has no **View** but **See results** | The review was already completed in an earlier run. Run `pnpm demo:up` again. |
-| A page shows "Sign in" unexpectedly | The demo data was reset. Sign in again in that window (Part 2). |
+| A page shows "Sign in" unexpectedly | The demo data was reset. Sign in again in that tab (Part 2). |
 | The page doesn't load at all | The app stopped. Run `pnpm demo:up` again. |
 
 ---
@@ -265,7 +278,7 @@ Each run changes the data: the job gets approved and Kalinda gets reviewed. Befo
 
 1. In Terminal, in the project folder, type `pnpm demo:up` and press **Enter**.
 2. When it says "All 6 demo accounts can sign in", wait 1 more minute.
-3. **Sign in again in both windows** (Part 2). A reset signs everyone out.
+3. **Sign in again in both tabs** (Part 2). A reset signs everyone out.
 
 ### For the technical helper
 

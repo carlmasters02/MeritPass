@@ -174,7 +174,9 @@ Run `pnpm demo:reset` again whenever you need to:
 - apply a changed `DEMO_PASSWORD` (restart the app first);
 - recover after `pnpm db:reset`, which deletes all accounts.
 
-Sign in at `http://localhost:3000/en/auth/sign-in`. All demo accounts share `DEMO_PASSWORD` from **this computer's** `.env`: each computer has its own, and `pnpm demo:up` prints it. For a scripted walkthrough, follow [LIVEDEMO.md](LIVEDEMO.md).
+Sign in at `http://localhost:3000/en/auth/sign-in`. All demo accounts share `DEMO_PASSWORD` from **this computer's** `.env`: each computer has its own, and `pnpm demo:up` prints it.
+
+To be signed in as the employer and the student **at the same time in one browser**, use two addresses: `http://localhost:3000` for the employer tab and `http://127.0.0.1:3000` for the student tab. The browser keeps one sign-in per address, so two tabs on the same address sign each other out. For a scripted walkthrough, follow [LIVEDEMO.md](LIVEDEMO.md).
 
 | Role | Email | Opens in |
 |---|---|---|

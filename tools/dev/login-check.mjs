@@ -115,8 +115,11 @@ export function printResults(base, password, { ok, results, fatal }) {
   for (const x of results) console.log(`  ${x.ok ? 'PASS' : 'FAIL'}  ${x.role.padEnd(8)} ${x.email.padEnd(32)} ${x.why}`);
   if (ok) {
     console.log(`\nAll ${results.length} demo accounts can sign in.`);
-    console.log(`  Sign in at:  ${base}/en/auth/sign-in`);
-    console.log(`  Password:    ${password}   (the same for every demo account on THIS computer)`);
+    const alt = base.includes('localhost') ? base.replace('localhost', '127.0.0.1') : base;
+    console.log(`  Employer tab:  ${base}/en/auth/sign-in        (sato.haruka@asanoha.example.jp)`);
+    if (alt !== base) console.log(`  Student tab:   ${alt}/en/auth/sign-in        (kalinda@students.example.jp)`);
+    console.log(`  Password:      ${password}   (the same for every demo account on THIS computer)`);
+    if (alt !== base) console.log('  Use the two different addresses above so the employer and student stay signed in at the same time.');
   } else {
     console.log('\nLogin is NOT working yet. Run: pnpm demo:up');
   }
