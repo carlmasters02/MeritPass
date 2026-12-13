@@ -38,7 +38,11 @@ jobs:
       - uses: actions/setup-node@v7
         with: { node-version-file: .nvmrc, cache: pnpm }
       - run: pnpm install --frozen-lockfile
-      - run: pnpm exec supabase start -x studio,imgproxy,edge-runtime,logflare,vector,supavisor,mailpit
+      # Hosted runners occasionally fail to set up container networking (port already in use); retry once after a clean stop.
+      - name: Start local Supabase
+        run: |
+          EXCLUDE=studio,imgproxy,edge-runtime,logflare,vector,supavisor,mailpit
+          pnpm exec supabase start -x "$EXCLUDE" || { pnpm exec supabase stop --no-backup; sleep 10; pnpm exec supabase start -x "$EXCLUDE"; }
       - run: pnpm test:db
   secrets:
     runs-on: ubuntu-latest
