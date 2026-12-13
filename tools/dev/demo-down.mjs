@@ -14,3 +14,4 @@ try {
   console.log('Stopped the app.');
 } catch { console.log('The app was already stopped.'); }
 fs.rmSync(PID_FILE, { force: true });
+fs.rmSync(path.join(ROOT, '.demo-server.env-hash'), { force: true });

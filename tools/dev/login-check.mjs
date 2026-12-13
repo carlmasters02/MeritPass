@@ -64,6 +64,30 @@ export async function checkLogins(base, password) {
   return { ok: results.every((x) => x.ok), results };
 }
 
+/** Signs in through the app's API and returns the session cookie (or null). */
+export async function signIn(base, email, password, ip = `203.0.113.${1 + (randomBytes(1)[0] % 250)}`) {
+  try {
+    const r = await fetch(`${base}/api/v1/auth/sign-in`, { method: 'POST', headers: { 'content-type': 'application/json', origin: base, 'x-forwarded-for': ip }, body: JSON.stringify({ email, password }) });
+    return r.ok ? (r.headers.getSetCookie?.() ?? []).map((c) => c.split(';')[0]).join('; ') : null;
+  } catch { return null; }
+}
+
+/** AI answer-scoring calls in the last 24 h, by provider, as recorded by the app itself (admin usage API). */
+export async function aiCalls(base, cookie) {
+  if (!cookie) return null;
+  const r = await fetch(`${base}/api/v1/admin/ai-usage?days=1`, { headers: { cookie } }).catch(() => null);
+  if (!r?.ok) return null;
+  const out = {};
+  for (const row of (await r.json()).rows ?? []) {
+    if (row.kind !== 'response_evaluation') continue;
+    out[row.provider] ??= { calls: 0, failed: 0, model: row.model };
+    out[row.provider].calls += row.calls; out[row.provider].failed += row.failed;
+  }
+  return out;
+}
+
+export const LIVE_HOWTO = 'To use live AI: put your ai& key in .env as  AIAND_API_KEY=...  and set  AI_PROVIDER=aiand , then run: pnpm demo:up';
+
 export function printResults(base, password, { ok, results, fatal }) {
   console.log(`\nLogin check against ${base}`);
   if (fatal) { console.log(`  FAIL  ${fatal}`); return; }
@@ -83,5 +107,16 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   if (!env.DEMO_PASSWORD) { console.log('No DEMO_PASSWORD in .env. Run: pnpm demo:up'); process.exit(1); }
   const res = await checkLogins(base, env.DEMO_PASSWORD);
   printResults(base, env.DEMO_PASSWORD, res);
+  if (res.ok) {
+    const calls = await aiCalls(base, await signIn(base, 'admin@meritpass.example.jp', env.DEMO_PASSWORD));
+    console.log(`\nAI setting in .env: AI_PROVIDER=${env.AI_PROVIDER ?? 'mock'}`);
+    if (calls) {
+      const live = calls.aiand ?? { calls: 0, failed: 0 };
+      const mock = Object.entries(calls).filter(([k]) => k !== 'aiand').reduce((a, [, v]) => a + v.calls, 0);
+      console.log(`AI answer-scoring calls the app made in the last 24 h:  live ai& ${live.calls} (${live.failed} failed)   mock/recorded ${mock}`);
+      if (env.AI_PROVIDER === 'aiand' && mock > 0 && live.calls === 0) console.log('WARNING: .env says ai&, but the app has only used the mock. The app was probably started before the key was added. Run: pnpm demo:up');
+      if (env.AI_PROVIDER !== 'aiand') console.log(`The app is in OFFLINE MOCK mode (screens say "Simulated output"). ${LIVE_HOWTO}`);
+    }
+  }
   process.exit(res.ok ? 0 : 1);
 }

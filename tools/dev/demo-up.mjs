@@ -3,22 +3,23 @@
 //   pnpm demo:up            start everything, reset demo data, prove every demo login works
 //   PORT=3001 pnpm demo:up  use another port
 // Steps: Docker check → dependencies → local Supabase → .env repair → build if code changed → start app →
-//        demo reset → login check. Safe to run again at any time.
+//        demo reset → login check → proof of which AI (live ai& or mock) the app really uses. Safe to run again at any time.
 import fs from 'node:fs';
 import path from 'node:path';
 import net from 'node:net';
 import { spawn, spawnSync } from 'node:child_process';
 import { createHash, randomBytes } from 'node:crypto';
-import { ROOT, checkLogins, printResults, readEnv } from './login-check.mjs';
+import { LIVE_HOWTO, ROOT, aiCalls, checkLogins, printResults, readEnv, signIn } from './login-check.mjs';
 
 const WIN = process.platform === 'win32';
 const PORT = Number(process.env.PORT || 3000);
 const BASE = `http://localhost:${PORT}`;
 const PID_FILE = path.join(ROOT, '.demo-server.pid');
+const ENV_HASH_FILE = path.join(ROOT, '.demo-server.env-hash');
 const LOG_FILE = path.join(ROOT, '.demo-server.log');
 const STAMP = path.join(ROOT, 'apps/web/.next/.meritpass-build-stamp');
 let step = 0;
-const say = (msg) => console.log(`\n[${++step}/8] ${msg}`);
+const say = (msg) => console.log(`\n[${++step}/9] ${msg}`);
 const fail = (msg) => { console.log(`\nSTOPPED: ${msg}`); process.exit(1); };
 const run = (cmd, args, opts = {}) => spawnSync(cmd, args, { cwd: ROOT, shell: WIN, encoding: 'utf8', ...opts });
 
@@ -66,6 +67,12 @@ if (cur.AI_PROVIDER === 'aiand' && (!cur.AIAND_API_KEY || /replace/i.test(cur.AI
 const envChanged = text !== originalText;
 fs.writeFileSync(envFile, text);
 const env = readEnv();
+const envHash = createHash('sha256').update(text).digest('hex');
+if (env.AI_PROVIDER === 'aiand') {
+  const r = await fetch(`${env.AIAND_BASE_URL || 'https://api.aiand.com/v1'}/models`, { headers: { authorization: `Bearer ${env.AIAND_API_KEY}` }, signal: AbortSignal.timeout(15000) }).catch(() => null);
+  if (r?.status === 401 || r?.status === 403) fail('Your ai& key (AIAND_API_KEY in .env) was rejected. Ask Carl for the current key, or set AI_PROVIDER=mock to run offline.');
+  console.log(r?.ok ? '  ai& key accepted (live AI is configured).' : '  Could not reach ai& to check the key (no internet?). Live AI may fail.');
+} else console.log(`  AI is OFFLINE (mock). ${LIVE_HOWTO}`);
 
 // 5. Build only when the code or the public settings changed
 say('Checking the app build…');
@@ -80,13 +87,15 @@ const needBuild = !fs.existsSync(path.join(ROOT, 'apps/web/.next/BUILD_ID')) || 
 const portBusy = () => new Promise((res) => { const s = net.connect(PORT, '127.0.0.1'); s.once('connect', () => { s.destroy(); res(true); }); s.once('error', () => res(false)); });
 const healthy = async () => { try { return (await fetch(`${BASE}/api/v1/health`)).ok; } catch { return false; } };
 const stopOurs = () => {
+  fs.rmSync(ENV_HASH_FILE, { force: true });
   if (!fs.existsSync(PID_FILE)) return false;
   const pid = Number(fs.readFileSync(PID_FILE, 'utf8'));
   try { if (WIN) run('taskkill', ['/pid', String(pid), '/T', '/F']); else process.kill(-pid, 'SIGTERM'); } catch { /* already stopped */ }
   fs.rmSync(PID_FILE, { force: true });
   return true;
 };
-const restartNeeded = needBuild || envChanged;
+const startedWith = fs.existsSync(ENV_HASH_FILE) ? fs.readFileSync(ENV_HASH_FILE, 'utf8') : '';
+const restartNeeded = needBuild || envChanged || (fs.existsSync(PID_FILE) && startedWith !== envHash);
 if (restartNeeded && stopOurs()) {
   for (let i = 0; i < 20 && (await portBusy()); i++) await new Promise((r) => setTimeout(r, 500));
 }
@@ -109,6 +118,7 @@ if (!(await portBusy())) {
   const log = fs.openSync(LOG_FILE, 'a');
   const child = spawn('pnpm', ['--filter', '@meritpass/web', 'start', '--port', String(PORT)], { cwd: ROOT, detached: !WIN, shell: WIN, stdio: ['ignore', log, log] });
   fs.writeFileSync(PID_FILE, String(child.pid));
+  fs.writeFileSync(ENV_HASH_FILE, envHash);
   child.unref();
   let up = false;
   for (let i = 0; i < 90 && !up; i++) { await new Promise((r) => setTimeout(r, 1000)); up = await healthy(); }
@@ -118,6 +128,7 @@ if (!(await portBusy())) {
 
 // 7. Reset the demo data (re-creates every demo account with this computer's DEMO_PASSWORD)
 say('Resetting the demo data…');
+const before = (await aiCalls(BASE, await signIn(BASE, 'admin@meritpass.example.jp', env.DEMO_PASSWORD))) ?? {};
 let reset;
 for (let i = 0; i < 3; i++) {
   reset = await fetch(`${BASE}/api/v1/admin/demo/reset`, {
@@ -135,5 +146,23 @@ console.log('  Demo data is fresh. Everyone who was signed in must sign in again
 say('Testing every demo login…');
 const res = await checkLogins(BASE, env.DEMO_PASSWORD);
 printResults(BASE, env.DEMO_PASSWORD, res);
-if (res.ok) console.log('\nThe app keeps running in the background. To stop it: pnpm demo:down');
-process.exit(res.ok ? 0 : 1);
+if (!res.ok) process.exit(1);
+
+// 9. Prove which AI the running app really uses: the reset makes the app score the sample answers;
+//    count which provider those new calls went to (the app's own records, no extra AI spend).
+say('Checking which AI the app is really using (watching the sample answers being scored, up to 2 minutes)…');
+const admin = await signIn(BASE, 'admin@meritpass.example.jp', env.DEMO_PASSWORD);
+let verdict = null;
+for (let i = 0; i < 40 && !verdict; i++) {
+  await new Promise((r) => setTimeout(r, 3000));
+  const now = await aiCalls(BASE, admin);
+  if (!now) break;
+  const d = (k) => ({ calls: (now[k]?.calls ?? 0) - (before[k]?.calls ?? 0), failed: (now[k]?.failed ?? 0) - (before[k]?.failed ?? 0), model: now[k]?.model });
+  const live = d('aiand'); const mock = d('mock');
+  if (live.calls > 0 && live.failed === live.calls && live.calls >= 2) verdict = `AI: live ai& is configured, but its calls are FAILING (${live.failed} failed). Check AIAND_API_KEY and the daily budget (AI_DAILY_BUDGET_USD) in .env, then run: pnpm demo:up`;
+  else if (live.calls - live.failed > 0) verdict = `AI: LIVE ai& (${live.model}). Verified: ${live.calls - live.failed} answers were just scored by ai&. Screens show "Generated by ai&".`;
+  else if (mock.calls > 0) verdict = `AI: OFFLINE MOCK. Verified: the sample answers were scored by the mock. Screens show "Simulated output", which is fine for practice, but say so if you present it. ${LIVE_HOWTO}`;
+}
+console.log(`\n${verdict ?? 'AI: could not confirm yet (scoring is still running). Run  pnpm demo:check  in a minute.'}`);
+console.log('\nThe app keeps running in the background. To stop it: pnpm demo:down');
+process.exit(0);

@@ -33,3 +33,4 @@ meritpass-phase0-kit.zip
 # Local demo server started by pnpm demo:up
 .demo-server.pid
 .demo-server.log
+.demo-server.env-hash
