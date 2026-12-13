@@ -79,7 +79,7 @@ meritPass's visual system now follows the UI designer's prototype, `MeritPass_up
   - Component: `Wordmark` with `tone="light" | "dark"`. The lockup is one image to assistive technology, named "meritPass".
 - **Name.** Written **meritPass**, as the founder decided (D-20261213-4). The prototype writes "MeritPass"; this was kept as a question for the founder.
 - **Favicon.** The adaptive `apps/web/src/app/icon.svg` (the same mark, turning white in dark browser themes) is kept in place of the prototype's black-only PNG, which would disappear on dark tabs.
-- **Earlier assets.** The traced lockup `meritpass-logo.svg` remains in use for the README header.
+- **README lockup.** `docs/images/meritpass-lockup-light.png` and `meritpass-lockup-dark.png` are rendered from the `Wordmark` component (DM Sans, transparent, 2×), so the README matches the app in GitHub's light and dark themes.
 
 ## Patterns adapted from the prototype
 

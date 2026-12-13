@@ -1,6 +1,6 @@
 # Progress
 
-Spec: PROJECT_SPEC.md v1.1.1 (frozen). Current stage: **H5 (polish and rehearsal). Gates A1–A4 passed, A5 open. Plan: compressed, C1–C2 pre-applied (D-20261212-6).**
+Spec: PROJECT_SPEC.md v1.1.1 (frozen). Current stage: **Hackathon complete (2nd place, NextGen Hackacase 2026, Case A). Post-event polish done 2026-12-14. Gates A1–A4 passed, A5 open. Plan: compressed, C1–C2 pre-applied (D-20261212-6).**
 
 ## Gates
 
@@ -16,7 +16,7 @@ Spec: PROJECT_SPEC.md v1.1.1 (frozen). Current stage: **H5 (polish and rehearsal
 | H2 | **done**: all E2E pass live (analysis 4/4, generation 3/3, scoring 22/22 in the final run) |
 | H3 | **done**: identity UI (+ AI katakana suggestion), per-competency review, flags, attestation, release, review requests |
 | H4 | partial: Adaption V3 ✔, preliminary benchmark ✔, **V4 ✔ (2026-12-13)**: the paid `adapt` run (1 credit, within the approved budget) completed 30/30 rows and its output was downloaded (sha256 `debdd131…`, `docs/verification/adaption-v4-2026-12-13T02-03-39*.json`). Measured label audit: 20/30 outputs parse as plain JSON, **0/30 keep the schema's closed label sets**, 0/30 keep the original label (free-text categories, some in Vietnamese/Japanese, code fences). Adaption's own quality score 9.0 → 9.5 is a text-quality score, not label accuracy. **Not imported**: production exemplars remain the 9 team-reviewed ones. Fairness suite and held-out set pending |
-| H5 | in progress: a11y (axe) ✔ on both portals, security checks ✔, JA review + rehearsals pending |
+| H5 | **done for the event**: a11y (axe) ✔ on both portals, security checks ✔, rehearsals ✔, demo delivered (2nd place). Open after the event: native JA fluency review, fairness suite and held-out set |
 
 ## Phase 0 tasks
 
@@ -74,6 +74,7 @@ Statuses: `todo`, `in_progress`, `review`, `done`, `blocked`, `deferred (HCT)`, 
 
 ## Daily log
 
+- 2026-12-14 (after the event): Placed 2nd at NextGen Hackacase 2026 (Case A). Post-event audit: lint, typecheck, unit (64), pgTAP (90), E2E (3, axe on every screen) and `pnpm audit --prod` (no known vulnerabilities) all pass. CI actions upgraded off the deprecated Node 20 runtime (checkout v7, setup-node v7, pnpm action-setup v6, gitleaks v3); the CI database job no longer starts the unused mail container (it failed intermittently on `dev`). README header uses the app's lockup in light and dark themes; roadmap rewritten as an honest list of open work.
 - 2026-12-13: UI built from the design reference + brief (D-20261213-1); language policy (D-20261213-2, 15 student languages via ai&); full browser run-through of both portals with axe; fixes from the run-through recorded in the commit log. All tests pass: unit 64, pgTAP 90, E2E 3/3 mock + 5/5 live.
 
 - 2026-12-13 (early): Demo reset (FR-ADM-02) 0.37 s. Fixed: plain `pnpm dev` failed without shell env (app `.env` symlink); applicant list ignored evaluations (one-to-one PostgREST embed). pgTAP 90/90, unit 61, E2E (mock) pass, build passes.

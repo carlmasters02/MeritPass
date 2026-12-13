@@ -1,16 +1,21 @@
 <div align="center">
 
-<img src="docs/images/meritpass-logo.svg" alt="meritPass" width="340">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/meritpass-lockup-dark.png">
+  <img src="docs/images/meritpass-lockup-light.png" alt="meritPass" width="340">
+</picture>
 
 **Evidence of ability, not proxies.**
+
+🥈 2nd place, NextGen Hackacase 2026 (Case A: Beyond Borders, Japan's Workforce Transformation)
 
 meritPass turns the job description an employer already uses into a short, practical assessment. It shows which requirements may screen out capable international students, and gives employers in Japan reviewable evidence of what each candidate can actually do. People make every decision.
 
 [![CI](https://github.com/carlmasters02/MeritPass/actions/workflows/ci.yml/badge.svg)](https://github.com/carlmasters02/MeritPass/actions/workflows/ci.yml)
-![Next.js 16](https://img.shields.io/badge/Next.js-16-1B1A2E)
-![Supabase](https://img.shields.io/badge/Postgres-RLS%20forced-6462F1)
-![ai&](https://img.shields.io/badge/inference-ai%26-6462F1)
-![Languages](https://img.shields.io/badge/student%20UI-15%20languages-4F4CE0)
+![Next.js 16](https://img.shields.io/badge/Next.js-16-211E2A)
+![Supabase](https://img.shields.io/badge/Postgres-RLS%20forced-6C4DF6)
+![ai&](https://img.shields.io/badge/inference-ai%26-6C4DF6)
+![Languages](https://img.shields.io/badge/student%20UI-15%20languages-5C3FE5)
 
 [How it works](#how-it-works) · [Screens](#screens) · [Architecture](#architecture) · [Quick start](#quick-start) · [Docs](#documentation) · [Security](#security)
 
@@ -336,13 +341,15 @@ Report vulnerabilities privately; see [SECURITY.md](SECURITY.md).
 
 ## Roadmap
 
-- **Before the demo:**
-  - Japanese UI fluency review.
-  - Native review of the machine-translated student languages.
-  - The fairness equivalence suite and a held-out evaluation set.
-  - Using Adaption output as exemplars once it keeps the label schema (V4 output: 0/30 in schema).
-  - Rehearsals.
-- **After the hackathon:**
+Built in a hackathon sprint and placed 2nd. What is still open, stated plainly:
+
+- **Quality and fairness:**
+  - Japanese UI fluency review by a native speaker.
+  - Native review of the machine-translated student languages (they are labeled as unreviewed in the app).
+  - The fairness equivalence suite and a held-out evaluation set (§25.6, §21.7), reported as measured.
+  - Using Adaption output as exemplars once it keeps the label schema (V4 output: 0/30 in schema, so none imported).
+- **Hosting:** the app runs locally today (Next.js plus Supabase in Docker). Vercel and a Tokyo Supabase project are planned, not deployed.
+- **Product:**
   - Organization profile editing and team invitations.
   - Assessment item add and reorder, and per-item regeneration.
   - Side-by-side compare view.
