@@ -18,8 +18,9 @@ export function CreateOrgForm() {
     const f = new FormData(e.currentTarget);
     const opt = (k: string) => (String(f.get(k) ?? '').trim() || undefined);
     const r = await apiPost('/organizations', { name: f.get('name'), nameJa: opt('nameJa'), website: opt('website') });
+    if (r.ok) { router.push('/employer'); router.refresh(); return; } // stay in loading state until navigation
     setPending(false);
-    if (r.ok) { router.push('/employer'); router.refresh(); } else setError(te(r.code as never));
+    setError(te(r.code as never));
   }
   return (
     <form onSubmit={onSubmit} className="space-y-5" noValidate>

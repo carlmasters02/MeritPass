@@ -164,14 +164,21 @@ test('employer and student portals, end to end in the browser', async ({ browser
     if ((await btn.getAttribute('aria-expanded')) !== 'true') await btn.click();
     await settle(e);
     const region = e.locator(`#${await btn.getAttribute('aria-controls')}`);
-    while (await region.getByRole('button', { name: ja.review.confirmLevel }).count()) {
-      await region.getByRole('button', { name: ja.review.confirmLevel }).first().click();
+    // `settle` does not wait for in-flight fetches. While a previous action is pending the criterion controls are
+    // hidden, so wait until the save button is enabled (evidence view recorded, nothing pending) before looking for flags.
+    const save = region.getByRole('button', { name: new RegExp(`${ja.review.saveReview}|${ja.review.updateReview}`) });
+    await expect(save).toBeEnabled({ timeout: 30_000 });
+    const confirmLevel = region.getByRole('button', { name: ja.review.confirmLevel });
+    for (let left = await confirmLevel.count(); left > 0; left--) {
+      await confirmLevel.first().click();
       await region.getByRole('button', { name: ja.review.confirmThis }).click();
-      await settle(e);
+      await expect(confirmLevel).toHaveCount(left - 1, { timeout: 30_000 }); // the refreshed data shows it confirmed
+      await expect(save).toBeEnabled({ timeout: 30_000 });
     }
-    await region.getByRole('button', { name: new RegExp(`${ja.review.saveReview}|${ja.review.updateReview}`) }).click();
-    await settle(e);
+    await save.click();
+    await expect(save).toBeEnabled({ timeout: 30_000 });
   }
+  await expect(e.locator('#attest')).toBeEnabled({ timeout: 30_000 });
   await e.locator('#attest').check();
   await e.getByRole('button', { name: ja.review.complete }).click();
   await expect(e.getByText(ja.review.released)).toBeVisible({ timeout: 15_000 });

@@ -20,11 +20,14 @@ export function SignInForm({ next }: { next?: string }) {
     setError(undefined);
     const f = new FormData(e.currentTarget);
     const r = await apiPost('/auth/sign-in', { email: f.get('email'), password: f.get('password') });
-    setPending(false);
     if (r.ok) {
+      // Keep the button in its loading state until the next page replaces this one (it can take a few seconds).
       router.push(next && /^\/(?!\/)[\w\-./?=&%]*$/.test(next) ? next : '/dashboard');
       router.refresh();
-    } else setError(te(r.code === 'UNAUTHENTICATED' ? 'INVALID_CREDENTIALS' : (r.code as never)));
+      return;
+    }
+    setPending(false);
+    setError(te(r.code === 'UNAUTHENTICATED' ? 'INVALID_CREDENTIALS' : (r.code as never)));
   }
 
   return (
