@@ -1,7 +1,7 @@
 # Phase 0 runbook: final-approval gates A1–A4
 
 Spec: PROJECT_SPEC.md v1.1.1 (frozen 2026-12-12). Run these steps on your own machine: the keys stay local.
-Requirements: Node.js 20+, Python 3.9+, the repo checked out (or the v1.1.1 zip unpacked).
+Requirements for these verification scripts: Node.js 20+, Python 3.9+, the repo checked out (or the v1.1.1 zip unpacked). Running the app itself needs Node.js 24 exactly; see the README's Quick start.
 
 ## A1 — ai& live verification (~5 min)
 

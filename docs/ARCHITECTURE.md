@@ -15,7 +15,7 @@ flowchart LR
     E["Employer<br/>(HR, hiring manager)<br/>Japanese UI by default"]
     S["International student<br/>15 UI languages"]
     A["Platform admin"]
-    MP["meritPass<br/>Next.js on Vercel (Tokyo)"]
+    MP["meritPass<br/>Next.js (planned host: Vercel, Tokyo)"]
     DB[("Supabase Postgres<br/>Auth · RLS · definer functions")]
     AI["ai&<br/>OpenAI-compatible inference<br/>(analysis · generation · scoring · katakana)"]
     AD["Adaption<br/>(offline only)<br/>translate · localize · adapt"]
@@ -296,6 +296,8 @@ flowchart LR
 Assessment content and evidence are authored in English and Japanese, per the spec contract. Other languages show the English text, while items that require Japanese stay in Japanese.
 
 ## 13. Deployment
+
+> **Status: planned, not deployed yet.** Today meritPass runs locally with `pnpm demo:up`. The app runs on the developer's computer, Supabase runs in Docker, and ai& is called over the internet. The diagram below is the target hosting.
 
 ```mermaid
 flowchart LR

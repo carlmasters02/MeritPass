@@ -124,16 +124,30 @@ The diagrams are in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
 ## 6. Run it locally
 
+**Install first:** **Git**, **Node.js 24** (exactly: newer versions are rejected), **pnpm 9.15.4** (`corepack enable`) and **Docker Desktop**. Download links and check commands are in [README.md](README.md), **Quick start, Step 1**. `pnpm demo:up` itself stops with a plain-language message if Node.js is not version 24 or Docker is not running.
+
+**Quickest:**
+
 ```bash
 pnpm install
+pnpm demo:up      # database, .env repair, build if code changed, start, demo reset, login test, live-AI check
+```
+
+- `pnpm demo:check` re-tests the logins and the AI mode.
+- `pnpm demo:down` stops the app.
+- Demo accounts and the sign-in URLs are in [README.md](README.md).
+
+**Manual**, for live reload or debugging:
+
+```bash
 cp .env.example .env              # fill in values; never commit .env
 pnpm exec supabase start          # local Postgres + Auth (Docker)
 pnpm db:reset                     # migrations + reviewed exemplars  (WARNING: deletes all accounts)
-pnpm build && pnpm --filter @meritpass/web start   # production mode on :3000 (smoothest)
+pnpm dev                          # http://localhost:3000, live reload
 pnpm demo:reset                   # synthetic demo orgs, accounts, jobs and applications (~4 s)
 ```
 
-**Quickest:** run `pnpm demo:up`. It does all of the above, repairs `.env`, and proves every demo login works; `pnpm demo:check` re-tests logins and `pnpm demo:down` stops the app. Demo accounts and the sign-in URL are in [README.md](README.md). Use `pnpm dev` for live reloading. Set `AI_PROVIDER=aiand` for live AI or `mock` for offline work; the mock's output is labeled simulated.
+Set `AI_PROVIDER=aiand` for live AI, or `mock` for offline work; the mock's output is labeled simulated.
 
 **Known local pitfalls**
 - **Slow first request.** On some networks, the first request after a few seconds of quiet stalls for about 4 s. The cause is a DNS lookup inside the local Supabase gateway (Kong). It is not an app bug.

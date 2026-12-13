@@ -23,15 +23,18 @@ const say = (msg) => console.log(`\n[${++step}/9] ${msg}`);
 const fail = (msg) => { console.log(`\nSTOPPED: ${msg}`); process.exit(1); };
 const run = (cmd, args, opts = {}) => spawnSync(cmd, args, { cwd: ROOT, shell: WIN, encoding: 'utf8', ...opts });
 
-// 1. Docker
-say('Checking Docker…');
-if (run('docker', ['info']).status !== 0) fail('Docker is not running. Open Docker Desktop, wait until it says it is running, then run: pnpm demo:up');
+// 1. Prerequisites (see README "Before you start")
+say('Checking what is installed (Node.js 24, Docker)…');
+const nodeMajor = Number(process.versions.node.split('.')[0]);
+if (nodeMajor !== 24) fail(`This project needs Node.js version 24, but this computer has ${process.versions.node}. Install Node.js 24 (README, "Before you start"), close and reopen Terminal, then run: pnpm install  and  pnpm demo:up`);
+if (run('docker', ['--version']).status !== 0) fail('Docker is not installed. Install Docker Desktop (README, "Before you start"), open it, then run: pnpm demo:up');
+if (run('docker', ['info']).status !== 0) fail('Docker is installed but not running. Open Docker Desktop, wait until it says it is running, then run: pnpm demo:up');
+console.log(`  Node.js ${process.versions.node} and Docker are ready.`);
 
 // 2. Dependencies
-say('Checking installed packages…');
-if (!fs.existsSync(path.join(ROOT, 'node_modules/.pnpm'))) {
-  if (run('pnpm', ['install'], { stdio: 'inherit' }).status !== 0) fail('pnpm install failed (see the messages above).');
-}
+say('Checking installed packages (quick when nothing changed)…');
+// Always run: after a `git pull` that adds a package, a missing `pnpm install` would otherwise cause confusing errors.
+if (run('pnpm', ['install', '--frozen-lockfile', '--prefer-offline'], { stdio: 'inherit' }).status !== 0) fail('pnpm install failed (see the messages above). If it mentions "Unsupported engine", install Node.js 24 (README, Quick start, Step 1).');
 
 // 3. Local database
 say('Starting the local database (the first time downloads a few GB and can take several minutes)…');

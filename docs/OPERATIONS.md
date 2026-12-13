@@ -4,12 +4,14 @@
 
 | Environment | App | Database | AI |
 |---|---|---|---|
-| Local | `pnpm dev` (or `next build && next start`) | `supabase start` (Docker) | `AI_PROVIDER=mock` (labeled simulated) or `aiand` |
-| Demo / production | Vercel, region `hnd1` (Tokyo) | Supabase project in Tokyo | `AI_PROVIDER=aiand` |
+| Local (**what runs today**) | `pnpm demo:up` (or `pnpm dev` for live reload) | Supabase in Docker, started by `pnpm demo:up` | `AI_PROVIDER=mock` (labeled simulated) or `aiand` |
+| Demo / production (**planned, not deployed yet**) | Vercel, region `hnd1` (Tokyo) | Supabase project in Tokyo | `AI_PROVIDER=aiand` |
+
+Setting up a computer (what to install, step by step) is in the README, under **Quick start**.
 
 ## Configuration
 
-All settings live in one gitignored `.env` at the repository root, with mode 600. `apps/web/.env` is a symlink to it, created automatically by `predev`/`prebuild`/`prestart`. In Vercel, set the same names as project environment variables.
+All settings live in one gitignored `.env` at the repository root, with mode 600. `apps/web/.env` points to it, created automatically by `predev`/`prebuild`/`prestart`: a symlink on Mac and Linux, and a copy refreshed on every start on Windows, where symlinks need admin rights. `pnpm demo:up` creates and repairs `.env` for local use. In Vercel, set the same names as project environment variables.
 
 | Variable | Purpose |
 |---|---|

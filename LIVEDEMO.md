@@ -16,10 +16,13 @@ Everything in the demo is made up. No real people or companies are involved.
 
 ## Part 1: Before the demo (about 10 minutes before)
 
-You need three free programs installed once:
-- **Docker Desktop**, which must be open and running;
-- **Node.js 24**;
-- **pnpm**: after installing Node, run `corepack enable` once in Terminal.
+You need four free programs installed once per computer:
+- **Git**;
+- **Node.js version 24** (exactly: newer versions don't work);
+- **pnpm** (after installing Node, run `corepack enable` once);
+- **Docker Desktop**, which must be open and running.
+
+Download links, and a one-line check for each, are in the README under **Quick start, Step 1**. If you have never done this, a teammate can set it up in about 15 minutes, and `pnpm demo:up` tells you in plain words if anything is missing.
 
 ### One command does everything
 

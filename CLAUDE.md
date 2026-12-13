@@ -46,6 +46,7 @@ says "Approved" (final-approval gates A1–A5, §1.6). Until then, only two kind
 - Record deviations in docs/DEVIATIONS.md; if a contract/spec must change, edit PROJECT_SPEC.md in the same PR (§1.4).
 
 ## Commands
+pnpm demo:up (start everything + login test) | pnpm demo:check | pnpm demo:down
 pnpm dev | pnpm test | pnpm test:db | pnpm test:e2e | pnpm db:reset | pnpm lint | pnpm typecheck
 node tools/verify/aiand_smoke.mjs [--self-test]            # Phase 0; exit 0 required (gate A1)
 python tools/verify/adaption_smoke.py --dataset-id <id>    # Phase 0; V3 + exit 0 required (gate A2)

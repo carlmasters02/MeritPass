@@ -19,21 +19,26 @@ Thanks for helping. meritPass makes hiring fairer for international students, so
 
 ## Development setup
 
-Prerequisites:
-- **Node.js** 24 (`.nvmrc`) and **pnpm** 9.15.
-- **Docker**, for the local Supabase stack.
-- **Python** 3.12 or later, only for the dataset and verification tools.
+**Install first:** **Git**, **Node.js 24** (exactly: newer versions are rejected), **pnpm 9.15.4** (`corepack enable`) and **Docker Desktop**. Python 3.12 or later is needed only for the dataset and verification tools. The README's **Quick start, Step 1** has download links, and a check command for each tool.
+
+**Quickest way to a working app:**
 
 ```bash
 pnpm install
-cp .env.example .env              # fill in values; never commit .env
-pnpm exec supabase start          # local Postgres + Auth
-pnpm db:reset                     # migrations + seed exemplars
+pnpm demo:up        # database, .env, build, start, demo data, and a login test of every demo account
+```
+
+**Manual setup**, for development with live reload:
+
+```bash
+cp .env.example .env              # fill in values; never commit .env (pnpm demo:up can fill the local ones for you)
+pnpm exec supabase start          # local Postgres + Auth (Docker)
+pnpm db:reset                     # migrations + seed exemplars (deletes all accounts)
 pnpm dev                          # http://localhost:3000
 pnpm demo:reset                   # synthetic demo accounts (needs DEMO_PASSWORD, NEXT_PUBLIC_DEMO_MODE=true)
 ```
 
-`AI_PROVIDER=mock` runs every AI step offline with labeled simulated output. Set `AI_PROVIDER=aiand` and `AIAND_API_KEY` for live inference. Restart `pnpm dev` after changing `next.config.ts` or `.env`.
+`AI_PROVIDER=mock` runs every AI step offline with labeled simulated output. Set `AI_PROVIDER=aiand` and `AIAND_API_KEY` for live inference. Restart the app after changing `next.config.ts` or `.env`; `pnpm demo:up` does this automatically.
 
 ## Before you open a pull request
 

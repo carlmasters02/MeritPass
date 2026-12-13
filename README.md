@@ -78,14 +78,14 @@ flowchart LR
     subgraph Client
       B["Browser<br/>employer · student · admin"]
     end
-    subgraph App["Next.js 16 on Vercel (Tokyo)"]
+    subgraph App["Next.js 16 app<br/>(today: your computer · planned: Vercel, Tokyo)"]
       PX["proxy.ts<br/>locale · session · CSP"]
       RT["API routes<br/>Zod → authz → service"]
       SV["services"]
       PRV["privileged<br/>(service role, actor re-checked)"]
       AIL["AI layer<br/>strict schemas · rule checks · repair<br/>budget · labels"]
     end
-    DB[("Supabase Postgres<br/>RLS forced on all 36 tables<br/>definer workflow functions<br/>append-only audit")]
+    DB[("Supabase Postgres + Auth<br/>(today: in Docker on your computer · planned: Supabase cloud, Tokyo)<br/>RLS forced on all 36 tables<br/>definer workflow functions<br/>append-only audit")]
     AIAND["ai&<br/>live inference"]
     ADP["Adaption<br/>offline dataset expansion"]
     B --> PX --> RT --> SV
@@ -94,6 +94,8 @@ flowchart LR
     SV --> AIL --> AIAND
     ADP -. "reviewed exemplars<br/>(synthetic only)" .-> DB
 ```
+
+**Where it runs today:** on the computer that runs `pnpm demo:up`. The app runs locally, the database runs in Docker, and only the AI calls (ai&) go over the internet. Hosting on Vercel and Supabase's cloud is planned but not set up yet; nothing is deployed.
 
 The full diagrams are in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): request lifecycle, AI operation lifecycle, evaluation pipeline, state machines, data model, security layers, identity engine, dataset pipeline, i18n and deployment.
 
@@ -118,40 +120,113 @@ The full diagrams are in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): request l
 
 ## Quick start
 
-**Prerequisites:**
-- Node.js 24 and pnpm 9.15;
-- Docker, for local Supabase;
-- optionally Python 3.12+ for the dataset and verification tools.
+Four steps. You only do steps 1 and 2 once per computer. No coding knowledge needed: copy each command, paste it into Terminal, and press **Enter**.
 
-**Fastest way: one command.** It works on Mac, Windows and Linux.
+> **What is "Terminal"?** The app where you type commands.
+> - **Mac:** press **Cmd + Space**, type `Terminal`, press **Enter**.
+> - **Windows:** press the **Start** key, type `PowerShell`, press **Enter**.
+> - **Linux:** open your Terminal app.
+
+### Step 1: Install these first (one time per computer)
+
+| Install | Why | Where to get it | Check it worked (type in Terminal) |
+|---|---|---|---|
+| **Git** | Downloads the code and updates | **Mac:** type `git --version` in Terminal; if it isn't installed, a window offers to install it, so click **Install**. **Windows:** [git-scm.com/download/win](https://git-scm.com/download/win), keep all the default options. **Linux:** your package manager, for example `sudo apt install git`. | `git --version` shows a version |
+| **Node.js, version 24** | Runs the app | [nodejs.org/en/download](https://nodejs.org/en/download): pick **v24** from the version menu, then the installer for your system. **Use version 24 exactly.** Newer versions (25, 26…) are rejected by this project. | `node --version` shows `v24.` something |
+| **pnpm** | Installs the app's packages | Comes with Node. Run `corepack enable` once. **Windows:** right-click PowerShell and choose **Run as administrator** for this one command. **Mac/Linux:** if it says "permission denied", run `sudo corepack enable`. | `pnpm --version` shows `9.15.4`. If it asks to download pnpm, type `Y`. |
+| **Docker Desktop** | Runs the app's database on your computer | [docker.com/products/docker-desktop](https://www.docker.com/products/docker-desktop/). **Mac:** choose "Apple chip" or "Intel chip" to match your Mac. **Windows:** restart if the installer asks. **Linux:** Docker Engine. Then **open Docker Desktop**, accept the terms, and wait until it says the engine is running. | `docker info` prints details without "Cannot connect" |
+| **A web browser** | To use the app | Chrome, Edge, Firefox or Safari | — |
+
+Your computer needs about **10 GB of free disk space**. **8 GB of RAM or more** is recommended. The first start downloads the database, so it also needs internet.
+
+**Not needed** to run the demo: Python (only for the dataset tools), or any Supabase or Vercel account. The database runs inside Docker on your own computer.
+
+**Check everything at once.** Each line should print a version, with no errors:
 
 ```bash
-git clone https://github.com/carlmasters02/MeritPass.git && cd MeritPass   # skip if you already have a checkout
-corepack enable                       # once, provides pnpm
+git --version
+node --version
+pnpm --version
+docker info
+```
+
+### Step 2: Get the code (one time)
+
+```bash
+cd Desktop
+git clone https://github.com/carlmasters02/MeritPass.git
+cd MeritPass
+```
+
+This creates a `MeritPass` folder on your Desktop.
+
+**Windows:** if `cd Desktop` says the path cannot be found, your Desktop is inside OneDrive. Use `cd OneDrive\Desktop` instead, and the same path later in "Every time after that".
+
+### Step 3: Start it
+
+Open **Docker Desktop** first, then in Terminal, inside the `MeritPass` folder:
+
+```bash
 pnpm install
 pnpm demo:up
 ```
 
-`pnpm demo:up` does all of this, and is safe to run again at any time:
-1. checks that Docker is running;
-2. starts local Supabase;
-3. creates or repairs `.env` (local database keys, a generated `CRON_SECRET`, offline AI if no ai& key);
-4. builds the app if the code changed;
-5. starts the app in the background on `:3000`;
-6. resets the demo data;
-7. **signs in to every demo account and prints PASS or FAIL**, with the password to use on this computer.
+**The first time takes several minutes**, because it downloads the database and builds the app; after that, about 1 minute. `pnpm demo:up` does everything for you:
+1. checks Node.js and Docker;
+2. starts the database;
+3. creates the settings file (`.env`);
+4. builds and starts the app;
+5. loads fresh demo data;
+6. **tests every demo login**.
 
-Related commands:
-- `pnpm demo:check` repeats the login test.
-- `pnpm demo:down` stops the app.
+It is ready when you see **"All 6 demo accounts can sign in."**
 
-**Manual setup, for development:**
+### Step 4: Open it
+
+`pnpm demo:up` prints these links and the **password for this computer**. Every computer gets its own, so use the one printed on yours.
+
+- **Employer:** [http://localhost:3000/en/auth/sign-in](http://localhost:3000/en/auth/sign-in), sign in as `sato.haruka@asanoha.example.jp`.
+- **Student**, in a second tab: [http://127.0.0.1:3000/en/auth/sign-in](http://127.0.0.1:3000/en/auth/sign-in), sign in as `kalinda@students.example.jp`.
+
+The two different addresses keep both people signed in at the same time. For a click-by-click demo, follow [LIVEDEMO.md](LIVEDEMO.md).
+
+### Every time after that
+
+1. Open **Docker Desktop**.
+2. Open Terminal and go to the project folder: `cd Desktop/MeritPass`. If you work on your own branch, switch to it first, for example `git switch jason`.
+3. Run:
+
+   ```bash
+   git pull
+   pnpm install
+   pnpm demo:up
+   ```
+
+To stop the app: `pnpm demo:down`. To test the logins again: `pnpm demo:check`.
+
+### If something goes wrong
+
+| You see | Do this |
+|---|---|
+| `git`, `node`, `pnpm` or `docker`: "command not found" / "is not recognized" | Install it (Step 1), then **close Terminal and open a new one** |
+| `ERR_PNPM_UNSUPPORTED_ENGINE` or "Unsupported engine" during `pnpm install` | You have the wrong Node.js version. Install **version 24** (Step 1), reopen Terminal and run `pnpm install` again. |
+| `corepack enable` fails with "permission denied" or "EPERM" | **Mac/Linux:** run `sudo corepack enable`. **Windows:** run it in PowerShell opened with **Run as administrator**. If it still fails: `npm install -g pnpm@9.15.4` |
+| Windows: "running scripts is disabled on this system" | Run `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`, answer `Y`, and try again |
+| "Cannot connect to the Docker daemon", or `pnpm demo:up` says Docker is not running | Open **Docker Desktop**, wait until it is running, run `pnpm demo:up` again |
+| `pnpm demo:up` says **STOPPED** | It explains the problem in plain words. Do what it says, then run `pnpm demo:up` again. |
+| "Something else is using port 3000" | Close the other app, or use another port. **Mac/Linux:** `PORT=3001 pnpm demo:up`. **Windows:** `$env:PORT=3001; pnpm demo:up` |
+| "Email or password is incorrect" | Use the password `pnpm demo:up` printed **on this computer**. Run `pnpm demo:check` to see it again. |
+| Signing in takes a few seconds | Normal for the local database on some networks |
+
+### For developers
+
+**Manual setup** (what `pnpm demo:up` automates):
 
 ```bash
 cp .env.example .env                 # fill in values; .env is gitignored
 pnpm exec supabase start             # local Postgres + Auth; copy its API URL and keys into .env
 pnpm db:reset                        # migrations + reviewed exemplars (deletes all accounts)
-pnpm dev                             # http://localhost:3000
+pnpm dev                             # http://localhost:3000 (live reload)
 ```
 
 **Demo data.**
