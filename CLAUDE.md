@@ -1,5 +1,7 @@
 # CLAUDE.md — MeritPass
 
+Start with [AGENTS.md](AGENTS.md): the shared onboarding guide for every coding agent and teammate (reading order, rules, repo map, commands, definition of done). The rules below still apply.
+
 The authoritative specification is `PROJECT_SPEC.md` (v1.1.1). Do not duplicate it here.
 Status: provisionally approved. Do NOT start application implementation until the spec header
 says "Approved" (final-approval gates A1–A5, §1.6). Until then, only two kinds of work are permitted:
