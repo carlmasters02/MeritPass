@@ -703,8 +703,7 @@
         "hint": "Version 2026-12."
       },
       "privacy": {
-        "label": "I agree to the Privacy Policy",
-        "hint": "Your data stays in Japan-hosted services, except the AI step described below."
+        "label": "I agree to the Privacy Policy"
       },
       "share_with_employer": {
         "label": "Share my application with this employer",
@@ -927,5 +926,27 @@
     "groupBoth": "Employers and students",
     "groupStudents": "Students",
     "employerNote": "Employer accounts use English or Japanese. Student accounts can use all 15 languages."
+  },
+  "legal": {
+    "nav": "Policies",
+    "terms": "Terms of Use",
+    "privacy": "Privacy Policy",
+    "accessibility": "Accessibility",
+    "ai": "How we use AI",
+    "indexTitle": "Policies",
+    "indexIntro": "How meritPass handles your information, how it uses AI and how it is built for accessibility.",
+    "version": "Version {version}, updated {date}",
+    "contents": "On this page",
+    "englishOnly": "This document is available in English and Japanese only, so the English version is shown.",
+    "allPolicies": "All policies",
+    "signUpNotice": "By creating an account, you agree to the <terms>Terms of Use</terms> and confirm that you have read the <privacy>Privacy Policy</privacy>.",
+    "newTab": "(opens in a new tab)",
+    "machineNote": "This language is a machine translation that a native speaker has not reviewed yet.",
+    "consent": {
+      "readTerms": "Read the Terms of Use",
+      "readPrivacy": "Read the Privacy Policy",
+      "readAi": "How we use AI",
+      "privacyHint": "What we collect, who receives it and your rights."
+    }
   }
 }

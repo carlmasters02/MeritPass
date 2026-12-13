@@ -10,15 +10,15 @@
       "model": "deepseek-ai/deepseek-v4-pro-0813",
       "date": "2026-12-13",
       "method": "back-translation + meaning check + Unicode script check; corrections re-checked",
-      "checked": 3,
+      "checked": 18,
       "unreviewed": 0,
-      "ok": 3,
+      "ok": 18,
       "minor": 0,
       "major": 0,
       "corrected": 0,
       "removedToEnglish": 0,
       "minorKept": 0,
-      "scope": "namespaces: langMenu",
+      "scope": "namespaces: legal",
       "history": [
         {
           "model": "deepseek-ai/deepseek-v4-pro-0813",
@@ -46,6 +46,20 @@
           "removedToEnglish": 0,
           "minorKept": 0,
           "scope": "namespaces: transition"
+        },
+        {
+          "model": "deepseek-ai/deepseek-v4-pro-0813",
+          "date": "2026-12-13",
+          "method": "back-translation + meaning check + Unicode script check; corrections re-checked",
+          "checked": 3,
+          "unreviewed": 0,
+          "ok": 3,
+          "minor": 0,
+          "major": 0,
+          "corrected": 0,
+          "removedToEnglish": 0,
+          "minorKept": 0,
+          "scope": "namespaces: langMenu"
         }
       ]
     }
@@ -325,8 +339,7 @@
         "hint": "Versi 2026-12."
       },
       "privacy": {
-        "label": "Saya setuju dengan Kebijakan Privasi",
-        "hint": "Data Anda tetap berada di layanan yang dihosting di Jepang, kecuali langkah AI yang dijelaskan di bawah ini."
+        "label": "Saya setuju dengan Kebijakan Privasi"
       },
       "share_with_employer": {
         "label": "Bagikan lamaran saya dengan pemberi kerja ini",
@@ -423,5 +436,27 @@
     "groupBoth": "Pemberi kerja dan mahasiswa",
     "groupStudents": "Mahasiswa",
     "employerNote": "Akun pemberi kerja menggunakan bahasa Inggris atau Jepang. Akun mahasiswa dapat menggunakan ke-15 bahasa yang tersedia."
+  },
+  "legal": {
+    "nav": "Kebijakan",
+    "terms": "Ketentuan Penggunaan",
+    "privacy": "Kebijakan Privasi",
+    "accessibility": "Aksesibilitas",
+    "ai": "Cara kami menggunakan AI",
+    "indexTitle": "Kebijakan",
+    "indexIntro": "Bagaimana meritPass mengelola informasi Anda, cara penggunaan AI, dan bagaimana aplikasi ini dibangun untuk aksesibilitas.",
+    "version": "Versi {version}, diperbarui {date}",
+    "contents": "Di halaman ini",
+    "englishOnly": "Dokumen ini hanya tersedia dalam bahasa Inggris dan Jepang, jadi versi bahasa Inggris yang ditampilkan.",
+    "allPolicies": "Semua kebijakan",
+    "signUpNotice": "Dengan membuat akun, Anda menyetujui <terms>Ketentuan Penggunaan</terms> dan mengonfirmasi bahwa Anda telah membaca <privacy>Kebijakan Privasi</privacy>.",
+    "newTab": "(terbuka di tab baru)",
+    "machineNote": "Bahasa ini adalah terjemahan mesin yang belum ditinjau oleh penutur asli.",
+    "consent": {
+      "readTerms": "Baca Ketentuan Penggunaan",
+      "readPrivacy": "Baca Kebijakan Privasi",
+      "readAi": "Cara kami menggunakan AI",
+      "privacyHint": "Apa yang kami kumpulkan, siapa yang menerimanya, dan hak-hak Anda."
+    }
   }
 }

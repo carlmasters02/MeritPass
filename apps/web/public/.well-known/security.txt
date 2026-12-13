@@ -1,0 +1,5 @@
+# meritPass security contact (RFC 9116). See SECURITY.md in the repository.
+Contact: https://github.com/carlmasters02/MeritPass/security/advisories/new
+Policy: https://github.com/carlmasters02/MeritPass/security/policy
+Preferred-Languages: en, ja
+Expires: 2027-12-14T00:00:00.000Z

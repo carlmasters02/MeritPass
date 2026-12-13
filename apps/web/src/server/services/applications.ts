@@ -10,7 +10,9 @@ import { hashShareCode } from './share-links';
 
 // Student application flow (API 27–37). State changes go through §16.7 definer functions with the caller's session.
 
-export const POLICY_VERSION = '2026-12';
+import { LEGAL_VERSION } from '@/content/legal/meta';
+
+export const POLICY_VERSION = LEGAL_VERSION;
 
 export async function startApplication(s: Session, code: string) {
   const { data, error } = await s.db.rpc('start_application', { p_code_hash: hashShareCode(code) });
@@ -32,6 +34,11 @@ export async function updateApplication(s: Session, id: string, motivation: stri
 }
 
 export async function recordConsents(s: Session, id: string, kinds: string[], policyVersion: string) {
+  // A consent must name the version of the documents actually published, so a page opened before a policy change
+  // (or a hand-made request) cannot record agreement to a version that is not the current one.
+  if (policyVersion !== POLICY_VERSION) {
+    throw new ApiError('VALIDATION_FAILED', undefined, [{ path: 'policyVersion', issue: 'not_current' }]);
+  }
   const { error } = await s.db.rpc('grant_application_consents', {
     p_application: id, p_kinds: kinds as ('terms' | 'privacy' | 'share_with_employer' | 'ai_assisted_evaluation')[], p_policy_version: policyVersion,
   });

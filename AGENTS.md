@@ -59,7 +59,7 @@ These come from the spec's protected requirements and from founder decisions. Br
 - **Results only after human review.** Students see results only after the employer completes the review: each competency reviewed, every flagged score resolved individually, and the attestation ticked (FR-REV-08, FR-REV-10, FR-RES-01). **Never add bulk confirmation.**
 - **Nothing is changed for the employer.** Flagged requirements are only suggestions; the employer chooses to keep, make preferred, assess instead or remove.
 - **Names are never altered.** The legal name is stored exactly as typed, in any script. Other forms (Latin letters, full-width, katakana) come from deterministic code in `packages/identity-kit`, and the student approves each one.
-- **Never claim regulatory exemption** or legal approval in any text (§27.1).
+- **Never claim regulatory exemption** or legal approval in any text (§27.1). The legal documents are drafts (see `docs/LEGAL.md`); a change to their meaning needs a new `LEGAL_VERSION`, which the consent flow then records.
 - **Never present simulated, recorded or template AI output as live.** Provenance badges say which it is.
 - **Report as measured.** Benchmarks and fairness results are reported as measured, including null or negative results. Never invent figures.
 - **Out of scope:** never build P1/P2 items, `[FUTURE]` items or §7.4 non-goals (marketplace, ATS, automated hiring decisions) without a recorded founder decision.
@@ -169,6 +169,8 @@ Set `AI_PROVIDER=aiand` for live AI, or `mock` for offline work; the mock's outp
 | Unit tests | `pnpm test` | — |
 | Database and RLS (pgTAP) | `pnpm test:db` | Local Supabase running |
 | End to end, with axe on every screen | `pnpm test:e2e` (mock AI); `AI_PROVIDER=aiand E2E_AI_PROVIDER=aiand pnpm test:e2e` (live) | Local Supabase; builds and serves on :3100 |
+| Legal texts and their Markdown copies in sync | Edit `apps/web/src/content/legal/{en,ja}.ts`, then `pnpm legal:export` (a unit test fails if `docs/legal/` is stale) | — |
+| Third-party license notices | `pnpm legal:notices` after adding or upgrading a dependency | `pnpm install` done |
 | Phone layouts (no horizontal overflow) | `BASE=http://localhost:3000 node apps/web/scripts/check-mobile-overflow.mjs` (run in `apps/web`) | App running, demo seeded |
 
 CI runs lint, typecheck, unit tests, a dependency audit, the build, the pgTAP tests and a secrets scan on every push.

@@ -21,7 +21,9 @@
     "demo:reset": "node tools/dev/demo-reset.mjs",
     "demo:up": "node tools/dev/demo-up.mjs",
     "demo:down": "node tools/dev/demo-down.mjs",
-    "demo:check": "node tools/dev/login-check.mjs"
+    "demo:check": "node tools/dev/login-check.mjs",
+    "legal:export": "node tools/legal/export-md.mjs",
+    "legal:notices": "node tools/legal/third-party-notices.mjs"
   },
   "devDependencies": {
     "supabase": "3.6.0",

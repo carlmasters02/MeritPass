@@ -1,0 +1,201 @@
+{
+  "date": "2026-12-13",
+  "reviewer": "deepseek-ai/deepseek-v4-pro-0813",
+  "usage": {
+    "in": 16164,
+    "out": 11535
+  },
+  "summary": {
+    "ja": {
+      "checked": 18,
+      "unreviewed": 0,
+      "ok": 18,
+      "minor": 0,
+      "major": 0,
+      "corrected": 0,
+      "removedToEnglish": 0,
+      "minorKept": 0
+    },
+    "zh": {
+      "checked": 18,
+      "unreviewed": 0,
+      "ok": 18,
+      "minor": 0,
+      "major": 0,
+      "corrected": 0,
+      "removedToEnglish": 0,
+      "minorKept": 0
+    },
+    "ko": {
+      "checked": 18,
+      "unreviewed": 0,
+      "ok": 18,
+      "minor": 0,
+      "major": 0,
+      "corrected": 0,
+      "removedToEnglish": 0,
+      "minorKept": 0
+    },
+    "vi": {
+      "checked": 18,
+      "unreviewed": 0,
+      "ok": 18,
+      "minor": 0,
+      "major": 0,
+      "corrected": 0,
+      "removedToEnglish": 0,
+      "minorKept": 0
+    },
+    "ne": {
+      "checked": 18,
+      "unreviewed": 0,
+      "ok": 18,
+      "minor": 0,
+      "major": 0,
+      "corrected": 0,
+      "removedToEnglish": 0,
+      "minorKept": 0
+    },
+    "id": {
+      "checked": 18,
+      "unreviewed": 0,
+      "ok": 18,
+      "minor": 0,
+      "major": 0,
+      "corrected": 0,
+      "removedToEnglish": 0,
+      "minorKept": 0
+    },
+    "my": {
+      "checked": 18,
+      "unreviewed": 0,
+      "ok": 18,
+      "minor": 0,
+      "major": 0,
+      "corrected": 0,
+      "removedToEnglish": 0,
+      "minorKept": 0
+    },
+    "th": {
+      "checked": 18,
+      "unreviewed": 0,
+      "ok": 18,
+      "minor": 0,
+      "major": 0,
+      "corrected": 0,
+      "removedToEnglish": 0,
+      "minorKept": 0
+    },
+    "mn": {
+      "checked": 18,
+      "unreviewed": 0,
+      "ok": 17,
+      "minor": 1,
+      "major": 0,
+      "corrected": 1,
+      "removedToEnglish": 0,
+      "minorKept": 0
+    },
+    "si": {
+      "checked": 18,
+      "unreviewed": 0,
+      "ok": 18,
+      "minor": 0,
+      "major": 0,
+      "corrected": 0,
+      "removedToEnglish": 0,
+      "minorKept": 0
+    },
+    "bn": {
+      "checked": 18,
+      "unreviewed": 0,
+      "ok": 16,
+      "minor": 2,
+      "major": 0,
+      "corrected": 2,
+      "removedToEnglish": 0,
+      "minorKept": 0
+    },
+    "es": {
+      "checked": 18,
+      "unreviewed": 0,
+      "ok": 18,
+      "minor": 0,
+      "major": 0,
+      "corrected": 0,
+      "removedToEnglish": 0,
+      "minorKept": 0
+    },
+    "pt": {
+      "checked": 18,
+      "unreviewed": 0,
+      "ok": 18,
+      "minor": 0,
+      "major": 0,
+      "corrected": 0,
+      "removedToEnglish": 0,
+      "minorKept": 0
+    },
+    "fr": {
+      "checked": 18,
+      "unreviewed": 0,
+      "ok": 18,
+      "minor": 0,
+      "major": 0,
+      "corrected": 0,
+      "removedToEnglish": 0,
+      "minorKept": 0
+    }
+  },
+  "details": {
+    "ja": [],
+    "zh": [],
+    "ko": [],
+    "vi": [],
+    "ne": [],
+    "id": [],
+    "my": [],
+    "th": [],
+    "mn": [
+      {
+        "key": "legal.newTab",
+        "verdict": "minor",
+        "issue": "The source says 'new tab', but the translation says 'new window'.",
+        "source": "(opens in a new tab)",
+        "before": "(шинэ цонхонд нээгдэнэ)",
+        "backTranslation": "(opens in a new window)",
+        "after": "(шинэ таб дээр нээгдэнэ)",
+        "action": "corrected",
+        "recheck": "ok"
+      }
+    ],
+    "si": [],
+    "bn": [
+      {
+        "key": "legal.nav",
+        "verdict": "minor",
+        "issue": "The source is plural 'Policies' but the translation is singular 'পলিসি'.",
+        "source": "Policies",
+        "before": "পলিসি",
+        "backTranslation": "Policy",
+        "after": "পলিসিসমূহ",
+        "action": "corrected",
+        "recheck": "ok"
+      },
+      {
+        "key": "legal.indexTitle",
+        "verdict": "minor",
+        "issue": "The source is plural 'Policies' but the translation is singular 'পলিসি'.",
+        "source": "Policies",
+        "before": "পলিসি",
+        "backTranslation": "Policy",
+        "after": "পলিসিসমূহ",
+        "action": "corrected",
+        "recheck": "ok"
+      }
+    ],
+    "es": [],
+    "pt": [],
+    "fr": []
+  }
+}

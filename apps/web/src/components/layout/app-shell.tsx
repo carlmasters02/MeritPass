@@ -7,6 +7,7 @@ import { SignOutButton } from '@/components/forms/sign-out-button';
 import { NavLink } from './nav-link';
 import { LanguageSwitch } from './language-switch';
 import { Wordmark } from './wordmark';
+import { LegalFooter } from './legal-footer';
 import { transitionTexts } from '@/i18n/transition-texts';
 import { EMPLOYER_LOCALES } from '@/i18n/routing';
 
@@ -83,6 +84,7 @@ export async function AppShell({ children }: { children: React.ReactNode }) {
           </div>
         </header>
         <main id="main" className="mx-auto max-w-[var(--mp-content-max)] px-4 pb-16 pt-7 sm:px-8 md:pt-9">{children}</main>
+        <LegalFooter />
       </div>
     </div>
   );

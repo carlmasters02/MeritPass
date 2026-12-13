@@ -10,15 +10,15 @@
       "model": "deepseek-ai/deepseek-v4-pro-0813",
       "date": "2026-12-13",
       "method": "back-translation + meaning check + Unicode script check; corrections re-checked",
-      "checked": 3,
+      "checked": 18,
       "unreviewed": 0,
-      "ok": 3,
+      "ok": 18,
       "minor": 0,
       "major": 0,
       "corrected": 0,
       "removedToEnglish": 0,
       "minorKept": 0,
-      "scope": "namespaces: langMenu",
+      "scope": "namespaces: legal",
       "history": [
         {
           "model": "deepseek-ai/deepseek-v4-pro-0813",
@@ -46,6 +46,20 @@
           "removedToEnglish": 0,
           "minorKept": 0,
           "scope": "namespaces: transition"
+        },
+        {
+          "model": "deepseek-ai/deepseek-v4-pro-0813",
+          "date": "2026-12-13",
+          "method": "back-translation + meaning check + Unicode script check; corrections re-checked",
+          "checked": 3,
+          "unreviewed": 0,
+          "ok": 3,
+          "minor": 0,
+          "major": 0,
+          "corrected": 0,
+          "removedToEnglish": 0,
+          "minorKept": 0,
+          "scope": "namespaces: langMenu"
         }
       ]
     }
@@ -325,8 +339,7 @@
         "hint": "සංස්කරණය 2026-12."
       },
       "privacy": {
-        "label": "පෞද්ගලිකත්ව ප්‍රතිපත්තියට මම එකඟ වෙමි",
-        "hint": "පහත විස්තර කර ඇති AI පියවර හැර, ඔබේ දත්ත ජපානයේ සත්කාරක සේවාවල තබා ගනු ලැබේ."
+        "label": "පෞද්ගලිකත්ව ප්‍රතිපත්තියට මම එකඟ වෙමි"
       },
       "share_with_employer": {
         "label": "මගේ අයදුම්පත මෙම සේව්‍යයා සමඟ බෙදා ගන්න",
@@ -423,5 +436,27 @@
     "groupBoth": "සේව්‍යයන් සහ සිසුන්",
     "groupStudents": "සිසුන්",
     "employerNote": "සේව්‍ය ගිණුම් සඳහා ඉංග්‍රීසි හෝ ජපන් භාෂාව භාවිතා වේ. ශිෂ්‍ය ගිණුම් සඳහා භාෂා 15 ම භාවිතා කළ හැක."
+  },
+  "legal": {
+    "nav": "ප්‍රතිපත්ති",
+    "terms": "භාවිතයේ කොන්දේසි",
+    "privacy": "පෞද්ගලිකත්ව ප්‍රතිපත්තිය",
+    "accessibility": "ප්‍රවේශශීලීතාවය",
+    "ai": "අපි AI භාවිතා කරන ආකාරය",
+    "indexTitle": "ප්‍රතිපත්ති",
+    "indexIntro": "meritPass ඔබේ තොරතුරු හසුරුවන ආකාරය, AI භාවිතා කරන ආකාරය සහ ප්‍රවේශශීලීතාවය සඳහා එය නිර්මාණය කර ඇති ආකාරය මෙහි දක්වා ඇත.",
+    "version": "සංස්කරණය {version}, යාවත්කාලීන කළේ {date}",
+    "contents": "මෙම පිටුවේ",
+    "englishOnly": "මෙම ලේඛනය ඉංග්‍රීසි සහ ජපන් භාෂාවෙන් පමණක් ලබා ගත හැකි බැවින්, ඉංග්‍රීසි සංස්කරණය පෙන්වනු ලැබේ.",
+    "allPolicies": "සියලුම ප්‍රතිපත්ති",
+    "signUpNotice": "ගිණුමක් නිර්මාණය කිරීමෙන්, ඔබ <terms>භාවිතයේ කොන්දේසි</terms> වලට එකඟ වන අතර <privacy>පෞද්ගලිකත්ව ප්‍රතිපත්තිය</privacy> කියවා ඇති බව තහවුරු කරයි.",
+    "newTab": "(නව ටැබ් එකක විවෘත වේ)",
+    "machineNote": "මෙම භාෂාව යන්ත්‍ර පරිවර්තනයක් වන අතර එය තවමත් මව් භාෂාව කතා කරන්නෙකු විසින් සමාලෝචනය කර නොමැත.",
+    "consent": {
+      "readTerms": "භාවිතයේ කොන්දේසි කියවන්න",
+      "readPrivacy": "පෞද්ගලිකත්ව ප්‍රතිපත්තිය කියවන්න",
+      "readAi": "අපි AI භාවිතා කරන ආකාරය",
+      "privacyHint": "අපි එකතු කරන්නේ මොනවාද, ඒවා ලැබෙන්නේ කාටද සහ ඔබේ අයිතිවාසිකම් මොනවාද."
+    }
   }
 }

@@ -12,7 +12,7 @@ const require = createRequire(join(ROOT, 'apps/web/package.json'));
 const { IntlMessageFormat } = require(require.resolve('intl-messageformat', { paths: [join(ROOT, 'node_modules/.pnpm/intl-messageformat@12.2.1/node_modules')] }));
 const MSG = join(ROOT, 'apps/web/messages');
 const en = JSON.parse(readFileSync(join(MSG, 'en.json'), 'utf8'));
-const ALL_NAMESPACES = ['common', 'shell', 'landing', 'auth', 'pub', 'student', 'player', 'results', 'levels', 'errors', 'provenance', 'transition', 'langMenu'];
+const ALL_NAMESPACES = ['common', 'shell', 'landing', 'auth', 'pub', 'student', 'player', 'results', 'levels', 'errors', 'provenance', 'transition', 'langMenu', 'legal'];
 // I18N_NS=transition,... translates only those namespaces (keeps every other namespace, including earlier verified corrections, untouched).
 const NAMESPACES = process.env.I18N_NS ? process.env.I18N_NS.split(',').filter((n) => ALL_NAMESPACES.includes(n)) : ALL_NAMESPACES;
 const LANGS = { zh: 'Simplified Chinese', ko: 'Korean', vi: 'Vietnamese', ne: 'Nepali', id: 'Indonesian', my: 'Burmese (Myanmar)', th: 'Thai',
@@ -27,12 +27,15 @@ const SCRIPTS = ['Han', 'Hiragana', 'Katakana', 'Hangul', 'Devanagari', 'Myanmar
   'Hebrew', 'Telugu', 'Gujarati', 'Gurmukhi', 'Kannada', 'Malayalam', 'Oriya', 'Khmer', 'Lao', 'Georgian', 'Armenian', 'Ethiopic', 'Mongolian', 'Tibetan'];
 const LOCALE_SCRIPTS = { zh: ['Han'], ko: ['Hangul', 'Han'], ne: ['Devanagari'], my: ['Myanmar'], th: ['Thai'], mn: ['Cyrillic'], si: ['Sinhala'], bn: ['Bengali'] };
 const scriptsOf = (s) => SCRIPTS.filter((n) => new RegExp(`\\p{Script=${n}}`, 'u').test(s));
+// Rich-text tags such as <terms>…</terms> must come back unchanged (they become links).
+const tags = (s) => (s.match(/<\/?[A-Za-z]+>/g) ?? []).sort().join(',');
 const vars = (s) => [...s.matchAll(/\{\s*([A-Za-z_]\w*)\s*[,}]/g)].map((m) => m[1]).sort().join(',');
 function validate(src, out, locale, path = '') {
   if (typeof src === 'string') {
     if (typeof out !== 'string' || !out.trim()) return undefined;
     try { new IntlMessageFormat(out, locale); } catch { console.warn(`  ICU parse failed ${locale}:${path}`); return undefined; }
     if (vars(src) !== vars(out)) { console.warn(`  placeholder mismatch ${locale}:${path}`); return undefined; }
+    if (tags(src) !== tags(out)) { console.warn(`  tag mismatch ${locale}:${path}`); return undefined; }
     const allowed = new Set([...(LOCALE_SCRIPTS[locale] ?? []), ...scriptsOf(src)]);
     if (scriptsOf(out).some((x) => !allowed.has(x))) { console.warn(`  foreign script ${locale}:${path}`); return undefined; }
     if (/\b(ai&|meritPass|JLPT|RESET DEMO)\b/.test(src) && !['ai&', 'meritPass', 'JLPT', 'RESET DEMO'].every((w) => !src.includes(w) || out.includes(w))) return undefined;
@@ -48,7 +51,7 @@ async function translate(ns, locale) {
   const body = {
     model: MODEL, temperature: 0.2, seed: 7, max_tokens: 16000,
     messages: [
-      { role: 'system', content: `You translate user-interface strings for meritPass, a fair-hiring app used by international students applying to employers in Japan. Translate from English into ${LANGS[locale]}. Rules: keep the JSON keys; translate only values; keep ICU MessageFormat syntax exactly (for example {n, plural, one {...} other {...}} keeps "plural", "one", "other" and the # sign; translate only the words inside the braces), keep placeholders like {name} unchanged, keep product names (meritPass, ai&, Adaption), "JLPT", "RESET DEMO", katakana examples and Japanese text unchanged. Use clear, friendly, plain language suitable for students. Sentence case.` },
+      { role: 'system', content: `You translate user-interface strings for meritPass, a fair-hiring app used by international students applying to employers in Japan. Translate from English into ${LANGS[locale]}. Rules: keep the JSON keys; translate only values; keep ICU MessageFormat syntax exactly (for example {n, plural, one {...} other {...}} keeps "plural", "one", "other" and the # sign; translate only the words inside the braces), keep placeholders like {name} unchanged, keep tags like <terms>…</terms> with the same tag names around the translated words, keep product names (meritPass, ai&, Adaption), "JLPT", "RESET DEMO", katakana examples and Japanese text unchanged. Use clear, friendly, plain language suitable for students. Sentence case.` },
       { role: 'user', content: JSON.stringify(en[ns]) },
     ],
     response_format: { type: 'json_schema', json_schema: { name: `ui_${ns}`, strict: true, schema: schemaOf(en[ns]) } },

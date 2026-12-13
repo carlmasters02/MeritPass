@@ -4,6 +4,7 @@ import { getSession } from '@/server/authz';
 import { Wordmark } from '@/components/layout/wordmark';
 import { LanguageSwitch } from '@/components/layout/language-switch';
 import { transitionTexts } from '@/i18n/transition-texts';
+import { LegalFooter } from '@/components/layout/legal-footer';
 
 export default async function PublicLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   const [t, tm, session, switchTexts] = await Promise.all([getTranslations('shell'), getTranslations('langMenu'), getSession(), transitionTexts()]);
@@ -22,7 +23,7 @@ export default async function PublicLayout({ children }: Readonly<{ children: Re
         </div>
       </header>
       <main id="main" className="mp-fade-in mx-auto max-w-[var(--mp-content-max)] px-4 pb-16 pt-8 sm:px-8 md:pt-12">{children}</main>
-      {demo && <footer className="pb-6 text-center text-xs text-muted">{t('demo')}</footer>}
+      <LegalFooter demo={demo} className="border-t border-line pt-5" />
     </div>
   );
 }

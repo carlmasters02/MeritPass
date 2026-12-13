@@ -8,6 +8,7 @@ meritPass handles information about people applying for jobs. We treat every rep
 - Use GitHub's **private vulnerability reporting** on this repository (Security → Report a vulnerability). If that is not available to you, ask a maintainer for a private channel in an issue that contains no details.
 - Please include the affected route or component, steps to reproduce, and the impact you observed. Use only your own test accounts and synthetic data.
 - We aim to acknowledge reports within 3 business days and to share a remediation plan within 10.
+- The app publishes the same contact at `/.well-known/security.txt` (RFC 9116).
 
 Good-faith research that avoids privacy violations, data destruction and service disruption is welcome. Do not access data that is not yours, and stop and report as soon as you reach someone else's data.
 

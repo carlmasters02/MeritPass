@@ -10,15 +10,15 @@
       "model": "deepseek-ai/deepseek-v4-pro-0813",
       "date": "2026-12-13",
       "method": "back-translation + meaning check + Unicode script check; corrections re-checked",
-      "checked": 3,
+      "checked": 18,
       "unreviewed": 0,
-      "ok": 1,
+      "ok": 16,
       "minor": 2,
       "major": 0,
       "corrected": 2,
       "removedToEnglish": 0,
       "minorKept": 0,
-      "scope": "namespaces: langMenu",
+      "scope": "namespaces: legal",
       "history": [
         {
           "model": "deepseek-ai/deepseek-v4-pro-0813",
@@ -46,6 +46,20 @@
           "removedToEnglish": 0,
           "minorKept": 0,
           "scope": "namespaces: transition"
+        },
+        {
+          "model": "deepseek-ai/deepseek-v4-pro-0813",
+          "date": "2026-12-13",
+          "method": "back-translation + meaning check + Unicode script check; corrections re-checked",
+          "checked": 3,
+          "unreviewed": 0,
+          "ok": 1,
+          "minor": 2,
+          "major": 0,
+          "corrected": 2,
+          "removedToEnglish": 0,
+          "minorKept": 0,
+          "scope": "namespaces: langMenu"
         }
       ]
     }
@@ -325,8 +339,7 @@
         "hint": "সংস্করণ ২০২৬-১২।"
       },
       "privacy": {
-        "label": "আমি গোপনীয়তা নীতিতে সম্মত",
-        "hint": "আপনার ডেটা জাপানে হোস্ট করা পরিষেবাগুলিতে থাকে, তবে নিচে বর্ণিত AI ধাপটি এর ব্যতিক্রম।"
+        "label": "আমি গোপনীয়তা নীতিতে সম্মত"
       },
       "share_with_employer": {
         "label": "এই নিয়োগকর্তার সাথে আমার আবেদন শেয়ার করুন",
@@ -423,5 +436,27 @@
     "groupBoth": "নিয়োগকর্তা এবং শিক্ষার্থীরা",
     "groupStudents": "শিক্ষার্থীরা",
     "employerNote": "নিয়োগকর্তার অ্যাকাউন্টগুলো ইংরেজি বা জাপানি ভাষায় ব্যবহৃত হয়। শিক্ষার্থীদের অ্যাকাউন্টগুলো সব ১৫টি ভাষাতেই ব্যবহার করা যেতে পারে।"
+  },
+  "legal": {
+    "nav": "পলিসিসমূহ",
+    "terms": "ব্যবহারের শর্তাবলি",
+    "privacy": "গোপনীয়তা নীতি",
+    "accessibility": "অ্যাক্সেসিবিলিটি",
+    "ai": "আমরা কীভাবে AI ব্যবহার করি",
+    "indexTitle": "পলিসিসমূহ",
+    "indexIntro": "meritPass কীভাবে আপনার তথ্য পরিচালনা করে, কীভাবে AI ব্যবহার করে এবং অ্যাক্সেসিবিলিটির জন্য কীভাবে তৈরি করা হয়েছে।",
+    "version": "ভার্সন {version}, আপডেট করা হয়েছে {date}",
+    "contents": "এই পৃষ্ঠায়",
+    "englishOnly": "এই নথিটি শুধুমাত্র ইংরেজি এবং জাপানি ভাষায় উপলব্ধ, তাই ইংরেজি সংস্করণটি দেখানো হচ্ছে।",
+    "allPolicies": "সব পলিসি",
+    "signUpNotice": "একটি অ্যাকাউন্ট তৈরি করার মাধ্যমে, আপনি <terms>ব্যবহারের শর্তাবলিতে</terms> সম্মত হচ্ছেন এবং নিশ্চিত করছেন যে আপনি <privacy>গোপনীয়তা নীতি</privacy> পড়েছেন।",
+    "newTab": "(একটি নতুন ট্যাবে খুলবে)",
+    "machineNote": "এই ভাষাটি একটি মেশিন অনুবাদ যা একজন নেটিভ স্পিকার এখনও পর্যালোচনা করেননি।",
+    "consent": {
+      "readTerms": "ব্যবহারের শর্তাবলি পড়ুন",
+      "readPrivacy": "গোপনীয়তা নীতি পড়ুন",
+      "readAi": "আমরা কীভাবে AI ব্যবহার করি",
+      "privacyHint": "আমরা কী সংগ্রহ করি, কারা তা পায় এবং আপনার অধিকারসমূহ।"
+    }
   }
 }

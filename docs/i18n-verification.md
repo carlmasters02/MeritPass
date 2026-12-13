@@ -53,6 +53,10 @@
 - 0 strings contain foreign-script letters, across all 14 languages.
 - 2 keys fall back to English: th `student.id.explain.ascii_folded` and ne `student.id.preferred`.
 
+**Later namespace runs.** New strings are translated and verified per namespace (`I18N_NS=<ns>`), leaving earlier corrections untouched:
+- `transition` and `langMenu` (2026-12-13): corrections in ko, pt (transition) and bn (langMenu).
+- `legal` (2026-12-14, policy links, sign-up notice, machine-translation notice): 18 strings × 14 languages, all `ok` except 1 minor in mn and 2 minor in bn, which were corrected; 0 removed. The `<terms>` and `<privacy>` link tags are now checked like placeholders. Raw output: `tools/i18n/results/verify-2026-12-13T23-32-45-388Z.json`. The policy documents themselves exist in English and Japanese only; other languages show the English text with a note.
+
 **Cost:** 243,632 input and 246,523 output tokens. At the listed price of USD 1.00 / 2.50 per million tokens, that is about **USD 0.86**. This figure is estimated from token counts.
 
 ## What it found

@@ -10,15 +10,15 @@
       "model": "deepseek-ai/deepseek-v4-pro-0813",
       "date": "2026-12-13",
       "method": "back-translation + meaning check + Unicode script check; corrections re-checked",
-      "checked": 3,
+      "checked": 18,
       "unreviewed": 0,
-      "ok": 3,
+      "ok": 18,
       "minor": 0,
       "major": 0,
       "corrected": 0,
       "removedToEnglish": 0,
       "minorKept": 0,
-      "scope": "namespaces: langMenu",
+      "scope": "namespaces: legal",
       "history": [
         {
           "model": "deepseek-ai/deepseek-v4-pro-0813",
@@ -46,6 +46,20 @@
           "removedToEnglish": 0,
           "minorKept": 0,
           "scope": "namespaces: transition"
+        },
+        {
+          "model": "deepseek-ai/deepseek-v4-pro-0813",
+          "date": "2026-12-13",
+          "method": "back-translation + meaning check + Unicode script check; corrections re-checked",
+          "checked": 3,
+          "unreviewed": 0,
+          "ok": 3,
+          "minor": 0,
+          "major": 0,
+          "corrected": 0,
+          "removedToEnglish": 0,
+          "minorKept": 0,
+          "scope": "namespaces: langMenu"
         }
       ]
     }
@@ -325,8 +339,7 @@
         "hint": "Versión 2026-12."
       },
       "privacy": {
-        "label": "Acepto la Política de Privacidad",
-        "hint": "Tus datos permanecen en servicios alojados en Japón, excepto el paso de IA descrito a continuación."
+        "label": "Acepto la Política de Privacidad"
       },
       "share_with_employer": {
         "label": "Compartir mi solicitud con este empleador",
@@ -423,5 +436,27 @@
     "groupBoth": "Empleadores y estudiantes",
     "groupStudents": "Estudiantes",
     "employerNote": "Las cuentas de empleadores usan inglés o japonés. Las cuentas de estudiantes pueden usar los 15 idiomas."
+  },
+  "legal": {
+    "nav": "Políticas",
+    "terms": "Términos de uso",
+    "privacy": "Política de privacidad",
+    "accessibility": "Accesibilidad",
+    "ai": "Cómo usamos la IA",
+    "indexTitle": "Políticas",
+    "indexIntro": "Cómo meritPass maneja tu información, cómo utiliza la IA y cómo está diseñada para la accesibilidad.",
+    "version": "Versión {version}, actualizada el {date}",
+    "contents": "En esta página",
+    "englishOnly": "Este documento solo está disponible en inglés y japonés, por lo que se muestra la versión en inglés.",
+    "allPolicies": "Todas las políticas",
+    "signUpNotice": "Al crear una cuenta, aceptas los <terms>Términos de uso</terms> y confirmas que has leído la <privacy>Política de privacidad</privacy>.",
+    "newTab": "(se abre en una pestaña nueva)",
+    "machineNote": "Este idioma es una traducción automática que aún no ha sido revisada por un hablante nativo.",
+    "consent": {
+      "readTerms": "Leer los Términos de uso",
+      "readPrivacy": "Leer la Política de privacidad",
+      "readAi": "Cómo usamos la IA",
+      "privacyHint": "Qué recopilamos, quién lo recibe y cuáles son tus derechos."
+    }
   }
 }

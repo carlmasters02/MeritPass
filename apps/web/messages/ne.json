@@ -10,15 +10,15 @@
       "model": "deepseek-ai/deepseek-v4-pro-0813",
       "date": "2026-12-13",
       "method": "back-translation + meaning check + Unicode script check; corrections re-checked",
-      "checked": 3,
+      "checked": 18,
       "unreviewed": 0,
-      "ok": 3,
+      "ok": 18,
       "minor": 0,
       "major": 0,
       "corrected": 0,
       "removedToEnglish": 0,
       "minorKept": 0,
-      "scope": "namespaces: langMenu",
+      "scope": "namespaces: legal",
       "history": [
         {
           "model": "deepseek-ai/deepseek-v4-pro-0813",
@@ -59,6 +59,20 @@
           "removedToEnglish": 0,
           "minorKept": 0,
           "scope": "namespaces: transition"
+        },
+        {
+          "model": "deepseek-ai/deepseek-v4-pro-0813",
+          "date": "2026-12-13",
+          "method": "back-translation + meaning check + Unicode script check; corrections re-checked",
+          "checked": 3,
+          "unreviewed": 0,
+          "ok": 3,
+          "minor": 0,
+          "major": 0,
+          "corrected": 0,
+          "removedToEnglish": 0,
+          "minorKept": 0,
+          "scope": "namespaces: langMenu"
         }
       ]
     }
@@ -338,8 +352,7 @@
         "hint": "संस्करण २०२६-१२।"
       },
       "privacy": {
-        "label": "म गोपनीयता नीतिमा सहमत छु",
-        "hint": "तपाईंको डाटा जापान-होस्टेड सेवाहरूमा रहन्छ, तल वर्णन गरिएको AI चरण बाहेक।"
+        "label": "म गोपनीयता नीतिमा सहमत छु"
       },
       "share_with_employer": {
         "label": "मेरो आवेदन यस नियोक्तासँग साझा गर्नुहोस्",
@@ -435,5 +448,27 @@
     "groupBoth": "नियोक्ताहरू र विद्यार्थीहरू",
     "groupStudents": "विद्यार्थीहरू",
     "employerNote": "नियोक्ता खाताहरूले अंग्रेजी वा जापानी भाषा प्रयोग गर्छन्। विद्यार्थी खाताहरूले सबै १५ भाषाहरू प्रयोग गर्न सक्छन्।"
+  },
+  "legal": {
+    "nav": "नीतिहरू",
+    "terms": "प्रयोगका सर्तहरू",
+    "privacy": "गोपनीयता नीति",
+    "accessibility": "पहुँचयोग्यता",
+    "ai": "हामी AI कसरी प्रयोग गर्छौं",
+    "indexTitle": "नीतिहरू",
+    "indexIntro": "meritPass ले तपाईंको जानकारी कसरी व्यवस्थापन गर्छ, AI को प्रयोग कसरी गर्छ र यसलाई पहुँचयोग्यताका लागि कसरी बनाइएको छ भन्ने बारे यहाँ जानकारी छ।",
+    "version": "संस्करण {version}, {date} मा अद्यावधिक गरिएको",
+    "contents": "यस पृष्ठमा",
+    "englishOnly": "यो कागजात अंग्रेजी र जापानी भाषामा मात्र उपलब्ध छ, त्यसैले अंग्रेजी संस्करण देखाइएको छ।",
+    "allPolicies": "सबै नीतिहरू",
+    "signUpNotice": "खाता बनाएर, तपाईं <terms>प्रयोगका सर्तहरू</terms> मा सहमत हुनुहुन्छ र तपाईंले <privacy>गोपनीयता नीति</privacy> पढ्नुभएको पुष्टि गर्नुहुन्छ।",
+    "newTab": "(नयाँ ट्याबमा खुल्छ)",
+    "machineNote": "यो भाषा मेसिन अनुवाद हो जसलाई मातृभाषीले अझै समीक्षा गरेका छैनन्।",
+    "consent": {
+      "readTerms": "प्रयोगका सर्तहरू पढ्नुहोस्",
+      "readPrivacy": "गोपनीयता नीति पढ्नुहोस्",
+      "readAi": "हामी AI कसरी प्रयोग गर्छौं",
+      "privacyHint": "हामीले के संकलन गर्छौं, यो कसले प्राप्त गर्छ र तपाईंका अधिकारहरू के हुन्।"
+    }
   }
 }

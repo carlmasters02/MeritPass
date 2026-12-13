@@ -10,15 +10,15 @@
       "model": "deepseek-ai/deepseek-v4-pro-0813",
       "date": "2026-12-13",
       "method": "back-translation + meaning check + Unicode script check; corrections re-checked",
-      "checked": 3,
+      "checked": 18,
       "unreviewed": 0,
-      "ok": 3,
+      "ok": 18,
       "minor": 0,
       "major": 0,
       "corrected": 0,
       "removedToEnglish": 0,
       "minorKept": 0,
-      "scope": "namespaces: langMenu",
+      "scope": "namespaces: legal",
       "history": [
         {
           "model": "deepseek-ai/deepseek-v4-pro-0813",
@@ -46,6 +46,20 @@
           "removedToEnglish": 0,
           "minorKept": 0,
           "scope": "namespaces: transition"
+        },
+        {
+          "model": "deepseek-ai/deepseek-v4-pro-0813",
+          "date": "2026-12-13",
+          "method": "back-translation + meaning check + Unicode script check; corrections re-checked",
+          "checked": 3,
+          "unreviewed": 0,
+          "ok": 3,
+          "minor": 0,
+          "major": 0,
+          "corrected": 0,
+          "removedToEnglish": 0,
+          "minorKept": 0,
+          "scope": "namespaces: langMenu"
         }
       ]
     }
@@ -325,8 +339,7 @@
         "hint": "Phiên bản 2026-12."
       },
       "privacy": {
-        "label": "Tôi đồng ý với Chính sách bảo mật",
-        "hint": "Dữ liệu của bạn được lưu trữ tại các dịch vụ đặt tại Nhật Bản, ngoại trừ bước AI được mô tả bên dưới."
+        "label": "Tôi đồng ý với Chính sách bảo mật"
       },
       "share_with_employer": {
         "label": "Chia sẻ đơn ứng tuyển của tôi với nhà tuyển dụng này",
@@ -423,5 +436,27 @@
     "groupBoth": "Nhà tuyển dụng và sinh viên",
     "groupStudents": "Sinh viên",
     "employerNote": "Tài khoản nhà tuyển dụng sử dụng tiếng Anh hoặc tiếng Nhật. Tài khoản sinh viên có thể sử dụng tất cả 15 ngôn ngữ."
+  },
+  "legal": {
+    "nav": "Chính sách",
+    "terms": "Điều khoản sử dụng",
+    "privacy": "Chính sách bảo mật",
+    "accessibility": "Khả năng tiếp cận",
+    "ai": "Cách chúng tôi sử dụng AI",
+    "indexTitle": "Chính sách",
+    "indexIntro": "Cách meritPass xử lý thông tin của bạn, cách ứng dụng sử dụng AI và cách ứng dụng được xây dựng để đảm bảo khả năng tiếp cận.",
+    "version": "Phiên bản {version}, cập nhật ngày {date}",
+    "contents": "Trên trang này",
+    "englishOnly": "Tài liệu này chỉ có sẵn bằng tiếng Anh và tiếng Nhật, vì vậy phiên bản tiếng Anh sẽ được hiển thị.",
+    "allPolicies": "Tất cả chính sách",
+    "signUpNotice": "Bằng cách tạo tài khoản, bạn đồng ý với <terms>Điều khoản sử dụng</terms> và xác nhận rằng bạn đã đọc <privacy>Chính sách bảo mật</privacy>.",
+    "newTab": "(mở trong tab mới)",
+    "machineNote": "Ngôn ngữ này là bản dịch máy và chưa được người bản xứ kiểm duyệt.",
+    "consent": {
+      "readTerms": "Đọc Điều khoản sử dụng",
+      "readPrivacy": "Đọc Chính sách bảo mật",
+      "readAi": "Cách chúng tôi sử dụng AI",
+      "privacyHint": "Những gì chúng tôi thu thập, ai nhận được thông tin và quyền lợi của bạn."
+    }
   }
 }

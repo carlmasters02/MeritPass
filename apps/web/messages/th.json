@@ -10,15 +10,15 @@
       "model": "deepseek-ai/deepseek-v4-pro-0813",
       "date": "2026-12-13",
       "method": "back-translation + meaning check + Unicode script check; corrections re-checked",
-      "checked": 3,
+      "checked": 18,
       "unreviewed": 0,
-      "ok": 3,
+      "ok": 18,
       "minor": 0,
       "major": 0,
       "corrected": 0,
       "removedToEnglish": 0,
       "minorKept": 0,
-      "scope": "namespaces: langMenu",
+      "scope": "namespaces: legal",
       "history": [
         {
           "model": "deepseek-ai/deepseek-v4-pro-0813",
@@ -46,6 +46,20 @@
           "removedToEnglish": 0,
           "minorKept": 0,
           "scope": "namespaces: transition"
+        },
+        {
+          "model": "deepseek-ai/deepseek-v4-pro-0813",
+          "date": "2026-12-13",
+          "method": "back-translation + meaning check + Unicode script check; corrections re-checked",
+          "checked": 3,
+          "unreviewed": 0,
+          "ok": 3,
+          "minor": 0,
+          "major": 0,
+          "corrected": 0,
+          "removedToEnglish": 0,
+          "minorKept": 0,
+          "scope": "namespaces: langMenu"
         }
       ]
     }
@@ -324,8 +338,7 @@
         "hint": "เวอร์ชัน 2026-12"
       },
       "privacy": {
-        "label": "ฉันยอมรับนโยบายความเป็นส่วนตัว",
-        "hint": "ข้อมูลของคุณจะถูกเก็บไว้ในบริการที่โฮสต์ในญี่ปุ่น ยกเว้นขั้นตอน AI ที่ระบุไว้ด้านล่าง"
+        "label": "ฉันยอมรับนโยบายความเป็นส่วนตัว"
       },
       "share_with_employer": {
         "label": "แชร์ใบสมัครของฉันกับผู้จ้างงานรายนี้",
@@ -421,5 +434,27 @@
     "groupBoth": "นายจ้างและนักศึกษา",
     "groupStudents": "นักศึกษา",
     "employerNote": "บัญชีนายจ้างใช้ภาษาอังกฤษหรือภาษาญี่ปุ่น ส่วนบัญชีนักศึกษาสามารถใช้ได้ทั้ง 15 ภาษา"
+  },
+  "legal": {
+    "nav": "นโยบาย",
+    "terms": "ข้อกำหนดการใช้งาน",
+    "privacy": "นโยบายความเป็นส่วนตัว",
+    "accessibility": "การเข้าถึง",
+    "ai": "วิธีที่เราใช้ AI",
+    "indexTitle": "นโยบาย",
+    "indexIntro": "วิธีที่ meritPass จัดการข้อมูลของคุณ วิธีการใช้ AI และวิธีการสร้างระบบเพื่อให้ทุกคนเข้าถึงได้",
+    "version": "เวอร์ชัน {version}, อัปเดตเมื่อ {date}",
+    "contents": "ในหน้านี้",
+    "englishOnly": "เอกสารนี้มีให้บริการเฉพาะภาษาอังกฤษและภาษาญี่ปุ่นเท่านั้น ดังนั้นจึงแสดงเวอร์ชันภาษาอังกฤษ",
+    "allPolicies": "นโยบายทั้งหมด",
+    "signUpNotice": "ในการสร้างบัญชี คุณตกลงยอมรับ <terms>ข้อกำหนดการใช้งาน</terms> และยืนยันว่าคุณได้อ่าน <privacy>นโยบายความเป็นส่วนตัว</privacy> แล้ว",
+    "newTab": "(เปิดในแท็บใหม่)",
+    "machineNote": "ภาษานี้เป็นการแปลโดยเครื่อง ซึ่งยังไม่ได้รับการตรวจสอบโดยเจ้าของภาษา",
+    "consent": {
+      "readTerms": "อ่านข้อกำหนดการใช้งาน",
+      "readPrivacy": "อ่านนโยบายความเป็นส่วนตัว",
+      "readAi": "วิธีที่เราใช้ AI",
+      "privacyHint": "สิ่งที่เราเก็บรวบรวม ใครเป็นผู้รับข้อมูล และสิทธิ์ของคุณ"
+    }
   }
 }

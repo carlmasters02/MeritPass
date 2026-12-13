@@ -10,15 +10,15 @@
       "model": "deepseek-ai/deepseek-v4-pro-0813",
       "date": "2026-12-13",
       "method": "back-translation + meaning check + Unicode script check; corrections re-checked",
-      "checked": 3,
+      "checked": 18,
       "unreviewed": 0,
-      "ok": 3,
+      "ok": 18,
       "minor": 0,
       "major": 0,
       "corrected": 0,
       "removedToEnglish": 0,
       "minorKept": 0,
-      "scope": "namespaces: langMenu",
+      "scope": "namespaces: legal",
       "history": [
         {
           "model": "deepseek-ai/deepseek-v4-pro-0813",
@@ -46,6 +46,20 @@
           "removedToEnglish": 0,
           "minorKept": 0,
           "scope": "namespaces: transition"
+        },
+        {
+          "model": "deepseek-ai/deepseek-v4-pro-0813",
+          "date": "2026-12-13",
+          "method": "back-translation + meaning check + Unicode script check; corrections re-checked",
+          "checked": 3,
+          "unreviewed": 0,
+          "ok": 3,
+          "minor": 0,
+          "major": 0,
+          "corrected": 0,
+          "removedToEnglish": 0,
+          "minorKept": 0,
+          "scope": "namespaces: langMenu"
         }
       ]
     }
@@ -325,8 +339,7 @@
         "hint": "版本 2026-12。"
       },
       "privacy": {
-        "label": "我同意隐私政策",
-        "hint": "你的数据保存在日本托管的服务中，但下述 AI 步骤除外。"
+        "label": "我同意隐私政策"
       },
       "share_with_employer": {
         "label": "与该雇主分享我的申请",
@@ -423,5 +436,27 @@
     "groupBoth": "雇主与学生",
     "groupStudents": "学生",
     "employerNote": "雇主账户使用英语或日语。学生账户可以使用全部 15 种语言。"
+  },
+  "legal": {
+    "nav": "政策",
+    "terms": "使用条款",
+    "privacy": "隐私政策",
+    "accessibility": "无障碍辅助",
+    "ai": "我们如何使用 AI",
+    "indexTitle": "政策",
+    "indexIntro": "meritPass 如何处理您的信息、如何使用 AI 以及如何构建无障碍功能。",
+    "version": "版本 {version}，更新于 {date}",
+    "contents": "本页内容",
+    "englishOnly": "此文档仅提供英文和日文版本，因此显示英文版。",
+    "allPolicies": "所有政策",
+    "signUpNotice": "创建账户即表示您同意<terms>使用条款</terms>并确认您已阅读<privacy>隐私政策</privacy>。",
+    "newTab": "（在新标签页中打开）",
+    "machineNote": "此语言版本为机器翻译，尚未经母语使用者审核。",
+    "consent": {
+      "readTerms": "阅读使用条款",
+      "readPrivacy": "阅读隐私政策",
+      "readAi": "我们如何使用 AI",
+      "privacyHint": "我们收集的信息、接收方以及您的权利。"
+    }
   }
 }

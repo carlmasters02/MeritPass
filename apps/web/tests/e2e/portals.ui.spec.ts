@@ -12,6 +12,7 @@ import { createClient } from '@supabase/supabase-js';
 
 const ja = JSON.parse(readFileSync(new URL('../../messages/ja.json', import.meta.url), 'utf8'));
 const en = JSON.parse(readFileSync(new URL('../../messages/en.json', import.meta.url), 'utf8'));
+const vi = JSON.parse(readFileSync(new URL('../../messages/vi.json', import.meta.url), 'utf8'));
 const JD = `Security Operations Intern (UI test)
 You will monitor alerts in our SIEM, triage suspicious emails reported by staff, review authentication logs, and escalate incidents to the on-call analyst following our runbook. You will write short incident notes in our ticketing system.
 Requirements: Basic knowledge of networking and common attack techniques. JLPT N2 or above. Résumés must be submitted in Japanese.`;
@@ -139,6 +140,13 @@ test('employer and student portals, end to end in the browser', async ({ browser
   await s.getByRole('button', { name: en.player.finish }).first().click();
   await s.getByRole('button', { name: en.player.submit }).click();
   await s.waitForURL(appUrl);
+  // Each consent links to the document it refers to, in a new tab so the application in progress is kept.
+  for (const [name, href] of [[en.legal.consent.readTerms, '/en/legal/terms'], [en.legal.consent.readPrivacy, '/en/legal/privacy'], [en.legal.consent.readAi, '/en/legal/ai']]) {
+    const link = s.locator('fieldset').getByRole('link', { name: new RegExp(name) });
+    await expect(link).toHaveAttribute('href', href);
+    await expect(link).toHaveAttribute('target', '_blank');
+  }
+  await a11y(s, 'consents');
   for (const c of ['terms', 'privacy', 'share_with_employer', 'ai_assisted_evaluation']) await s.locator(`#c-${c}`).check();
   await s.getByRole('button', { name: en.student.hub.submit }).click();
   await expect(s.getByText(en.student.hub.submittedTitle)).toBeVisible({ timeout: 30_000 });
@@ -205,6 +213,14 @@ test('employer and student portals, end to end in the browser', async ({ browser
   // Another student language renders the same page.
   await s.goto(`/vi/student/applications/${appId}/results`);
   await expect(s.locator('html')).toHaveAttribute('lang', 'vi');
+
+  // Policies: every document in English and Japanese, and a student language that falls back to English with a note.
+  for (const path of ['/en/legal', '/en/legal/terms', '/en/legal/privacy', '/en/legal/accessibility', '/en/legal/ai', '/ja/legal/privacy', '/vi/legal/terms']) {
+    await s.goto(path);
+    await expect(s.getByRole('heading', { level: 1 })).toBeVisible();
+    await a11y(s, `legal ${path}`);
+  }
+  await expect(s.getByText(vi.legal.englishOnly)).toBeVisible();
 
   expect(violations, violations.join('\n')).toEqual([]);
 });

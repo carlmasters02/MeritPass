@@ -2,7 +2,8 @@
 import { useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { ArrowRight, Check, CircleCheck, Clock, IdCard, Lock, ShieldCheck, Timer } from 'lucide-react';
-import { useRouter } from '@/i18n/navigation';
+import { Link, useRouter } from '@/i18n/navigation';
+import { LEGAL_VERSION } from '@/content/legal/meta';
 import { apiPost } from '@/lib/api';
 import { cn } from '@/lib/cn';
 import { Button, Card, LinkButton, Notice, Panel } from '@/components/ui/primitives';
@@ -17,6 +18,8 @@ export interface HubDTO {
   released: boolean;
 }
 const CONSENTS = ['terms', 'privacy', 'share_with_employer', 'ai_assisted_evaluation'] as const;
+// The document each consent refers to, opened in a new tab so the application in progress is kept.
+const CONSENT_DOCS = { terms: ['terms', 'readTerms'], privacy: ['privacy', 'readPrivacy'], ai_assisted_evaluation: ['ai', 'readAi'] } as const;
 
 function Step({ n, title, done, locked, children }: { n: number; title: string; done: boolean; locked?: boolean; children: React.ReactNode }) {
   return (
@@ -35,6 +38,7 @@ function Step({ n, title, done, locked, children }: { n: number; title: string; 
 export function ApplicationHub({ data }: { data: HubDTO }) {
   const t = useTranslations('student');
   const te = useTranslations('errors');
+  const tl = useTranslations('legal');
   const router = useRouter();
   const [motivation, setMotivation] = useState(data.motivation);
   const [saved, setSaved] = useState(false);
@@ -122,14 +126,22 @@ export function ApplicationHub({ data }: { data: HubDTO }) {
             <fieldset className="space-y-3">
               <legend className="mb-2 text-sm text-text">{t('hub.consentIntro')}</legend>
               {CONSENTS.map((c) => (
-                <CheckBox key={c} id={`c-${c}`} label={t(`consent.${c}.label`)} hint={t(`consent.${c}.hint`)} checked={!!agree[c]} disabled={!attemptDone}
+                <CheckBox key={c} id={`c-${c}`} label={t(`consent.${c}.label`)} checked={!!agree[c]} disabled={!attemptDone}
+                  hint={<>
+                    {c === 'privacy' ? tl('consent.privacyHint') : t(`consent.${c}.hint`)}
+                    {c !== 'share_with_employer' && (
+                      <> <Link href={`/legal/${CONSENT_DOCS[c][0]}`} target="_blank" className="font-semibold text-primary-strong underline underline-offset-2">
+                        {tl(`consent.${CONSENT_DOCS[c][1]}`)}<span className="sr-only"> {tl('newTab')}</span>
+                      </Link></>
+                    )}
+                  </>}
                   onChange={(e) => setAgree((s) => ({ ...s, [c]: e.target.checked }))} />
               ))}
             </fieldset>
             <FormError message={error} />
             <Button variant="primary" className="mt-4" disabled={!attemptDone || !allAgreed || pending} onClick={async () => {
               setPending(true); setError(null);
-              const c = await apiPost(`/applications/${data.id}/consents`, { kinds: CONSENTS, policyVersion: '2026-12' });
+              const c = await apiPost(`/applications/${data.id}/consents`, { kinds: CONSENTS, policyVersion: LEGAL_VERSION });
               if (!c.ok) { setPending(false); setError(te(c.code as never)); return; }
               const r = await apiPost(`/applications/${data.id}/submit`, {});
               setPending(false);

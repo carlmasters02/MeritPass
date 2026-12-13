@@ -322,7 +322,9 @@ PROJECT_SPEC.md     The authoritative product and engineering specification
 | [docs/design-system.md](docs/design-system.md) | Tokens, the "stamp", adapted reference patterns, accessibility rules |
 | [docs/I18N.md](docs/I18N.md) | Languages, fallback and translation workflow |
 | [docs/OPERATIONS.md](docs/OPERATIONS.md) | Configuration, runbooks, demo-day checklist |
-| [docs/LEGAL.md](docs/LEGAL.md) | Positioning, APPI, fair recruitment, responsible AI |
+| [docs/legal/](docs/legal/README.md) | Terms of Use, Privacy Policy, Accessibility statement and AI notice (EN/JA drafts, also shown in the app) |
+| [docs/LEGAL.md](docs/LEGAL.md) | Legal overview: what is in place, what to fill before launch, what needs a lawyer |
+| [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) | Licenses of every production dependency and the bundled fonts |
 | [SECURITY.md](SECURITY.md) | Reporting and controls overview |
 | [docs/security-checklist.md](docs/security-checklist.md) | Control-by-control status |
 | [docs/DECISIONS.md](docs/DECISIONS.md) · [docs/DEVIATIONS.md](docs/DEVIATIONS.md) · [docs/PROGRESS.md](docs/PROGRESS.md) | Decision log, spec deviations, delivery status |
@@ -358,6 +360,6 @@ Built in a hackathon sprint and placed 2nd. What is still open, stated plainly:
 
 ## License
 
-The license has not been chosen yet. Until a `LICENSE` file is added, all rights are reserved by the founders. Third-party licenses are listed in [docs/LEGAL.md](docs/LEGAL.md).
+No open-source license has been chosen. All rights are reserved by the meritPass team: the code is public to read, but it may not be reused without permission. Third-party licenses are listed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md), and the product's draft policies are in [docs/legal/](docs/legal/README.md).
 
 <div align="center"><sub>Qualified people deserve the opportunity to demonstrate their abilities, and employers deserve reliable evidence of those abilities.</sub></div>

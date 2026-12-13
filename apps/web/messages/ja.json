@@ -7,15 +7,15 @@
       "model": "deepseek-ai/deepseek-v4-pro-0813",
       "date": "2026-12-13",
       "method": "back-translation + meaning check + Unicode script check; corrections re-checked",
-      "checked": 3,
+      "checked": 18,
       "unreviewed": 0,
-      "ok": 3,
+      "ok": 18,
       "minor": 0,
       "major": 0,
       "corrected": 0,
       "removedToEnglish": 0,
       "minorKept": 0,
-      "scope": "namespaces: langMenu",
+      "scope": "namespaces: legal",
       "history": [
         {
           "model": "deepseek-ai/deepseek-v4-pro-0813",
@@ -56,6 +56,20 @@
           "removedToEnglish": 0,
           "minorKept": 0,
           "scope": "namespaces: transition"
+        },
+        {
+          "model": "deepseek-ai/deepseek-v4-pro-0813",
+          "date": "2026-12-13",
+          "method": "back-translation + meaning check + Unicode script check; corrections re-checked",
+          "checked": 3,
+          "unreviewed": 0,
+          "ok": 3,
+          "minor": 0,
+          "major": 0,
+          "corrected": 0,
+          "removedToEnglish": 0,
+          "minorKept": 0,
+          "scope": "namespaces: langMenu"
         }
       ]
     }
@@ -764,8 +778,7 @@
         "hint": "バージョン 2026-12"
       },
       "privacy": {
-        "label": "プライバシーポリシーに同意します",
-        "hint": "下記のAI処理を除き、データは日本国内のサービスに保存されます。"
+        "label": "プライバシーポリシーに同意します"
       },
       "share_with_employer": {
         "label": "この企業に応募内容を共有します",
@@ -988,5 +1001,27 @@
     "groupBoth": "企業・学生",
     "groupStudents": "学生",
     "employerNote": "企業アカウントは英語または日本語で利用できます。学生アカウントは15言語すべてを利用できます。"
+  },
+  "legal": {
+    "nav": "ポリシー",
+    "terms": "利用規約",
+    "privacy": "プライバシーポリシー",
+    "accessibility": "アクセシビリティ",
+    "ai": "AIの利用について",
+    "indexTitle": "ポリシー",
+    "indexIntro": "meritPassによる情報の取り扱い、AIの利用、アクセシビリティへの取り組みについて説明します。",
+    "version": "第{version}版（{date}更新）",
+    "contents": "このページの内容",
+    "englishOnly": "この文書は英語と日本語のみで提供しているため、英語版を表示しています。",
+    "allPolicies": "すべてのポリシー",
+    "signUpNotice": "アカウントを作成すると、<terms>利用規約</terms>に同意し、<privacy>プライバシーポリシー</privacy>を読んだものとみなされます。",
+    "newTab": "（新しいタブで開きます）",
+    "machineNote": "この言語は機械翻訳で、まだネイティブスピーカーの確認を受けていません。",
+    "consent": {
+      "readTerms": "利用規約を読む",
+      "readPrivacy": "プライバシーポリシーを読む",
+      "readAi": "AIの利用について",
+      "privacyHint": "収集する情報、提供先、お客様の権利について。"
+    }
   }
 }

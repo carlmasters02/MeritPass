@@ -47,6 +47,7 @@ function valid(src, out, locale) {
   if (typeof out !== 'string' || !out.trim()) return false;
   try { new IntlMessageFormat(out, locale); } catch { return false; }
   if (vars(src) !== vars(out)) return false;
+  if ((src.match(/<\/?[A-Za-z]+>/g) ?? []).sort().join() !== (out.match(/<\/?[A-Za-z]+>/g) ?? []).sort().join()) return false;
   if (foreignScripts(src, out, locale).length) return false;
   return PROTECTED.every((w) => !src.includes(w) || out.includes(w));
 }

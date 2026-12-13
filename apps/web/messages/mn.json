@@ -10,15 +10,15 @@
       "model": "deepseek-ai/deepseek-v4-pro-0813",
       "date": "2026-12-13",
       "method": "back-translation + meaning check + Unicode script check; corrections re-checked",
-      "checked": 3,
+      "checked": 18,
       "unreviewed": 0,
-      "ok": 3,
-      "minor": 0,
+      "ok": 17,
+      "minor": 1,
       "major": 0,
-      "corrected": 0,
+      "corrected": 1,
       "removedToEnglish": 0,
       "minorKept": 0,
-      "scope": "namespaces: langMenu",
+      "scope": "namespaces: legal",
       "history": [
         {
           "model": "deepseek-ai/deepseek-v4-pro-0813",
@@ -46,6 +46,20 @@
           "removedToEnglish": 0,
           "minorKept": 0,
           "scope": "namespaces: transition"
+        },
+        {
+          "model": "deepseek-ai/deepseek-v4-pro-0813",
+          "date": "2026-12-13",
+          "method": "back-translation + meaning check + Unicode script check; corrections re-checked",
+          "checked": 3,
+          "unreviewed": 0,
+          "ok": 3,
+          "minor": 0,
+          "major": 0,
+          "corrected": 0,
+          "removedToEnglish": 0,
+          "minorKept": 0,
+          "scope": "namespaces: langMenu"
         }
       ]
     }
@@ -325,8 +339,7 @@
         "hint": "Хувилбар 2026-12."
       },
       "privacy": {
-        "label": "Би Нууцлалын бодлогыг зөвшөөрнө",
-        "hint": "Таны өгөгдөл доор дурдсан AI алхмаас бусад тохиолдолд Японд байрлах үйлчилгээнд хадгалагдана."
+        "label": "Би Нууцлалын бодлогыг зөвшөөрнө"
       },
       "share_with_employer": {
         "label": "Миний өргөдлийг энэ ажил олгогчтой хуваалцах",
@@ -423,5 +436,27 @@
     "groupBoth": "Ажил олгогчид болон оюутнууд",
     "groupStudents": "Оюутнууд",
     "employerNote": "Ажил олгогчийн бүртгэл англи эсвэл япон хэл дээрх байна. Оюутны бүртгэлд бүх 15 хэлийг ашиглах боломжтой."
+  },
+  "legal": {
+    "nav": "Бодлого",
+    "terms": "Ашиглалтын нөхцөл",
+    "privacy": "Нууцлалын бодлого",
+    "accessibility": "Хүртээмжтэй байдал",
+    "ai": "Бид AI-г хэрхэн ашигладаг вэ",
+    "indexTitle": "Бодлогууд",
+    "indexIntro": "meritPass таны мэдээллийг хэрхэн боловсруулдаг, AI-г хэрхэн ашигладаг болон хүртээмжтэй байдлыг хэрхэн бүрдүүлсэний тухай.",
+    "version": "Хувилбар {version}, {date}-нд шинэчлэгдсэн",
+    "contents": "Энэ хуудсан дээр",
+    "englishOnly": "Энэхүү баримт бичиг зөвхөн англи болон япон хэл дээр бэлтгэгдсэн тул англи хувилбарыг харуулав.",
+    "allPolicies": "Бүх бодлогууд",
+    "signUpNotice": "Бүртгүүлснээр та <terms>Ашиглалтын нөхцөлийг</terms> зөвшөөрч, <privacy>Нууцлалын бодлогыг</privacy> уншсанаа баталгаажуулж байна.",
+    "newTab": "(шинэ таб дээр нээгдэнэ)",
+    "machineNote": "Энэхүү хэлний орчуулга нь автомат орчуулга бөгөөд төрөлх хэлээр ярьдаг хүн хянаагаагүй байна.",
+    "consent": {
+      "readTerms": "Ашиглалтын нөхцөлийг унших",
+      "readPrivacy": "Нууцлалын бодлогыг унших",
+      "readAi": "Бид AI-г хэрхэн ашигладаг вэ",
+      "privacyHint": "Бид юу цуглуулдаг, хэн хүртэж байгаа болон таны эрхүүд."
+    }
   }
 }
