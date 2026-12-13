@@ -206,6 +206,7 @@ PROJECT_SPEC.md     The authoritative product and engineering specification
 | [AGENTS.md](AGENTS.md) | Start here if you are a coding agent or new teammate: reading order, rules, repo map, commands |
 | [LIVEDEMO.md](LIVEDEMO.md) | Step-by-step live demo script anyone can follow |
 | [PROJECT_SPEC.md](PROJECT_SPEC.md) | Product and engineering specification (v1.1.1) |
+| [docs/HOW-IT-WORKS.md](docs/HOW-IT-WORKS.md) | Plain-language, step-by-step walkthrough of what happens under the hood (slide-ready) |
 | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | System diagrams and data flows |
 | [docs/AI.md](docs/AI.md) | AI steps, validation, labels, sponsors |
 | [docs/benchmark.md](docs/benchmark.md) | Preliminary benchmark, reported as measured |
