@@ -15,7 +15,7 @@ Spec: PROJECT_SPEC.md v1.1.1 (frozen). Current stage: **H5 (polish and rehearsal
 | H1 | **done**: browser + API E2E pass (mock and live) |
 | H2 | **done**: all E2E pass live (analysis 4/4, generation 3/3, scoring 22/22 in the final run) |
 | H3 | **done**: identity UI (+ AI katakana suggestion), per-competency review, flags, attestation, release, review requests |
-| H4 | partial: Adaption V3 ✔, preliminary benchmark ✔; V4 paid run **started** 2026-12-13 within the approved budget (estimate 1 credit). **Stalled on Adaption's side:** still `running` at 0/30 rows after 1 h 47 min (106 polls across two reports in `docs/verification/adaption-v4-*.json`; Adaption's estimate was 11 min). Raise run `dataset-15df9216…` with Adaption. If it completes later, download it with `--resume-dataset-id` (spends nothing). Fairness suite and held-out set pending |
+| H4 | partial: Adaption V3 ✔, preliminary benchmark ✔, **V4 ✔ (2026-12-13)**: the paid `adapt` run (1 credit, within the approved budget) completed 30/30 rows and its output was downloaded (sha256 `debdd131…`, `docs/verification/adaption-v4-2026-12-13T02-03-39*.json`). Measured label audit: 20/30 outputs parse as plain JSON, **0/30 keep the schema's closed label sets**, 0/30 keep the original label (free-text categories, some in Vietnamese/Japanese, code fences). Adaption's own quality score 9.0 → 9.5 is a text-quality score, not label accuracy. **Not imported**: production exemplars remain the 9 team-reviewed ones. Fairness suite and held-out set pending |
 | H5 | in progress: a11y (axe) ✔ on both portals, security checks ✔, JA review + rehearsals pending |
 
 ## Phase 0 tasks
@@ -33,7 +33,7 @@ Spec: PROJECT_SPEC.md v1.1.1 (frozen). Current stage: **H5 (polish and rehearsal
 | T-0.09 | deferred | — | — | §12 | Tokens defined; visual design waits for founder UI reference (D-20261212-3) |
 | T-0.10 | done | lead | — | §17 | `packages/contracts` (enums, errors, auth/org inputs); 5 tests |
 | T-0.11 | todo | DATA | — | — | — |
-| T-6.0x (subset) | in_progress | lead | — | §21.5–21.7 | Adaption export imported (v0.1, 20 groups, group split); exemplars seeded (9 reviewed); preliminary benchmark rc-2026-12-12-a recorded; held-out set + fairness suite + V4 pending |
+| T-6.0x (subset) | in_progress | lead | — | §21.5–21.7 | Adaption export imported (v0.1, 20 groups, group split); exemplars seeded (9 reviewed); preliminary benchmark rc-2026-12-12-a recorded; held-out set + fairness suite pending; V4 output downloaded but not imported (0/30 labels in schema) |
 | T-0.12 | in_progress | lead | — | §26 | `docs/security-checklist.md` |
 | T-0.13 | done | lead | — | §32 | DEVIATIONS.md added |
 
@@ -78,6 +78,7 @@ Statuses: `todo`, `in_progress`, `review`, `done`, `blocked`, `deferred (HCT)`, 
 
 - 2026-12-13 (early): Demo reset (FR-ADM-02) 0.37 s. Fixed: plain `pnpm dev` failed without shell env (app `.env` symlink); applicant list ignored evaluations (one-to-one PostgREST embed). pgTAP 90/90, unit 61, E2E (mock) pass, build passes.
 
+- 2026-12-13 (later): Adaption V4 run `15df9216…` finished on Adaption's side (30/30). Downloaded with the no-spend resume; V4 passed. `adaption_v4.py` label check tightened to the closed label sets (the earlier check counted 20 "valid" rows that used invented categories). Output not imported.
 - 2026-12-13: A3 passed (50 credits). Adaption V4 started: `adapt` (dedup + rephrase) on the 30-row synthetic dataset, estimate 1 credit, run `dataset-15df9216…`, output dataset `15df9216-13b2-4243-8013-96edd6e16b3a`. Still 0/30 rows after 45 min (Adaption estimate 11 min); the no-spend resume poll is running. Logo and brand name **meritPass** applied (D-20261213-4). Translation machine verification (D-20261213-5): 4,329 strings checked, 84 corrected, 2 fell back to English, 0 foreign-script strings remain. Fixed: Assessments page 500 (ambiguous PostgREST embed) and phone-width layouts on the student and employer dashboards, opportunities and assessments; E2E now opens every employer sidebar page. Assistant co-author trailers removed from history (D-20261213-6).
 - 2026-12-13: A2 passed (adapt estimate after rate-limit window; total 3 credits). A3 budget proposed (50 credits). Generation reliability on demo JD: 1/3 → 3/5 → 2/5 (overcorrection) → **5/5** with a deterministic item plan. pgTAP tests isolated (TRUNCATE inside rolled-back transaction).
 

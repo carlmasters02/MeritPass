@@ -1,0 +1,176 @@
+{
+  "startedAt": "2026-12-13T02:03:39.331986+00:00",
+  "sdkVersion": "0.21.0",
+  "datasetId": "43df572d-21c2-47f9-8563-ad3aa15220f6",
+  "recipes": {
+    "recipes": {
+      "deduplication": true,
+      "prompt_rephrase": true,
+      "reasoning_traces": false
+    }
+  },
+  "trainingType": "instruction_dataset",
+  "columnMapping": {
+    "prompt": "original_prompt",
+    "completion": "original_completion"
+  },
+  "budget": {
+    "approvedCredits": 50.0,
+    "spentBefore": 2.0
+  },
+  "idempotencyKey": "fcbb3e3ddf34cadf5858ede9c948ea7b",
+  "resumed": true,
+  "outputDatasetId": "15df9216-13b2-4243-8013-96edd6e16b3a",
+  "statusHistory": [
+    {
+      "at": "2026-12-13T02:03:40.288539+00:00",
+      "status": "succeeded",
+      "progress": {
+        "percent": 100,
+        "processed_rows": 30,
+        "total_rows": 30
+      }
+    }
+  ],
+  "finalStatus": {
+    "dataset_id": "15df9216-13b2-4243-8013-96edd6e16b3a",
+    "status": "succeeded",
+    "row_count": 30,
+    "progress": {
+      "percent": 100,
+      "processed_rows": 30,
+      "total_rows": 30
+    },
+    "error_data": null
+  },
+  "evaluation": {
+    "dataset_id": "15df9216-13b2-4243-8013-96edd6e16b3a",
+    "status": "succeeded",
+    "quality": {
+      "grade_before": null,
+      "grade_after": "A",
+      "score_before": 9.0,
+      "score_after": 9.5,
+      "percentile_after": 57.7,
+      "improvement_percent": 5.6
+    },
+    "raw_results": {
+      "gains": {
+        "overall_percentage_gain": 6.91,
+        "message_quality_absolute_gain": 0.33,
+        "message_quality_percentage_gain": 3.7,
+        "completion_quality_absolute_gain": 0.9,
+        "completion_quality_percentage_gain": 10.2
+      },
+      "columns": {
+        "enhanced_prompt": "rephrased_prompt",
+        "original_prompt": "original_prompt",
+        "enhanced_completion": "final_completion",
+        "original_completion": "original_completion"
+      },
+      "metrics": {
+        "timings": {
+          "data_loading": 0.3466761112213135,
+          "enhanced_quality": 0.9673099517822266,
+          "original_quality": 1.136276483535767
+        },
+        "timestamp": "2026-12-12T22:38:42.924165+00:00",
+        "row_counts": {
+          "input": 30
+        },
+        "eval_status": "completed",
+        "config_source": "s3://proteus-prod-datasets/output/dataset-15df9216-13b2-4243-8013-96edd6e16b3a-1797102279150.lance",
+        "reference_lance_path": "s3://proteus-prod-datasets/reference-datasets/numi_dataset_diagnosis.lance",
+        "quality_percentile_after": {
+          "quality_grade": "A",
+          "quality_score": 9.5,
+          "percentile_score": 57.7,
+          "message_quality_percentile": 78.4,
+          "dataset_avg_message_quality": 9.33,
+          "completion_quality_percentile": 37,
+          "dataset_avg_completion_quality": 9.7,
+          "reference_mean_message_quality": 8.36,
+          "reference_mean_completion_quality": 9.38
+        },
+        "quality_percentile_before": {
+          "quality_grade": "B",
+          "quality_score": 8.9,
+          "percentile_score": 19.2,
+          "message_quality_percentile": 28.9,
+          "dataset_avg_message_quality": 9,
+          "completion_quality_percentile": 9.4,
+          "dataset_avg_completion_quality": 8.8,
+          "reference_mean_message_quality": 8.36,
+          "reference_mean_completion_quality": 9.38
+        }
+      },
+      "summary": {
+        "message_quality": {
+          "after": 9.33,
+          "before": 9,
+          "gains_percentage": 3.7,
+          "percentile_after": 78.4,
+          "percentile_before": 28.9
+        },
+        "completion_quality": {
+          "after": 9.7,
+          "before": 8.8,
+          "gains_percentage": 10.2,
+          "percentile_after": 37,
+          "percentile_before": 9.4
+        }
+      },
+      "input_path": "s3://proteus-prod-datasets/output/dataset-15df9216-13b2-4243-8013-96edd6e16b3a-1797102279150.lance",
+      "eval_status": "completed",
+      "quality_after": {
+        "max_message_quality": 10,
+        "min_message_quality": 9,
+        "std_message_quality": 0.48,
+        "max_completion_quality": 10,
+        "median_message_quality": 9,
+        "min_completion_quality": 2,
+        "std_completion_quality": 1.47,
+        "average_message_quality": 9.33,
+        "median_completion_quality": 10,
+        "average_completion_quality": 9.7
+      },
+      "quality_before": {
+        "max_message_quality": 9,
+        "min_message_quality": 9,
+        "std_message_quality": 0,
+        "max_completion_quality": 10,
+        "median_message_quality": 9,
+        "min_completion_quality": 3,
+        "std_completion_quality": 1.49,
+        "average_message_quality": 9,
+        "median_completion_quality": 9,
+        "average_completion_quality": 8.8
+      }
+    }
+  },
+  "download": {
+    "path": "tools/dataset/raw/adaption_adapt_export_2026-12-13.jsonl",
+    "sha256": "debdd13124e73365253e10651446eaf32f6df30b852ef271b6c7362e9295ecb8",
+    "bytes": 113925,
+    "rows": 30,
+    "columns": [
+      "enhanced_completion",
+      "enhanced_prompt",
+      "original_completion",
+      "original_prompt",
+      "persona_injection"
+    ],
+    "completionColumnChecked": "enhanced_completion",
+    "labelValidRows": 0,
+    "labelAudit": {
+      "rows": 30,
+      "parsesAsPlainJsonObject": 20,
+      "labelsInSchema": 0,
+      "labelsUnchangedFromOriginal": 0
+    }
+  },
+  "v4": "passed",
+  "result": "V4 PASSED",
+  "exitCode": 0,
+  "finishedAt": "2026-12-13T02:03:41.222141+00:00"
+}

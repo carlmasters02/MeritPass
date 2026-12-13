@@ -40,19 +40,48 @@ except ImportError:
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 RECIPES = {"recipes": {"deduplication": True, "prompt_rephrase": True, "reasoning_traces": False}}
 LABEL_KEYS = {"category", "classification", "reviewSuggested", "rationale"}
+# Closed label sets, mirrored from packages/contracts/src/enums.ts (ReqCategory, ReqClassification).
+CATEGORIES = {"technical_skill", "communication", "language", "certification", "education", "experience", "safety",
+              "regulatory", "physical", "work_condition", "other"}
+CLASSIFICATIONS = {"essential", "preferred", "unclear"}
+LABEL_FIELDS = ("category", "classification", "reviewSuggested")
 
 
 def dump(obj):
     return obj.model_dump(mode="json") if hasattr(obj, "model_dump") else obj
 
 
-def label_valid(text) -> bool:
-    """A completion is a valid label if it parses as JSON with the label keys (schema of requirement_classification)."""
+def parse_label(text):
+    """Strict parse: plain JSON object only (no code fences, no arrays). Returns the dict or None."""
     try:
         obj = json.loads(text) if isinstance(text, str) else text
     except (TypeError, ValueError):
-        return False
-    return isinstance(obj, dict) and LABEL_KEYS <= set(obj) and isinstance(obj.get("reviewSuggested"), bool)
+        return None
+    return obj if isinstance(obj, dict) else None
+
+
+def label_valid(text) -> bool:
+    """A completion is a valid label only if it is a plain JSON object with the label keys AND its category and
+    classification are in the closed sets of the requirement_classification schema."""
+    obj = parse_label(text)
+    return (obj is not None and LABEL_KEYS <= set(obj) and isinstance(obj.get("reviewSuggested"), bool)
+            and obj.get("category") in CATEGORIES and obj.get("classification") in CLASSIFICATIONS)
+
+
+def label_audit(rows, comp_key) -> dict:
+    """Counts reported as measured: how many outputs parse, use the schema's label sets, and keep the original label."""
+    parsed = in_schema = unchanged = 0
+    for r in rows:
+        e = parse_label(r.get(comp_key))
+        if e is None:
+            continue
+        parsed += 1
+        if label_valid(r.get(comp_key)):
+            in_schema += 1
+            o = parse_label(r.get("original_completion")) or {}
+            unchanged += all(o.get(k) == e.get(k) for k in LABEL_FIELDS)
+    return {"rows": len(rows), "parsesAsPlainJsonObject": parsed, "labelsInSchema": in_schema,
+            "labelsUnchangedFromOriginal": unchanged}
 
 
 def main() -> int:
@@ -148,7 +177,8 @@ def main() -> int:
     report["download"] = {"path": str(dest.relative_to(ROOT)), "sha256": hashlib.sha256(data).hexdigest(),
                           "bytes": len(data), "rows": len(rows), "columns": sorted(rows[0].keys()) if rows else [],
                           "completionColumnChecked": comp_key,
-                          "labelValidRows": sum(label_valid(r.get(comp_key)) for r in rows) if comp_key else None}
+                          "labelValidRows": sum(label_valid(r.get(comp_key)) for r in rows) if comp_key else None,
+                          "labelAudit": label_audit(rows, comp_key) if comp_key else None}
     ok = st.status in ("succeeded", "ready") and len(rows) > 0
     report["v4"] = "passed" if ok else "failed"
     return finish("V4 PASSED" if ok else f"V4 FAILED (status {st.status})", 0 if ok else 1)

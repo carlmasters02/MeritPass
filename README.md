@@ -114,7 +114,7 @@ The full diagrams are in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): request l
 | Sponsor | Role | Status |
 |---|---|---|
 | **ai&** | All live inference: requirement analysis, assessment generation, two-pass scoring, katakana suggestions, plus machine translation of the student UI | Verified live (gate A1). In the final run-through every live call succeeded: analysis 4/4, generation 3/3, scoring 22/22 |
-| **Adaption** | Offline multilingual dataset expansion (EN → JA/VI), localization and evaluation coverage for requirement classification | Verified through credit estimates (V1–V3, gate A2). Preliminary benchmark: **no measurable difference** between no examples, team examples and team + Adaption examples, reported as measured in [docs/benchmark.md](docs/benchmark.md). Paid processing (V4) awaits budget approval |
+| **Adaption** | Offline multilingual dataset expansion (EN → JA/VI), localization and evaluation coverage for requirement classification | Verified through credit estimates (V1–V3, gate A2). Preliminary benchmark: **no measurable difference** between no examples, team examples and team + Adaption examples, reported as measured in [docs/benchmark.md](docs/benchmark.md). Paid processing (V4) completed on 30 synthetic rows; its rephrased labels did not keep the label schema (0/30), so it is recorded but not used |
 
 ## Quick start
 
@@ -215,7 +215,7 @@ Report vulnerabilities privately; see [SECURITY.md](SECURITY.md).
   - Japanese UI fluency review.
   - Native review of the machine-translated student languages.
   - The fairness equivalence suite and a held-out evaluation set.
-  - Adaption V4 processing, once its budget is approved.
+  - Using Adaption output as exemplars once it keeps the label schema (V4 output: 0/30 in schema).
   - Rehearsals.
 - **After the hackathon:**
   - Organization profile editing and team invitations.

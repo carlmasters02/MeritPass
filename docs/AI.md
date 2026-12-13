@@ -28,7 +28,7 @@ What is never AI:
 - Verification V1–V3 passed (gate A2). Credit estimates: translate 1, localize 1 and adapt 1 credit for the 30-row set.
 - The team-authored seed (20 English requirement classifications) was translated into Japanese and Vietnamese. Results were imported with a group-level split, then used for reviewed exemplars and the preliminary benchmark.
 - **Results reported as measured:** benchmark `rc-2026-12-12-a` found no measurable difference between no exemplars, team exemplars and team plus Adaption exemplars; every confidence interval includes zero ([benchmark.md](benchmark.md)). Adaption is presented for what it delivered: multilingual expansion and evaluation coverage.
-- Only synthetic data is ever sent to Adaption. No paid Adaption job runs without founder approval; the V4 processing budget is pending decision A3.
+- Only synthetic data is ever sent to Adaption. No paid Adaption job runs without founder approval; the budget is 50 credits (A3, D-20261213-3). The V4 run's output did not keep the label schema and is not used as exemplars.
 
 ## Labels (spec §19.8)
 
