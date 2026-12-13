@@ -187,7 +187,12 @@ Sign in at `http://localhost:3000/en/auth/sign-in`. All demo accounts share `DEM
 - **Sign-in limit.** Sign-in is limited to 10 attempts per 15 minutes per IP address.
 - **Slow first request.** With local Supabase on some networks, the first request after a pause can take several seconds.
 
-**Live AI.** Set `AI_PROVIDER=aiand` and `AIAND_API_KEY`. With `AI_PROVIDER=mock`, every AI step runs offline with clearly labeled simulated output.
+**Live AI.** Set `AI_PROVIDER=aiand` and `AIAND_API_KEY` in `.env`, then run `pnpm demo:up`. It:
+- checks that ai& accepts the key (this only lists models, so it costs nothing);
+- restarts the app if `.env` changed;
+- ends by **verifying from the app's own records** which provider scored the sample applications. It prints "AI: LIVE ai& … Verified" or "AI: OFFLINE MOCK".
+
+`pnpm demo:check` repeats that check. With `AI_PROVIDER=mock`, or with no key, every AI step runs offline with clearly labeled simulated output. More tips are in [LIVEDEMO.md](LIVEDEMO.md).
 
 ## Testing
 
