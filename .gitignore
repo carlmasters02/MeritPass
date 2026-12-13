@@ -29,3 +29,7 @@ meritpass-phase0-kit.zip
 # OS / editor
 .DS_Store
 .idea/
+
+# Local demo server started by pnpm demo:up
+.demo-server.pid
+.demo-server.log
