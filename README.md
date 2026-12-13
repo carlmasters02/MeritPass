@@ -152,7 +152,7 @@ Run `pnpm demo:reset` again whenever you need to:
 - apply a changed `DEMO_PASSWORD` (restart the app first);
 - recover after `pnpm db:reset`, which deletes all accounts.
 
-Sign in at `http://localhost:3000/en/auth/sign-in`. All demo accounts share `DEMO_PASSWORD`.
+Sign in at `http://localhost:3000/en/auth/sign-in`. All demo accounts share `DEMO_PASSWORD`. For a scripted walkthrough, follow [LIVEDEMO.md](LIVEDEMO.md).
 
 | Role | Email | Opens in |
 |---|---|---|
@@ -203,6 +203,7 @@ PROJECT_SPEC.md     The authoritative product and engineering specification
 
 | Document | Contents |
 |---|---|
+| [LIVEDEMO.md](LIVEDEMO.md) | Step-by-step live demo script anyone can follow |
 | [PROJECT_SPEC.md](PROJECT_SPEC.md) | Product and engineering specification (v1.1.1) |
 | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | System diagrams and data flows |
 | [docs/AI.md](docs/AI.md) | AI steps, validation, labels, sponsors |
