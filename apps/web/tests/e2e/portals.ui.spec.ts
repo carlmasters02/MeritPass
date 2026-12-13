@@ -171,7 +171,8 @@ test('employer and student portals, end to end in the browser', async ({ browser
     const confirmLevel = region.getByRole('button', { name: ja.review.confirmLevel });
     for (let left = await confirmLevel.count(); left > 0; left--) {
       await confirmLevel.first().click();
-      await region.getByRole('button', { name: ja.review.confirmThis }).click();
+      // exact: the submit label ("レベルを確定") is a substring of the toggle label ("このレベルを確定")
+      await region.getByRole('button', { name: ja.review.confirmThis, exact: true }).click();
       await expect(confirmLevel).toHaveCount(left - 1, { timeout: 30_000 }); // the refreshed data shows it confirmed
       await expect(save).toBeEnabled({ timeout: 30_000 });
     }
