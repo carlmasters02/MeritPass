@@ -89,7 +89,7 @@ export function RequirementsReview({ data }: { data: RequirementsDTO }) {
                 <li key={r.id} id={`req-${r.id}`} className="scroll-mt-6">
                   <Card className={cn('space-y-4', d.decision ? '' : 'outline-ink')}>
                     <div className="flex flex-wrap items-start justify-between gap-3">
-                      <blockquote className="flex min-w-0 flex-1 gap-2 text-md font-bold text-ink"><span aria-hidden className="grid size-6 shrink-0 place-items-center rounded-full bg-caution-tint text-xs text-caution-ink">{idx + 1}</span><span>“{r.text}”</span></blockquote>
+                      <blockquote className="flex min-w-0 flex-1 basis-72 gap-2 text-md font-bold text-ink"><span aria-hidden className="grid size-6 shrink-0 place-items-center rounded-full bg-caution-tint text-xs text-caution-ink">{idx + 1}</span><span>“{r.text}”</span></blockquote>
                       <div className="flex flex-wrap gap-1.5">
                         <Chip>{t(`cat.${r.category}` as never)}</Chip>
                         {r.flags.filter((f) => f !== 'needs_clarification').map((f) => <Chip key={f} tone="caution" icon={<Flag aria-hidden className="size-3" />}>{t(`flag.${f}` as never)}</Chip>)}
@@ -142,7 +142,7 @@ export function RequirementsReview({ data }: { data: RequirementsDTO }) {
             <ul className="divide-y divide-line rounded-card bg-paper">
               {others.map((r) => (
                 <li key={r.id} className="flex flex-wrap items-center gap-3 p-4">
-                  <p className="min-w-0 flex-1 text-sm text-ink">{r.text}</p>
+                  <p className="min-w-0 flex-1 basis-60 text-sm text-ink">{r.text}</p>
                   <Chip>{t(`cat.${r.category}` as never)}</Chip>
                   {editable ? (
                     <select aria-label={t('decisionFor', { text: r.text.slice(0, 40) })} value={dec[r.id]!.decision ?? 'keep_as_requirement'}

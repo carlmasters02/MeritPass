@@ -101,7 +101,7 @@ export function AssessmentEditor({ data }: { data: AssessmentDTO }) {
                 <li key={it.id}>
                   <Card className="space-y-3">
                     <div className="flex flex-wrap items-start justify-between gap-3">
-                      <p className="min-w-0 flex-1 font-semibold text-ink">{it.prompt}</p>
+                      <p className="min-w-0 flex-1 basis-80 font-semibold text-ink">{it.prompt}</p>
                       <div className="flex flex-wrap gap-1.5">
                         <Chip tone="primary">{it.competency}</Chip>
                         <Chip>{t(`type.${it.type}` as never)}</Chip>
