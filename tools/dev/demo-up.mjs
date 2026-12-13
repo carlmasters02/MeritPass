@@ -23,11 +23,11 @@ const say = (msg) => console.log(`\n[${++step}/9] ${msg}`);
 const fail = (msg) => { console.log(`\nSTOPPED: ${msg}`); process.exit(1); };
 const run = (cmd, args, opts = {}) => spawnSync(cmd, args, { cwd: ROOT, shell: WIN, encoding: 'utf8', ...opts });
 
-// 1. Prerequisites (see README "Before you start")
+// 1. Prerequisites (README → Quick start → Step 1)
 say('Checking what is installed (Node.js 24, Docker)…');
 const nodeMajor = Number(process.versions.node.split('.')[0]);
-if (nodeMajor !== 24) fail(`This project needs Node.js version 24, but this computer has ${process.versions.node}. Install Node.js 24 (README, "Before you start"), close and reopen Terminal, then run: pnpm install  and  pnpm demo:up`);
-if (run('docker', ['--version']).status !== 0) fail('Docker is not installed. Install Docker Desktop (README, "Before you start"), open it, then run: pnpm demo:up');
+if (nodeMajor !== 24) fail(`This project needs Node.js version 24, but this computer has ${process.versions.node}. Install Node.js 24 (README → Quick start → Step 1), close and reopen Terminal, then run: pnpm install  and  pnpm demo:up`);
+if (run('docker', ['--version']).status !== 0) fail('Docker is not installed. Install Docker Desktop (README → Quick start → Step 1), open it, then run: pnpm demo:up');
 if (run('docker', ['info']).status !== 0) fail('Docker is installed but not running. Open Docker Desktop, wait until it says it is running, then run: pnpm demo:up');
 console.log(`  Node.js ${process.versions.node} and Docker are ready.`);
 
