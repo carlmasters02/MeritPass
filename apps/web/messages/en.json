@@ -319,7 +319,8 @@
     "descriptionHint": "Paste it as it is. Keep the original wording; the analysis quotes it.",
     "requirements": "Requirements",
     "requirementsHint": "One per line, if your description lists them separately.",
-    "length": "{n} characters (at least 200)",
+    "descCount": "{n, plural, one {# character} other {# characters}} · {left, plural, =0 {minimum reached} other {# more needed (minimum {min})}}",
+    "reqsCount": "{n, plural, one {# character} other {# characters}} (optional, up to {max})",
     "jobTitle": "Job title",
     "employmentType": "Contract type",
     "type": {

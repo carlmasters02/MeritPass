@@ -16,9 +16,10 @@ export function SignInForm({ next }: { next?: string }) {
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    const form = e.currentTarget;
     setPending(true);
     setError(undefined);
-    const f = new FormData(e.currentTarget);
+    const f = new FormData(form);
     const r = await apiPost('/auth/sign-in', { email: f.get('email'), password: f.get('password') });
     if (r.ok) {
       // Keep the button in its loading state until the next page replaces this one (it can take a few seconds).
@@ -28,6 +29,9 @@ export function SignInForm({ next }: { next?: string }) {
     }
     setPending(false);
     setError(te(r.code === 'UNAUTHENTICATED' ? 'INVALID_CREDENTIALS' : (r.code as never)));
+    // Security: never leave a rejected email/password pair in the form. Clear both and return focus to the email box.
+    form.reset();
+    form.querySelector<HTMLInputElement>('#email')?.focus();
   }
 
   return (

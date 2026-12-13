@@ -352,7 +352,8 @@
     "descriptionHint": "そのまま貼り付けてください。分析は原文を引用するため、表現は変更しないでください。",
     "requirements": "応募要件",
     "requirementsHint": "求人票と別に記載している場合は、1行に1つずつ入力してください。",
-    "length": "{n}文字（200文字以上）",
+    "descCount": "{n}文字・{left, plural, =0 {最低文字数に達しました} other {あと#文字必要です（{min}文字以上）}}",
+    "reqsCount": "{n}文字（任意・最大{max}文字）",
     "jobTitle": "職種名",
     "employmentType": "雇用形態",
     "type": {
