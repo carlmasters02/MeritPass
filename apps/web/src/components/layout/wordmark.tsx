@@ -2,20 +2,16 @@ import Image from 'next/image';
 import { cn } from '@/lib/cn';
 
 /**
- * The meritPass logo lockup (founder-supplied brand, 2026-12-13): the double-framed "mP" pass and the wordmark.
- * The offset double frame is the same idea as the UI's stamp (ink outline + hard offset shadow).
- * Brand colors live in the SVG asset itself; size it by height (h-*) and the width follows.
+ * Logo lockup from the UI designer's prototype (MeritPass_updated.zip): the double-framed "mP" mark
+ * beside the name set in DM Sans. `light` = white mark and name for the dark sidebar; `dark` = black mark, ink name.
+ * The whole lockup is one image to assistive technology, named "meritPass" (brand spelling, D-20261213-4).
  */
-export function Wordmark({ className }: Readonly<{ className?: string }>) {
+export function Wordmark({ tone = 'dark', className }: Readonly<{ tone?: 'light' | 'dark'; className?: string }>) {
   return (
-    <Image
-      src="/brand/meritpass-logo.svg"
-      alt="meritPass"
-      width={1163}
-      height={396}
-      priority
-      unoptimized
-      className={cn('h-9 w-auto', className)}
-    />
+    <span role="img" aria-label="meritPass" className={cn('inline-flex items-center gap-3', className)}>
+      <Image src={tone === 'light' ? '/brand/mp-mark-white.png' : '/brand/mp-mark-black.png'} alt="" width={426} height={552}
+        priority unoptimized className="h-10 w-auto shrink-0" />
+      <span aria-hidden className={cn('text-lg font-bold tracking-[-0.03em]', tone === 'light' ? 'text-on-primary' : 'text-ink')}>meritPass</span>
+    </span>
   );
 }

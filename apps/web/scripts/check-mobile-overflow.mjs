@@ -1,7 +1,7 @@
 // Dev-only: measures horizontal overflow on every page of both portals at phone width (default 390px).
-// Needs a running app on :3100 with the demo seeded and DEMO_PASSWORD set. Usage: [W=390] node scripts/check-mobile-overflow.mjs
+// Needs a running app (default :3100) with the demo seeded and DEMO_PASSWORD set. Usage: [W=390] [BASE=http://localhost:3000] node scripts/check-mobile-overflow.mjs
 import { chromium } from '@playwright/test';
-const base = 'http://localhost:3100';
+const base = process.env.BASE ?? 'http://localhost:3100';
 const width = Number(process.env.W ?? 390);
 const browser = await chromium.launch();
 async function sweep(email, locale, seeds, pattern) {

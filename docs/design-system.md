@@ -1,75 +1,103 @@
 # Design system
 
-meritPass's visual system was derived from one reference screen and a short written brief from the design team (decision D-20261213-1). This document records what was taken from the reference, what was inferred, and the rules every screen follows.
+meritPass's visual system now follows the UI designer's prototype, `MeritPass_updated.zip` (decision D-20261213-7). It replaces the first system, which had been estimated from a single reference screenshot (D-20261213-1). This document records:
+- what was taken from the prototype;
+- where meritPass deliberately differs;
+- the rules every screen follows.
 
 ## Source and method
 
-- **Reference.** A single dashboard screenshot (an interview "conclusions" view). Values were read from the image at an estimated ×0.59 capture scale, so a 1440 px design is assumed. Every size is an estimate, rounded to the nearest token.
-- **Brief.** Purple and white, a left sidebar, a top search and workspace bar, rounded cards, purple primary buttons, soft grey sections and simple tabs. It also covers screen-level content for the employer dashboard, the new opportunity form and the requirement analysis.
-- **Verification.** The reference-equivalent screen (employer evidence review) was rebuilt first and compared element by element with the reference before any other screen was built. Every later screen uses only the kit below.
+- **Prototype.** A Figma Make export: one React/Tailwind screen file, a stylesheet, and the "mP" mark in black and in white. Because it is code, every colour, radius, shadow and size is exact rather than estimated.
+- **Content is not design.** The prototype's sample screens show scores, match percentages, an "inclusion index", shortlists, a "best match first" sort and invented figures such as "+28% reach". meritPass forbids all of these (protected requirements S-1 to S-6: no overall score, no ranking, AI never decides, no invented figures). We took the **visual language** and kept meritPass's real screens, data and words.
+- **Verification.**
+  - Each prototype screen was rendered to static HTML with the repo's own React and Tailwind; the zip's build configuration was not run.
+  - The rendered prototype was screenshotted at 1440 px and 390 px and compared with the rebuilt app.
+  - Every page of both portals was checked for overflow at 390 px.
+  - Axe ran on every screen.
 
 ## Tokens (`apps/web/src/styles/tokens.css`)
 
 | Role | Token | Value | Notes |
 |---|---|---|---|
-| Primary | `--mp-primary` | `#6462F1` | Periwinkle from the reference; primary actions and data bars. White text on it measures 4.6:1 |
-| Primary, small text | `--mp-primary-strong` | `#4F4CE0` | Links and small primary text, 6.1:1 on white |
-| Selected fill | `--mp-primary-tint` | `#CECDED` | Always paired with an ink outline, because the tint alone is 1.55:1 against white |
-| Canvas | `--mp-canvas` | `#F7F6FB` | Panels and sidebar |
-| Paper | `--mp-paper` | `#FFFFFF` | Cards and the app shell |
-| Ink | `--mp-ink` | `#1B1A2E` | Violet-black derived from the primary, for headings and stamp outlines |
-| Body | `--mp-text` | `#3A394B` | The reference's `#464647`, cooled |
-| Muted | `--mp-muted` | `#5B5A6E` | 6.2:1 on canvas. Never placed on the tint, where it measures 4.34:1 |
-| Signals | positive, caution and attention tint/ink pairs | e.g. `#DDFCDB` / `#1E6B2E` | Each signal always pairs color with an icon or words |
+| Page | `--mp-page` | `#F6F5F8` | App background |
+| Paper | `--mp-paper` | `#FFFFFF` | Cards and header |
+| Inset | `--mp-canvas` | `#F7F5FA` | Quick actions, inset rows, search field |
+| Border | `--mp-line` / `--mp-line-soft` | `#E6E2E9` / `#EEEAF1` | Card borders / row dividers |
+| Input border | `--mp-line-strong` | `#8C859A` | Prototype `#DED9E5` measures 1.4:1. Inputs need 3:1 (WCAG 1.4.11), so it was darkened |
+| Sidebar | `--mp-sidebar` | `#201B2E` | Dark aubergine. Item text `#BCB7C7` measures 8.5:1; labels `#9A93A5` measure 4.8:1 on the raised workspace card |
+| Active item | `--mp-sidebar-active` | `#7254F7` | White text on it measures 4.9:1. Also the focus ring |
+| Primary | `--mp-primary` | `#6C4DF6` | Primary actions. White text on it measures 5.2:1 |
+| Primary, small text | `--mp-primary-strong` | `#5C3FE5` | Hover state and links, 6.4:1 |
+| Selected | `--mp-primary-tint` / `--mp-primary-ring` | `#EEEAFD` / `#BCAEF3` | Fill plus outline |
+| Ink / body / muted | `--mp-ink` / `--mp-text` / `--mp-muted` | `#211E2A` / `#4C4655` / `#6E6879` | Prototype muted `#8D8695` measures 3.5:1, so `#6E6879` (5.4:1) is used |
+| Hero | `--mp-hero` | `#211A32` | Dark dashboard card, with a violet glow |
+| Signals | positive, caution, attention | tints `#E8F7EF`, `#FFF4DC`, `#FFF0EC` | Prototype inks were darkened to pass 4.5:1: `#1D6E4C`, `#855409`, `#A2412A` |
 
-**Shape.** Hierarchy comes from radius, not shadow: panels use 20 px, cards 14 px and controls 10 px.
+**Shape.**
+- **Radii:** panels 22 px, cards 14 px and controls 12 px. Badges are pills.
+
+**Elevation.**
+- **Cards and panels:** soft, low-contrast shadows (`--mp-shadow-card`) plus a hairline border.
+- **Primary buttons:** a violet glow, plus a 2 px lift on hover.
+- **Dashboard hero:** its own deeper shadow.
 
 **Type.**
-- **Latin:** Urbanist, chosen by rendering eight open fonts against the reference lettering. It is the closest match: geometric, with a single-story "a".
+- **Latin:** DM Sans, as in the prototype, at weights 400–800.
 - **Japanese:** Zen Kaku Gothic New.
-- **Vietnamese:** Be Vietnam Pro, because Urbanist lacks stacked diacritics.
-- **Other scripts:** the platform's own fonts.
-- **Weights:** body text is set at weight 500, because Urbanist 400 renders thinner than the reference.
+- **Vietnamese:** Be Vietnam Pro (stacked diacritics).
+- **Other scripts:** the platform's fonts.
+- **Scale:** 12 px (smallest), 14, 15, 16, 18, 30 (page titles) and 36 px (dashboard greeting).
+
+## Layout
+
+- **Sidebar.** Dark, 252 px wide, and sticky, containing:
+  - the white logo lockup;
+  - a workspace card (organisation initial and name);
+  - nav items (icon and label in a row; the current item is filled violet);
+  - the demo label and Sign out at the bottom.
+
+  Below 1024 px it becomes a dark top band with a scrollable nav.
+- **Header.** White at 90% opacity with a blur, sticky and 80 px tall. It holds:
+  - search;
+  - the language switch;
+  - the primary action (employers);
+  - an avatar tile with a gradient.
+- **Dashboard.** A greeting with the primary action, then:
+  - a **dark "Needs attention" hero**, showing the most urgent item and the other items listed below it;
+  - four **count tiles** (active opportunities, ready to review, pending requirement reviews, assessment drafts);
+  - an **opportunities card** with quick actions;
+  - a **recent applicants** card.
+
+  The tiles are plain counts that link to their lists. Nothing on the dashboard is a score.
+- **Tabs.** A segmented bar; the current tab is a dark pill.
+- **Public pages.** A white 80 px header with the dark lockup, on the page background.
 
 ## Logo and name
 
-- **Name:** written **meritPass**: lowercase m, capital P, one word. Repository and URL names are unchanged.
-- **Source:** the founder supplied a PNG on 2026-12-13. It was traced to vector, and the trace matches the original when rendered at 2×.
-- **Files:**
-  - `apps/web/public/brand/meritpass-logo.svg`: the lockup.
-  - `apps/web/public/brand/meritpass-mark.svg`: the mark alone.
-  - `apps/web/src/app/icon.svg`: the favicon, which turns white when the browser uses dark mode.
-- **Colors:** the brand's own colors, black for the mark and `#424242` for the word, live in the SVG and are not restyled by tokens. The word measures about 9.6:1 against the canvas.
-- **Use:** the `Wordmark` component sizes the logo by height:
-  - 48 px in the sidebar;
-  - 36 px in the mobile app bar;
-  - 40–48 px in the public header.
-- **Fit with the stamp:** the mark's offset double frame is a pass card with its edge showing. It is the same gesture as the stamp below, so the logo and the UI's one bold element read as one system.
+- **Lockup.** The designer's double-framed "mP" mark beside the name set in DM Sans bold. It uses the white mark on the sidebar and the black mark on light surfaces.
+  - Files: `apps/web/public/brand/mp-mark-white.png` and `mp-mark-black.png` (426 × 552, transparent).
+  - Component: `Wordmark` with `tone="light" | "dark"`. The lockup is one image to assistive technology, named "meritPass".
+- **Name.** Written **meritPass**, as the founder decided (D-20261213-4). The prototype writes "MeritPass"; this was kept as a question for the founder.
+- **Favicon.** The adaptive `apps/web/src/app/icon.svg` (the same mark, turning white in dark browser themes) is kept in place of the prototype's black-only PNG, which would disappear on dark tabs.
+- **Earlier assets.** The traced lockup `meritpass-logo.svg` remains in use for the README header.
 
-## The stamp
+## Patterns adapted from the prototype
 
-The one bold element is the reference's ink outline with a hard offset shadow. It maps onto the 判子 (hanko) stamp that marks approvals in Japanese workplaces, and it is reserved for:
-- primary actions, such as Analyze requirements, Approve, Publish, Submit application and Complete human review;
-- the current selection (sidebar item, tab, step, chosen decision);
-- decision cards.
-
-Nothing else casts a shadow.
-
-## Patterns adapted from the reference
-
-| Reference | meritPass | Why |
+| Prototype | meritPass | Why |
 |---|---|---|
-| Overall score and final score 4.38/5 | Evidence strip: one segment per competency, tinted by level | No overall score (§3.2) |
-| One-click Hire / Don't hire cards | Decision cards (interview, more information, decline), locked until per-competency review and attestation | FR-REV-08 and FR-REV-10 |
-| Interview video with a timeline band | Written-answer viewer with a question timeline on the primary band | No surveillance |
-| "AI Generated" chip | Provenance badge: live ai& (model), simulated, recorded or template | Labeling rules (§19.8) |
-| Hand-drawn illustration | Original line doodles (stamp, sheets) | Same spirit, no copied artwork |
-| Meta strings such as "Stage 3 · 21 Feb" | Labeled facts (`Facts`) | Clearer, and avoids a template tell |
+| "Fair hiring index 84/100" hero | "Needs attention" hero: the most urgent task, linked | No scores or indexes |
+| KPI tiles with "+18% this week" | Count tiles linking to the lists, with no trend figures | No invented figures |
+| "Opportunity health" bars (92, 78, 64) | Active opportunities list with applicant counts | No scores |
+| Candidate "match 94%", "91/100", "Shortlist" | Per-competency levels with evidence, human review, no shortlist | S-1 to S-6 |
+| "Best match first" sort, "Inclusion score" | Not built | No ranking |
+| Strikethrough "AI-suggested" rewrites with "Apply suggestions" | Flagged requirements; the employer chooses keep, preferred, assess instead or remove | The employer decides; nothing is rewritten for them |
+| 10–11 px labels | 12 px minimum | Legibility |
+| Uppercase tracked eyebrows | Not added | Each would need new EN/JA strings; can follow |
 
 ## Accessibility rules
 
-- Focus is always visible as a 2 px ink outline with a 3 px offset.
+- Focus is always visible as a 2 px violet outline with a 2 px offset (4.8:1 against white).
 - Selection and status never rely on color alone.
 - Every form field has a visible label; hints and errors are linked to the field with `aria-describedby`.
-- The timer announces five minutes and one minute remaining. Reduced motion disables the stamp press and spinners.
+- Reduced motion disables the hover lift and transitions.
 - Axe runs in the browser E2E on every screen of both portals and requires zero serious or critical violations.

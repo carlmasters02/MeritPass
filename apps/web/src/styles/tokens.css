@@ -1,57 +1,75 @@
-/* MeritPass design tokens — derived from the design team's reference screen (2026-12-13).
-   Values were read from a screenshot at an assumed ×0.59 capture scale (1440px design); see docs/design-system.md.
-   Components use these tokens only (no raw hex in components). Contrast pairs are measured in docs/design-system.md. */
+/* meritPass design tokens — from the UI designer's Figma Make prototype (MeritPass_updated.zip, 2026-12-13).
+   Values are exact (read from the prototype's code). Where a prototype colour fails WCAG AA for its use,
+   it is darkened just enough to pass; those are marked "(AA)". See docs/design-system.md.
+   Components use these tokens only (no raw hex in components). */
 :root {
   /* Surfaces */
-  --mp-paper: #ffffff;            /* cards, app shell */
-  --mp-canvas: #f7f6fb;           /* reference panels and sidebar */
-  --mp-line: #e7e6f2;             /* hairline dividers inside cards */
-  --mp-line-strong: #bcbad8;      /* input borders (reference tab border) */
+  --mp-page: #f6f5f8;             /* app background (prototype canvas) */
+  --mp-paper: #ffffff;            /* cards, header */
+  --mp-canvas: #f7f5fa;           /* inset rows, quick actions */
+  --mp-neutral-tint: #f0eef3;     /* neutral badges */
+  --mp-line: #e6e2e9;             /* card borders and dividers */
+  --mp-line-soft: #eeeaf1;        /* row dividers inside cards */
+  --mp-line-strong: #8c859a;      /* input borders (AA 3:1; prototype #ded9e5) */
+
+  /* Sidebar (dark) */
+  --mp-sidebar: #201b2e;
+  --mp-sidebar-text: #bcb7c7;     /* 8.5:1 */
+  --mp-sidebar-muted: #9a93a5;    /* labels: 5.6:1 on sidebar, 4.8:1 on the raised workspace card */
+  --mp-sidebar-active: #7254f7;   /* active item fill; white text 4.9:1 */
+  --mp-sidebar-raise: rgb(255 255 255 / 0.06);
 
   /* Ink and text */
-  --mp-ink: #1b1a2e;              /* headings, stamp outlines (violet-black, from primary) */
-  --mp-text: #3a394b;             /* body (reference #464647, cooled) */
-  --mp-muted: #5b5a6e;            /* labels and meta (reference #6d6d6d, cooled; 6.2:1 on canvas) */
+  --mp-ink: #211e2a;              /* headings and strong text */
+  --mp-text: #4c4655;             /* body, 9.1:1 */
+  --mp-muted: #6e6879;            /* labels and meta (AA; prototype #8d8695) */
 
-  /* Primary */
-  --mp-primary: #6462f1;          /* reference periwinkle: primary actions, data bars */
-  --mp-primary-strong: #4f4ce0;   /* primary as small text and links (6.1:1) */
-  --mp-primary-tint: #cecded;     /* selected nav / tab fill (always paired with an ink outline) */
-  --mp-primary-wash: #eeedfb;     /* hover fill */
-  --mp-on-primary: #ffffff;       /* 4.6:1 on primary */
+  /* Primary (violet) */
+  --mp-primary: #6c4df6;          /* primary actions; white text 5.2:1 */
+  --mp-primary-strong: #5c3fe5;   /* hover, links and small violet text, 6.4:1 */
+  --mp-primary-tint: #eeeafd;     /* selected fills, violet chips */
+  --mp-primary-ring: #bcaef3;     /* selected outlines */
+  --mp-primary-wash: #f2effe;     /* hover fill */
+  --mp-on-primary: #ffffff;
+
+  /* Hero (dark card) */
+  --mp-hero: #211a32;
+  --mp-hero-text: #bcb3c9;
+  --mp-hero-glow: rgb(125 92 255 / 0.3);
 
   /* Signals (pastel tint + readable ink; never color alone — always icon or text) */
-  --mp-positive-tint: #ddfcdb;
-  --mp-positive-ink: #1e6b2e;
-  --mp-caution-tint: #fffac0;
-  --mp-caution-ink: #7a5b00;
-  --mp-attention-tint: #fabacd;
-  --mp-attention-wash: #fde7ee;
-  --mp-attention-ink: #8e1f45;
+  --mp-positive-tint: #e8f7ef;
+  --mp-positive-ink: #1d6e4c;     /* (AA; prototype #24845c) */
+  --mp-caution-tint: #fff4dc;
+  --mp-caution-ink: #855409;      /* (AA; prototype #a66b12) */
+  --mp-attention-tint: #fde1d8;
+  --mp-attention-wash: #fff0ec;
+  --mp-attention-ink: #a2412a;    /* (AA; prototype #bd5438) */
 
-  /* Shape: hierarchy by radius (panel > card > control) */
-  --mp-radius-control: 10px;
+  /* Shape: panel (22) > card (14) > control (12); pills for badges */
+  --mp-radius-control: 12px;
   --mp-radius-card: 14px;
-  --mp-radius-panel: 20px;
+  --mp-radius-panel: 22px;
   --mp-radius-pill: 999px;
 
-  /* The stamp (判子): ink outline + hard offset shadow. Reserved for primary actions, selection and decisions. */
-  --mp-stamp-border: 1.5px solid var(--mp-ink);
-  --mp-stamp-shadow: 0 3px 0 0 var(--mp-ink);
-  --mp-stamp-shadow-pressed: 0 1px 0 0 var(--mp-ink);
+  /* Elevation: soft, low-contrast shadows (prototype) */
+  --mp-shadow-card: 0 4px 18px rgb(30 23 45 / 0.04);
+  --mp-shadow-raised: 0 12px 28px rgb(50 37 80 / 0.08);
+  --mp-shadow-primary: 0 8px 20px rgb(108 77 246 / 0.22);
+  --mp-shadow-hero: 0 18px 45px rgb(39 27 67 / 0.18);
 
-  /* Type */
-  --mp-font-latin: var(--font-urbanist), 'Urbanist', system-ui, sans-serif;
+  /* Type: DM Sans (prototype); Japanese companion unchanged */
+  --mp-font-latin: var(--font-dm-sans), 'DM Sans', system-ui, sans-serif;
   --mp-font-ja: var(--font-zen-kaku), 'Zen Kaku Gothic New', 'Hiragino Sans', 'Yu Gothic UI', 'Noto Sans JP', sans-serif;
-  --mp-text-xs: 0.8125rem;   /* 13px labels */
-  --mp-text-sm: 0.875rem;    /* 14px meta */
+  --mp-text-xs: 0.75rem;     /* 12px badges and meta (prototype uses 10–11px; 12px floor for legibility) */
+  --mp-text-sm: 0.875rem;    /* 14px body small, buttons */
   --mp-text-base: 0.9375rem; /* 15px body */
-  --mp-text-md: 1.0625rem;   /* 17px card titles */
-  --mp-text-lg: 1.25rem;     /* 20px section titles */
-  --mp-text-xl: 1.75rem;     /* 28px page titles (reference "Conclusions") */
-  --mp-text-2xl: 2.5rem;     /* 40px public page headline */
+  --mp-text-md: 1rem;        /* 16px card titles */
+  --mp-text-lg: 1.125rem;    /* 18px section titles */
+  --mp-text-xl: 1.875rem;    /* 30px page titles */
+  --mp-text-2xl: 2.25rem;    /* 36px dashboard greeting, public headline */
 
   /* Layout */
-  --mp-sidebar-width: 11rem;   /* reference ≈181px at design scale */
-  --mp-content-max: 80rem;
+  --mp-sidebar-width: 15.75rem;  /* 252px */
+  --mp-content-max: 92.5rem;     /* 1480px */
 }

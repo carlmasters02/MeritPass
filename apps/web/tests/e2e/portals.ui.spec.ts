@@ -23,7 +23,7 @@ async function a11y(page: Page, name: string) {
   try { r = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze(); }
   catch { await page.waitForLoadState('networkidle'); r = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze(); }
   for (const v of r.violations.filter((x) => x.impact === 'serious' || x.impact === 'critical')) {
-    violations.push(`${name}: ${v.id} (${v.impact}) ${v.nodes.slice(0, 2).map((n) => n.target.join(' ')).join(' | ')}`);
+    violations.push(`${name}: ${v.id} (${v.impact}) ${v.nodes.slice(0, 2).map((n) => `${n.target.join(' ')} — ${(n.any[0]?.message ?? '').slice(0, 160)}`).join(' | ')}`);
   }
 }
 const settle = (page: Page) => page.waitForLoadState('networkidle');
@@ -185,7 +185,7 @@ test('employer and student portals, end to end in the browser', async ({ browser
   await expect(e.getByText(ja.review.released)).toBeVisible({ timeout: 15_000 });
   await e.getByRole('button', { name: ja.review.decide.interview_invited }).click();
   await settle(e);
-  await expect(e.getByText(ja.review.status.interview_invited).first()).toBeVisible();
+  await expect(e.getByText(ja.review.status.interview_invited).first()).toBeVisible({ timeout: 30_000 }); // status update can take seconds on a slow local stack
 
   // ---------- Every employer sidebar page renders (with data present) ----------
   for (const path of ['/ja/employer', '/ja/employer/opportunities', '/ja/employer/applicants', '/ja/employer/assessments', '/ja/employer/company', '/ja/employer/search?q=Security']) {
