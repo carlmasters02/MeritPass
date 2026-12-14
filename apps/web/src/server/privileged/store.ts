@@ -134,3 +134,13 @@ export async function queuedEvaluationForAttempt(attemptId: string) {
   const { data } = await db.from('evaluations').select('id').eq('attempt_id', attemptId).eq('status', 'queued').maybeSingle();
   return data?.id ?? null;
 }
+
+/** D-20261214-2: interview follow-up questions are written by the server only (no client write policy). */
+export async function saveInterviewGuide(args: { evaluationId: string; orgId: string; questions: Json; operationId: string; createdBy: string }) {
+  const db = createServiceClient();
+  const { error } = await db.from('interview_guides').upsert({
+    evaluation_id: args.evaluationId, org_id: args.orgId, questions: args.questions as NonNullable<Json>,
+    operation_id: args.operationId, created_by: args.createdBy, created_at: new Date().toISOString(),
+  });
+  if (error) raise(error, 'save interview guide');
+}

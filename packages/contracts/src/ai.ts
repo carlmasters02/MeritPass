@@ -105,6 +105,19 @@ export const ResponseEvaluationOutput = z.object({
 }).strict();
 export type ResponseEvaluationOutput = z.infer<typeof ResponseEvaluationOutput>;
 
+// ===== Interview follow-up questions (D-20261214-2) =====
+// Each question is anchored to a verbatim quote from one of the candidate's answers, so the employer can check in
+// person that the candidate understands what they wrote. Suggestions only; the employer decides what to ask.
+export const InterviewGuideOutput = z.object({
+  questions: z.array(z.object({
+    itemIndex: z.number().int().min(0).max(49),
+    quote: z.string().min(3).max(200),
+    question: AiText(300),
+    lookFor: AiText(300),
+  }).strict()).min(1).max(8),
+}).strict();
+export type InterviewGuideOutput = z.infer<typeof InterviewGuideOutput>;
+
 // ===== §24 Katakana suggestion =====
 export const KatakanaSuggestionOutput = z.object({
   suggestions: z.array(z.object({

@@ -7,6 +7,8 @@ import { guardPage } from '@/server/guards';
 import { getApplicantReview } from '@/server/services/review';
 import { PageHeader } from '@/components/ui/primitives';
 import { ReviewWorkspace, type ReviewDTO } from '@/components/review/review-workspace';
+import { InterviewGuide, type GuideDTO } from '@/components/review/interview-guide';
+import { getInterviewGuide } from '@/server/services/interview-guide';
 
 type Txt = { en?: string; ja?: string };
 
@@ -17,6 +19,10 @@ export default async function ApplicantReviewPage({ params }: { params: Promise<
   const s = await requireOrgMember();
   const r = await getApplicantReview(s, id).catch((e) => { if (e instanceof ApiError) notFound(); throw e; });
   const [t, locale] = await Promise.all([getTranslations('review'), getLocale()]);
+  const ev = r.evaluation as { id: string; status: string } | null;
+  const evaluationId = ev?.id ?? null;
+  const evaluationStatus = ev?.status ?? null;
+  const guide = evaluationId ? await getInterviewGuide(s, evaluationId) : null;
   const pick = (x: Txt | null | undefined) => (x ? (locale === 'ja' ? x.ja ?? x.en : x.en ?? x.ja) ?? '' : '');
   const app = r.application as unknown as {
     id: string; status: string; submitted_at: string | null; motivation: string | null; time_accommodation_pct: number; opportunity_id: string;
@@ -93,6 +99,7 @@ export default async function ApplicantReviewPage({ params }: { params: Promise<
     <>
       <PageHeader title={t('title')} backHref={`/employer/opportunities/${app.opportunity_id}/applicants`} backLabel={t('back')} />
       <ReviewWorkspace data={dto} />
+      {evaluationId && ['completed', 'partial'].includes(evaluationStatus ?? '') && <InterviewGuide evaluationId={evaluationId} initial={guide as GuideDTO | null} />}
     </>
   );
 }

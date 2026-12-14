@@ -8,17 +8,17 @@
     "note": "Machine-translated with ai&; native review pending. Missing keys fall back to English.",
     "machineVerified": {
       "model": "deepseek-ai/deepseek-v4-pro-0813",
-      "date": "2026-12-13",
+      "date": "2026-12-14",
       "method": "back-translation + meaning check + Unicode script check; corrections re-checked",
-      "checked": 18,
+      "checked": 5,
       "unreviewed": 0,
-      "ok": 17,
-      "minor": 1,
+      "ok": 5,
+      "minor": 0,
       "major": 0,
-      "corrected": 1,
+      "corrected": 0,
       "removedToEnglish": 0,
       "minorKept": 0,
-      "scope": "namespaces: legal",
+      "scope": "namespaces: integrity",
       "history": [
         {
           "model": "deepseek-ai/deepseek-v4-pro-0813",
@@ -60,6 +60,20 @@
           "removedToEnglish": 0,
           "minorKept": 0,
           "scope": "namespaces: langMenu"
+        },
+        {
+          "model": "deepseek-ai/deepseek-v4-pro-0813",
+          "date": "2026-12-13",
+          "method": "back-translation + meaning check + Unicode script check; corrections re-checked",
+          "checked": 18,
+          "unreviewed": 0,
+          "ok": 17,
+          "minor": 1,
+          "major": 0,
+          "corrected": 1,
+          "removedToEnglish": 0,
+          "minorKept": 0,
+          "scope": "namespaces: legal"
         }
       ]
     }
@@ -458,5 +472,12 @@
       "readAi": "Бид AI-г хэрхэн ашигладаг вэ",
       "privacyHint": "Бид юу цуглуулдаг, хэн хүртэж байгаа болон таны эрхүүд."
     }
+  },
+  "integrity": {
+    "aiNotAllowed": "Энэхүү үнэлгээнд AI хэрэгслүүдийг (жишээ нь ChatGPT) ашиглахыг хориглоно. Бусад эх сурвалжуудыг дээр дурдсаны дагуу ашиглаж болно.",
+    "aiAllowed": "Энэхүү үнэлгээнд AI хэрэгслүүдийг ашиглаж болно, гэхдээ таны хариулт нь таны өөрийн ойлголтыг харуулах ёстой.",
+    "pledgeNotAllowed": "Би AI хэрэгсэл эсвэл бусдын тусламжгүйгээр, бие даан хариулна.",
+    "pledgeAllowed": "Би бие даан хариулна бөгөөд миний хариултууд нь миний өөрийн ойлголтыг тусгана.",
+    "pledgeHint": "Таны дэлгэц дээрх юу ч хянагдахгүй. Ажил олгогч танаас ярилцлагын үеэр хариултуудаа тайлбарлахыг хүсэж магадгүй."
   }
 }

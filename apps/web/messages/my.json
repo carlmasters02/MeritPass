@@ -8,17 +8,17 @@
     "note": "Machine-translated with ai&; native review pending. Missing keys fall back to English.",
     "machineVerified": {
       "model": "deepseek-ai/deepseek-v4-pro-0813",
-      "date": "2026-12-13",
+      "date": "2026-12-14",
       "method": "back-translation + meaning check + Unicode script check; corrections re-checked",
-      "checked": 18,
+      "checked": 5,
       "unreviewed": 0,
-      "ok": 18,
+      "ok": 5,
       "minor": 0,
       "major": 0,
       "corrected": 0,
       "removedToEnglish": 0,
       "minorKept": 0,
-      "scope": "namespaces: legal",
+      "scope": "namespaces: integrity",
       "history": [
         {
           "model": "deepseek-ai/deepseek-v4-pro-0813",
@@ -60,6 +60,20 @@
           "removedToEnglish": 0,
           "minorKept": 0,
           "scope": "namespaces: langMenu"
+        },
+        {
+          "model": "deepseek-ai/deepseek-v4-pro-0813",
+          "date": "2026-12-13",
+          "method": "back-translation + meaning check + Unicode script check; corrections re-checked",
+          "checked": 18,
+          "unreviewed": 0,
+          "ok": 18,
+          "minor": 0,
+          "major": 0,
+          "corrected": 0,
+          "removedToEnglish": 0,
+          "minorKept": 0,
+          "scope": "namespaces: legal"
         }
       ]
     }
@@ -458,5 +472,12 @@
       "readAi": "ကျွန်ုပ်တို့ AI ကို အသုံးပြုပုံ",
       "privacyHint": "ကျွန်ုပ်တို့ ဘာတွေကို စုဆောင်းသလဲ၊ ဘယ်သူတွေဆီ ပေးပို့သလဲနဲ့ သင့်ရဲ့ အခွင့်အရေးများ။"
     }
+  },
+  "integrity": {
+    "aiNotAllowed": "ဤစစ်ဆေးမှုတွင် AI tool များ (ဥပမာ ChatGPT) ကို အသုံးပြုခွင့်မရှိပါ။ အခြားအရင်းအမြစ်များကို အထက်တွင် ဖော်ပြထားသည့်အတိုင်း အသုံးပြုနိုင်ပါသည်။",
+    "aiAllowed": "ဤစစ်ဆေးမှုတွင် AI tool များကို အသုံးပြုနိုင်သော်လည်း သင်၏အဖြေများသည် သင်ကိုယ်တိုင် နားလည်သဘောပေါက်မှုကို ပြသရပါမည်။",
+    "pledgeNotAllowed": "ကျွန်ုပ်သည် AI tool များ သို့မဟုတ် အခြားသူများ၏ အကူအညီမပါဘဲ ကိုယ်တိုင်ဖြေဆိုပါမည်။",
+    "pledgeAllowed": "ကျွန်ုပ်သည် ကိုယ်တိုင်ဖြေဆိုမည်ဖြစ်ပြီး ကျွန်ုပ်၏အဖြေများသည် ကျွန်ုပ်ကိုယ်တိုင် နားလည်သဘောပေါက်မှုကို ထင်ဟပ်စေမည် ဖြစ်ပါသည်။",
+    "pledgeHint": "သင်၏ screen ပေါ်ရှိ မည်သည့်အရာကိုမျှ ခြေရာခံခြင်းမရှိပါ။ အလုပ်ရှင်သည် အင်တာဗျူးတွင် သင်၏အဖြေများကို ရှင်းပြရန် တောင်းဆိုနိုင်ပါသည်။"
   }
 }

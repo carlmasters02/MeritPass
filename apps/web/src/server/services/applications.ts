@@ -45,8 +45,9 @@ export async function recordConsents(s: Session, id: string, kinds: string[], po
   if (error) throw mapDbError(error);
 }
 
+/** The candidate's honesty pledge is required to start (D-20261214-2); it is recorded with the current policy version. */
 export async function startAttempt(s: Session, applicationId: string) {
-  const { data, error } = await s.db.rpc('start_attempt', { p_application: applicationId });
+  const { data, error } = await s.db.rpc('start_attempt', { p_application: applicationId, p_pledge_version: POLICY_VERSION });
   if (error) throw mapDbError(error);
   return attemptView(s, data as string);
 }

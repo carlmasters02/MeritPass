@@ -495,7 +495,13 @@
     "promptJa": "Prompt (Japanese)",
     "saveText": "Save text",
     "cancel": "Cancel",
-    "publishedTitle": "{n, plural, one {Assessment with # item} other {Assessment with # items}}"
+    "publishedTitle": "{n, plural, one {Assessment with # item} other {Assessment with # items}}",
+    "aiPolicy": {
+      "title": "AI tools during the assessment",
+      "not_allowed": "Not allowed",
+      "allowed": "Allowed",
+      "hint": "Candidates see this rule and confirm they will follow it before they start. Nothing on their screen is tracked; use the interview questions on each application to check understanding in person."
+    }
   },
   "asmList": {
     "title": "Assessments",
@@ -948,5 +954,22 @@
       "readAi": "How we use AI",
       "privacyHint": "What we collect, who receives it and your rights."
     }
+  },
+  "integrity": {
+    "aiNotAllowed": "AI tools (such as ChatGPT) are not allowed in this assessment. Other resources are as described above.",
+    "aiAllowed": "AI tools are allowed in this assessment, but your answers must show your own understanding.",
+    "pledgeNotAllowed": "I will answer on my own, without AI tools or help from other people.",
+    "pledgeAllowed": "I will answer on my own, and my answers will reflect my own understanding.",
+    "pledgeHint": "Nothing on your screen is tracked. The employer may ask you to explain your answers in an interview."
+  },
+  "interviewGuide": {
+    "title": "Interview follow-up questions",
+    "intro": "The assessment is not supervised. These questions ask the candidate to explain, in person, what they wrote, so you can check their understanding. They are suggestions: you decide what to ask, and the candidate never sees this list.",
+    "answer": "Answer {n}",
+    "lookFor": "Listen for:",
+    "draft": "Draft questions",
+    "redraft": "Draft again",
+    "drafting": "Drafting…",
+    "note": "Drafted by AI from the candidate's own words."
   }
 }

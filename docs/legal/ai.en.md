@@ -2,7 +2,7 @@
 
 # How we use AI
 
-Version 2026-12, updated 14 December 2026
+Version 2026-12.1, updated 14 December 2026
 
 > **Draft for the prototype.** meritPass is a prototype built for NextGen Hackacase 2026 and is not yet offered to the public. The demo uses fictional people and companies only. These documents are drafts written by the team; a qualified professional in Japan will review them before launch.
 
@@ -23,6 +23,7 @@ Where meritPass uses AI, what it never does and the checks around it.
 | Drafting the assessment | Drafts practical tasks and rubrics for the job | The employer reviews and edits everything before publishing |
 | Scoring suggestions | Suggests a level for each competency, quoting the candidate's own words as evidence | The employer reviews each competency, resolves every flag one by one and confirms the review |
 | Name suggestions | Suggests katakana forms of a name | The student approves or ignores them; the legal name never changes |
+| Interview questions | Suggests follow-up questions that quote the candidate's own answers, so the employer can check understanding in person | The employer decides what to ask; the candidate never sees the list |
 
 Some checks are fixed rules, not AI. JLPT score gates, "native speaker" wording and fair-recruitment topics are always flagged by code.
 

@@ -45,7 +45,7 @@ export async function getStudentApplication(studentId: string, applicationId: st
   const db = createServiceClient();
   const [{ data: opp }, { data: v }, { data: att }, { data: consents }] = await Promise.all([
     db.from('opportunities').select('title, employment_type, location_text, work_style, organizations(name, name_ja)').eq('id', app.opportunity_id).single(),
-    db.from('assessment_versions').select('time_limit_minutes, instructions, permitted_resources, language_accommodations').eq('id', app.assessment_version_id).single(),
+    db.from('assessment_versions').select('time_limit_minutes, instructions, permitted_resources, language_accommodations, ai_tools_policy').eq('id', app.assessment_version_id).single(),
     db.from('assessment_attempts').select('id, status, started_at, deadline_at, submitted_at').eq('application_id', app.id).maybeSingle(),
     db.from('consent_records').select('kind, policy_version, granted_at').eq('user_id', studentId).is('withdrawn_at', null).eq('context->>application_id', app.id),
   ]);
@@ -54,7 +54,7 @@ export async function getStudentApplication(studentId: string, applicationId: st
     id: app.id, status: app.status, motivation: app.motivation, submittedAt: app.submitted_at, updatedAt: app.updated_at,
     timeAccommodationPct: app.time_accommodation_pct,
     opportunity: { title: opp?.title ?? '', employmentType: opp?.employment_type, locationText: opp?.location_text, workStyle: opp?.work_style, org: { name: org.name, nameJa: org.name_ja } },
-    assessment: v ? { timeLimitMinutes: v.time_limit_minutes, instructions: v.instructions, permittedResources: v.permitted_resources, languageAccommodations: v.language_accommodations } : null,
+    assessment: v ? { timeLimitMinutes: v.time_limit_minutes, instructions: v.instructions, permittedResources: v.permitted_resources, languageAccommodations: v.language_accommodations, aiToolsPolicy: v.ai_tools_policy as 'allowed' | 'not_allowed' } : null,
     attempt: att ?? null,
     consents: (consents ?? []).map((c) => c.kind),
   };
@@ -92,13 +92,14 @@ export async function getAttemptView(studentId: string, attemptId: string) {
     db.from('assessment_sections').select('id, ord, title, stimulus, stimulus_kind').eq('version_id', att.version_id).order('ord'),
     db.from('assessment_items').select('id, section_id, ord, competency_id, type, prompt, options, response_language_policy, max_chars, competencies(name)').eq('version_id', att.version_id).order('ord'),
     db.from('item_responses').select('item_id, revision, selected_option_ids, text_value, updated_at').eq('attempt_id', att.id),
-    db.from('assessment_versions').select('time_limit_minutes, instructions, permitted_resources, language_accommodations').eq('id', att.version_id).single(),
+    db.from('assessment_versions').select('time_limit_minutes, instructions, permitted_resources, language_accommodations, ai_tools_policy').eq('id', att.version_id).single(),
   ]);
   const remainingSeconds = status === 'in_progress' ? Math.max(0, Math.floor((new Date(att.deadline_at).getTime() - Date.now()) / 1000)) : 0;
   return {
     attemptId: att.id, applicationId: att.application_id, status, remainingSeconds, deadlineAt: att.deadline_at,
     instructions: version?.instructions ?? null, permittedResources: version?.permitted_resources ?? null,
     languageAccommodations: version?.language_accommodations ?? null, timeLimitMinutes: version?.time_limit_minutes ?? null,
+    aiToolsPolicy: (version?.ai_tools_policy ?? 'not_allowed') as 'allowed' | 'not_allowed',
     sections: (sections ?? []).map((sec) => {
       const its = (items ?? []).filter((i) => i.section_id === sec.id);
       const allJa = its.length > 0 && its.every((i) => i.response_language_policy === 'required:ja');

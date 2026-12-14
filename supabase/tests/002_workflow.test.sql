@@ -4,7 +4,7 @@ create extension if not exists pgtap with schema extensions;
 -- Isolation: start from empty app tables inside this transaction (rolled back at the end, so local data survives).
 truncate table public.profiles, public.organizations, public.ai_operations, public.audit_events, public.consent_records,
   public.rate_limit_buckets, public.product_events cascade;
-select plan(53);
+select plan(59);
 
 create or replace function pg_temp.mkuser(p_id uuid, p_type text) returns void language sql as $$
   insert into auth.users (id, instance_id, aud, role, email, encrypted_password, email_confirmed_at,
@@ -98,8 +98,12 @@ select pg_temp.act_as('a0000000-0000-0000-0000-00000000000a');
 select is((select created from start_application('hash-of-code')), true, 'application created');
 select is((select created from start_application('hash-of-code')), false, 'start_application is idempotent');
 select throws_ok($$ select start_application('wrong') $$, 'P0002', null, 'invalid code → NOT_FOUND');
-select lives_ok($$ select start_attempt((select id from applications limit 1)) $$, 'attempt started');
-select throws_ok($$ select start_attempt((select id from applications limit 1)) $$, '23505', null, 'second attempt rejected');
+-- D-20261214-2: an attempt starts only with the honesty pledge; the pledge-less function is not callable by clients.
+select throws_ok($$ select start_attempt((select id from applications limit 1)) $$, '42501', null, 'clients cannot start without the pledge');
+select throws_ok($$ select start_attempt((select id from applications limit 1), null) $$, '22023', null, 'pledge version required');
+select lives_ok($$ select start_attempt((select id from applications limit 1), '2026-12.1') $$, 'attempt started with pledge');
+select is((select pledge_version from assessment_attempts limit 1), '2026-12.1', 'pledge version recorded on the attempt');
+select throws_ok($$ select start_attempt((select id from applications limit 1), '2026-12.1') $$, '23505', null, 'second attempt rejected');
 select is((select count(*)::int from assessment_items), 0, 'student cannot read items directly');
 select pg_temp.as_server();
 create temp table ids as
@@ -128,7 +132,7 @@ select is((select count(*)::int from evaluations), 0, 'student cannot see queued
 
 -- ---------- student B: no access ----------
 select pg_temp.act_as('b0000000-0000-0000-0000-00000000000b');
-select throws_ok($$ select start_attempt((select id from applications where true limit 1)) $$, 'P0002', null,
+select throws_ok($$ select start_attempt((select id from applications where true limit 1), '2026-12.1') $$, 'P0002', null,
                  'student B cannot act on A''s application (none visible)');
 
 -- ---------- server: evaluation ----------
@@ -175,6 +179,17 @@ select pg_temp.act_as('a0000000-0000-0000-0000-00000000000a');
 select is((select count(*)::int from competency_results), 2, 'FR-RES-01: results released after human review');
 select pg_temp.act_as('b0000000-0000-0000-0000-00000000000b');
 select is((select count(*)::int from competency_results), 0, 'other students still see nothing');
+
+-- ---------- interview follow-up questions: employer only (D-20261214-2) ----------
+select pg_temp.as_server();
+insert into interview_guides(evaluation_id, org_id, questions)
+  select id, org_id, '[{"itemIndex":0,"quote":"総当たり攻撃"}]'::jsonb from evaluations limit 1;
+select pg_temp.act_as('e0000000-0000-0000-0000-0000000000e1');
+select is((select count(*)::int from interview_guides), 1, 'employer reads its interview questions');
+select throws_ok($$ insert into interview_guides(evaluation_id, org_id, questions) select id, org_id, '[]' from evaluations limit 1 $$,
+                 '42501', null, 'employer cannot write interview questions directly');
+select pg_temp.act_as('a0000000-0000-0000-0000-00000000000a');
+select is((select count(*)::int from interview_guides), 0, 'candidate never sees interview questions, even after release');
 
 select * from finish();
 rollback;

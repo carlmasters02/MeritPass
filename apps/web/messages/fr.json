@@ -8,17 +8,17 @@
     "note": "Machine-translated with ai&; native review pending. Missing keys fall back to English.",
     "machineVerified": {
       "model": "deepseek-ai/deepseek-v4-pro-0813",
-      "date": "2026-12-13",
+      "date": "2026-12-14",
       "method": "back-translation + meaning check + Unicode script check; corrections re-checked",
-      "checked": 18,
+      "checked": 5,
       "unreviewed": 0,
-      "ok": 18,
+      "ok": 5,
       "minor": 0,
       "major": 0,
       "corrected": 0,
       "removedToEnglish": 0,
       "minorKept": 0,
-      "scope": "namespaces: legal",
+      "scope": "namespaces: integrity",
       "history": [
         {
           "model": "deepseek-ai/deepseek-v4-pro-0813",
@@ -60,6 +60,20 @@
           "removedToEnglish": 0,
           "minorKept": 0,
           "scope": "namespaces: langMenu"
+        },
+        {
+          "model": "deepseek-ai/deepseek-v4-pro-0813",
+          "date": "2026-12-13",
+          "method": "back-translation + meaning check + Unicode script check; corrections re-checked",
+          "checked": 18,
+          "unreviewed": 0,
+          "ok": 18,
+          "minor": 0,
+          "major": 0,
+          "corrected": 0,
+          "removedToEnglish": 0,
+          "minorKept": 0,
+          "scope": "namespaces: legal"
         }
       ]
     }
@@ -458,5 +472,12 @@
       "readAi": "Comment nous utilisons l'IA",
       "privacyHint": "Ce que nous collectons, qui le reçoit et vos droits."
     }
+  },
+  "integrity": {
+    "aiNotAllowed": "Les outils d'IA (tels que ChatGPT) ne sont pas autorisés pour cette évaluation. Les autres ressources sont celles décrites ci-dessus.",
+    "aiAllowed": "Les outils d'IA sont autorisés pour cette évaluation, mais vos réponses doivent démontrer votre propre compréhension.",
+    "pledgeNotAllowed": "Je répondrai par moi-même, sans outils d'IA ni aide d'autres personnes.",
+    "pledgeAllowed": "Je répondrai par moi-même, et mes réponses refléteront ma propre compréhension.",
+    "pledgeHint": "Rien sur votre écran n'est suivi. L'employeur pourra vous demander d'expliquer vos réponses lors d'un entretien."
   }
 }

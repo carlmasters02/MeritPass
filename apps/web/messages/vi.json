@@ -8,17 +8,17 @@
     "note": "Machine-translated with ai&; native review pending. Missing keys fall back to English.",
     "machineVerified": {
       "model": "deepseek-ai/deepseek-v4-pro-0813",
-      "date": "2026-12-13",
+      "date": "2026-12-14",
       "method": "back-translation + meaning check + Unicode script check; corrections re-checked",
-      "checked": 18,
+      "checked": 5,
       "unreviewed": 0,
-      "ok": 18,
+      "ok": 5,
       "minor": 0,
       "major": 0,
       "corrected": 0,
       "removedToEnglish": 0,
       "minorKept": 0,
-      "scope": "namespaces: legal",
+      "scope": "namespaces: integrity",
       "history": [
         {
           "model": "deepseek-ai/deepseek-v4-pro-0813",
@@ -60,6 +60,20 @@
           "removedToEnglish": 0,
           "minorKept": 0,
           "scope": "namespaces: langMenu"
+        },
+        {
+          "model": "deepseek-ai/deepseek-v4-pro-0813",
+          "date": "2026-12-13",
+          "method": "back-translation + meaning check + Unicode script check; corrections re-checked",
+          "checked": 18,
+          "unreviewed": 0,
+          "ok": 18,
+          "minor": 0,
+          "major": 0,
+          "corrected": 0,
+          "removedToEnglish": 0,
+          "minorKept": 0,
+          "scope": "namespaces: legal"
         }
       ]
     }
@@ -458,5 +472,12 @@
       "readAi": "Cách chúng tôi sử dụng AI",
       "privacyHint": "Những gì chúng tôi thu thập, ai nhận được thông tin và quyền lợi của bạn."
     }
+  },
+  "integrity": {
+    "aiNotAllowed": "Các công cụ AI (như ChatGPT) không được phép sử dụng trong bài đánh giá này. Các tài liệu khác được sử dụng theo mô tả ở trên.",
+    "aiAllowed": "Các công cụ AI được phép sử dụng trong bài đánh giá này, nhưng câu trả lời của bạn phải thể hiện được sự hiểu biết của chính bạn.",
+    "pledgeNotAllowed": "Tôi sẽ tự trả lời, không sử dụng các công cụ AI hoặc sự trợ giúp từ người khác.",
+    "pledgeAllowed": "Tôi sẽ tự trả lời và các câu trả lời sẽ phản ánh sự hiểu biết của chính tôi.",
+    "pledgeHint": "Không có gì trên màn hình của bạn bị theo dõi. Nhà tuyển dụng có thể yêu cầu bạn giải thích các câu trả lời của mình trong buổi phỏng vấn."
   }
 }

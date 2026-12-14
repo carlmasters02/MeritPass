@@ -8,17 +8,17 @@
     "note": "Machine-translated with ai&; native review pending. Missing keys fall back to English.",
     "machineVerified": {
       "model": "deepseek-ai/deepseek-v4-pro-0813",
-      "date": "2026-12-13",
+      "date": "2026-12-14",
       "method": "back-translation + meaning check + Unicode script check; corrections re-checked",
-      "checked": 18,
+      "checked": 5,
       "unreviewed": 0,
-      "ok": 18,
+      "ok": 5,
       "minor": 0,
       "major": 0,
       "corrected": 0,
       "removedToEnglish": 0,
       "minorKept": 0,
-      "scope": "namespaces: legal",
+      "scope": "namespaces: integrity",
       "history": [
         {
           "model": "deepseek-ai/deepseek-v4-pro-0813",
@@ -60,6 +60,20 @@
           "removedToEnglish": 0,
           "minorKept": 0,
           "scope": "namespaces: langMenu"
+        },
+        {
+          "model": "deepseek-ai/deepseek-v4-pro-0813",
+          "date": "2026-12-13",
+          "method": "back-translation + meaning check + Unicode script check; corrections re-checked",
+          "checked": 18,
+          "unreviewed": 0,
+          "ok": 18,
+          "minor": 0,
+          "major": 0,
+          "corrected": 0,
+          "removedToEnglish": 0,
+          "minorKept": 0,
+          "scope": "namespaces: legal"
         }
       ]
     }
@@ -456,5 +470,12 @@
       "readAi": "วิธีที่เราใช้ AI",
       "privacyHint": "สิ่งที่เราเก็บรวบรวม ใครเป็นผู้รับข้อมูล และสิทธิ์ของคุณ"
     }
+  },
+  "integrity": {
+    "aiNotAllowed": "ไม่อนุญาตให้ใช้เครื่องมือ AI (เช่น ChatGPT) ในการประเมินนี้ ส่วนทรัพยากรอื่นๆ ให้เป็นไปตามที่ระบุไว้ด้านบน",
+    "aiAllowed": "อนุญาตให้ใช้เครื่องมือ AI ในการประเมินนี้ได้ แต่คำตอบของคุณต้องแสดงถึงความเข้าใจของคุณเอง",
+    "pledgeNotAllowed": "ฉันจะตอบคำถามด้วยตนเอง โดยไม่ใช้เครื่องมือ AI หรือความช่วยเหลือจากบุคคลอื่น",
+    "pledgeAllowed": "ฉันจะตอบคำถามด้วยตนเอง และคำตอบของฉันจะสะท้อนถึงความเข้าใจของฉันเอง",
+    "pledgeHint": "ไม่มีการติดตามสิ่งที่อยู่บนหน้าจอของคุณ แต่นายจ้างอาจขอให้คุณอธิบายคำตอบของคุณในระหว่างการสัมภาษณ์"
   }
 }

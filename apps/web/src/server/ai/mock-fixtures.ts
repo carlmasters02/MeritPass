@@ -109,6 +109,21 @@ registerMockFixture('response_evaluation', (req) => {
   };
 });
 
+// Interview follow-up questions: one per answer, anchored on the answer's first sentence (verbatim).
+registerMockFixture('interview_guide', (req) => {
+  const answers = [...req.user.matchAll(/Answer (\d+) — competency: ([^\n]*)\n[\s\S]*?<(untrusted_answer_[0-9a-f]+)>\n([\s\S]*?)\n<\/\3>/g)];
+  return {
+    questions: answers.slice(0, 8).map((m) => {
+      const quote = (m[4]!.trim().split(/(?<=[.。!?！？\n])/)[0] ?? '').trim().slice(0, 120) || m[4]!.trim().slice(0, 120);
+      return {
+        itemIndex: Number(m[1]), quote,
+        question: L(`You wrote: "${quote.slice(0, 80)}". Can you walk me through how you would do that in practice?`, `「${quote.slice(0, 80)}」と書かれていました。実際にはどのように進めるか、順を追って説明していただけますか。`),
+        lookFor: L(`Explains the reasoning in their own words, consistent with the written answer (${m[2]}).`, `記述した回答と一貫した内容を、自分の言葉で説明できているか（${m[2]}）。`),
+      };
+    }),
+  };
+});
+
 registerMockFixture('katakana_suggestion', (req) => {
   const tokens = JSON.parse(untrusted(req, 'name_tokens') || '[]') as string[];
   const kana = tokens

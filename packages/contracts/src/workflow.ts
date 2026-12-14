@@ -34,7 +34,11 @@ export const UpdateVersionInput = z.object({
   instructions: LocalizedText.optional(),
   permittedResources: LocalizedText.optional(),
   languageAccommodations: LocalizedText.optional(),
+  aiToolsPolicy: z.enum(['allowed', 'not_allowed']).optional(),
 }).strict();
+
+/** D-20261214-2: starting an assessment requires the candidate's honesty pledge. */
+export const StartAttemptInput = z.object({ pledge: z.literal(true) }).strict();
 
 const LText = (max: number) =>
   z.object({ en: SafeText(max).optional(), ja: SafeText(max).optional() }).strict()

@@ -8,17 +8,17 @@
     "note": "Machine-translated with ai&; native review pending. Missing keys fall back to English.",
     "machineVerified": {
       "model": "deepseek-ai/deepseek-v4-pro-0813",
-      "date": "2026-12-13",
+      "date": "2026-12-14",
       "method": "back-translation + meaning check + Unicode script check; corrections re-checked",
-      "checked": 18,
+      "checked": 5,
       "unreviewed": 0,
-      "ok": 18,
+      "ok": 5,
       "minor": 0,
       "major": 0,
       "corrected": 0,
       "removedToEnglish": 0,
       "minorKept": 0,
-      "scope": "namespaces: legal",
+      "scope": "namespaces: integrity",
       "history": [
         {
           "model": "deepseek-ai/deepseek-v4-pro-0813",
@@ -60,6 +60,20 @@
           "removedToEnglish": 0,
           "minorKept": 0,
           "scope": "namespaces: langMenu"
+        },
+        {
+          "model": "deepseek-ai/deepseek-v4-pro-0813",
+          "date": "2026-12-13",
+          "method": "back-translation + meaning check + Unicode script check; corrections re-checked",
+          "checked": 18,
+          "unreviewed": 0,
+          "ok": 18,
+          "minor": 0,
+          "major": 0,
+          "corrected": 0,
+          "removedToEnglish": 0,
+          "minorKept": 0,
+          "scope": "namespaces: legal"
         }
       ]
     }
@@ -458,5 +472,12 @@
       "readAi": "我们如何使用 AI",
       "privacyHint": "我们收集的信息、接收方以及您的权利。"
     }
+  },
+  "integrity": {
+    "aiNotAllowed": "本次测评不允许使用 AI 工具（如 ChatGPT）。其他资源请参考上述说明。",
+    "aiAllowed": "本次测评允许使用 AI 工具，但你的回答必须体现你自己的理解。",
+    "pledgeNotAllowed": "我将独立完成回答，不使用 AI 工具，也不寻求他人的帮助。",
+    "pledgeAllowed": "我将独立完成回答，且我的答案将反映我自己的理解。",
+    "pledgeHint": "系统不会追踪你屏幕上的任何操作。雇主可能会在面试中要求你解释你的答案。"
   }
 }

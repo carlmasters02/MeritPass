@@ -8,17 +8,17 @@
     "note": "Machine-translated with ai&; native review pending. Missing keys fall back to English.",
     "machineVerified": {
       "model": "deepseek-ai/deepseek-v4-pro-0813",
-      "date": "2026-12-13",
+      "date": "2026-12-14",
       "method": "back-translation + meaning check + Unicode script check; corrections re-checked",
-      "checked": 18,
+      "checked": 5,
       "unreviewed": 0,
-      "ok": 18,
+      "ok": 5,
       "minor": 0,
       "major": 0,
       "corrected": 0,
       "removedToEnglish": 0,
       "minorKept": 0,
-      "scope": "namespaces: legal",
+      "scope": "namespaces: integrity",
       "history": [
         {
           "model": "deepseek-ai/deepseek-v4-pro-0813",
@@ -60,6 +60,20 @@
           "removedToEnglish": 0,
           "minorKept": 0,
           "scope": "namespaces: langMenu"
+        },
+        {
+          "model": "deepseek-ai/deepseek-v4-pro-0813",
+          "date": "2026-12-13",
+          "method": "back-translation + meaning check + Unicode script check; corrections re-checked",
+          "checked": 18,
+          "unreviewed": 0,
+          "ok": 18,
+          "minor": 0,
+          "major": 0,
+          "corrected": 0,
+          "removedToEnglish": 0,
+          "minorKept": 0,
+          "scope": "namespaces: legal"
         }
       ]
     }
@@ -458,5 +472,12 @@
       "readAi": "Como usamos IA",
       "privacyHint": "O que coletamos, quem recebe as informações e seus direitos."
     }
+  },
+  "integrity": {
+    "aiNotAllowed": "Ferramentas de IA (como o ChatGPT) não são permitidas nesta avaliação. Outros recursos são os descritos acima.",
+    "aiAllowed": "Ferramentas de IA são permitidas nesta avaliação, mas suas respostas devem demonstrar seu próprio entendimento.",
+    "pledgeNotAllowed": "Responderei por conta própria, sem ferramentas de IA ou ajuda de outras pessoas.",
+    "pledgeAllowed": "Responderei por conta própria, e minhas respostas refletirão meu próprio entendimento.",
+    "pledgeHint": "Nada na sua tela está sendo monitorado. O empregador poderá pedir que você explique suas respostas em uma entrevista."
   }
 }

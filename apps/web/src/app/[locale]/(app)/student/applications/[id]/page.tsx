@@ -32,6 +32,7 @@ export default async function ApplicationPage({ params }: { params: Promise<{ id
         assessment: app.assessment ? {
           minutes: app.assessment.timeLimitMinutes, accommodationPct: app.timeAccommodationPct,
           instructions: pick(app.assessment.instructions as Txt), resources: pick(app.assessment.permittedResources as Txt), language: pick(app.assessment.languageAccommodations as Txt),
+          aiToolsPolicy: app.assessment.aiToolsPolicy,
         } : null,
         released: !!released,
       }} />

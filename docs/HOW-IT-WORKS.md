@@ -63,6 +63,11 @@ Employer pastes job description → AI checks requirements against duties → co
 - **Quote check:** every quote the AI cites must be a word-for-word substring of the candidate's answer, or it is flagged as unverified. Checks for prompt-injection attempts and for answers in a different language than required also raise flags.
 - Code then aggregates the results into **a level and a confidence for each competency**. There is never an overall score or a ranking.
 
+**Integrity without surveillance.** The assessment is not proctored: no camera, no screen lock, no tab or copy-and-paste tracking, so assistive technology keeps working.
+- The employer sets whether AI tools are allowed.
+- The candidate pledges to follow that rule before starting.
+- After scoring, the employer can draft **interview follow-up questions** that quote the candidate's own answers, to check understanding in person. The candidate never sees them.
+
 ## 11. The employer reviews the evidence and decides (the second human gate)
 - The employer opens each competency and sees the level, the candidate's own words as quotes, and both AI scores.
 - **Every flagged score must be confirmed or adjusted individually.** There is no bulk "accept all", and adjustments require a written reason.

@@ -8,17 +8,17 @@
     "note": "Machine-translated with ai&; native review pending. Missing keys fall back to English.",
     "machineVerified": {
       "model": "deepseek-ai/deepseek-v4-pro-0813",
-      "date": "2026-12-13",
+      "date": "2026-12-14",
       "method": "back-translation + meaning check + Unicode script check; corrections re-checked",
-      "checked": 18,
+      "checked": 5,
       "unreviewed": 0,
-      "ok": 18,
+      "ok": 5,
       "minor": 0,
       "major": 0,
       "corrected": 0,
       "removedToEnglish": 0,
       "minorKept": 0,
-      "scope": "namespaces: legal",
+      "scope": "namespaces: integrity",
       "history": [
         {
           "model": "deepseek-ai/deepseek-v4-pro-0813",
@@ -60,6 +60,20 @@
           "removedToEnglish": 0,
           "minorKept": 0,
           "scope": "namespaces: langMenu"
+        },
+        {
+          "model": "deepseek-ai/deepseek-v4-pro-0813",
+          "date": "2026-12-13",
+          "method": "back-translation + meaning check + Unicode script check; corrections re-checked",
+          "checked": 18,
+          "unreviewed": 0,
+          "ok": 18,
+          "minor": 0,
+          "major": 0,
+          "corrected": 0,
+          "removedToEnglish": 0,
+          "minorKept": 0,
+          "scope": "namespaces: legal"
         }
       ]
     }
@@ -458,5 +472,12 @@
       "readAi": "Cara kami menggunakan AI",
       "privacyHint": "Apa yang kami kumpulkan, siapa yang menerimanya, dan hak-hak Anda."
     }
+  },
+  "integrity": {
+    "aiNotAllowed": "Alat AI (seperti ChatGPT) tidak diperbolehkan dalam asesmen ini. Sumber daya lainnya adalah seperti yang dijelaskan di atas.",
+    "aiAllowed": "Alat AI diperbolehkan dalam asesmen ini, tetapi jawaban Anda harus menunjukkan pemahaman Anda sendiri.",
+    "pledgeNotAllowed": "Saya akan menjawab sendiri, tanpa alat AI atau bantuan dari orang lain.",
+    "pledgeAllowed": "Saya akan menjawab sendiri, dan jawaban saya akan mencerminkan pemahaman saya sendiri.",
+    "pledgeHint": "Tidak ada apa pun di layar Anda yang dilacak. Pemberi kerja mungkin meminta Anda untuk menjelaskan jawaban Anda dalam wawancara."
   }
 }

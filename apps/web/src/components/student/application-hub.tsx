@@ -1,7 +1,7 @@
 'use client';
 import { useState } from 'react';
 import { useTranslations } from 'next-intl';
-import { ArrowRight, Check, CircleCheck, Clock, IdCard, Lock, ShieldCheck, Timer } from 'lucide-react';
+import { ArrowRight, Bot, Check, CircleCheck, Clock, IdCard, Lock, ShieldCheck, Timer } from 'lucide-react';
 import { Link, useRouter } from '@/i18n/navigation';
 import { LEGAL_VERSION } from '@/content/legal/meta';
 import { apiPost } from '@/lib/api';
@@ -14,7 +14,7 @@ export interface HubDTO {
   id: string; status: string; motivation: string; consents: string[]; submittedAt: string | null;
   identity: { legalName: string; preferredName: string | null } | null;
   attempt: { id: string; status: string } | null;
-  assessment: { minutes: number; accommodationPct: number; instructions: string; resources: string; language: string } | null;
+  assessment: { minutes: number; accommodationPct: number; instructions: string; resources: string; language: string; aiToolsPolicy: 'allowed' | 'not_allowed' } | null;
   released: boolean;
 }
 const CONSENTS = ['terms', 'privacy', 'share_with_employer', 'ai_assisted_evaluation'] as const;
@@ -39,6 +39,8 @@ export function ApplicationHub({ data }: { data: HubDTO }) {
   const t = useTranslations('student');
   const te = useTranslations('errors');
   const tl = useTranslations('legal');
+  const ti = useTranslations('integrity');
+  const [pledged, setPledged] = useState(false);
   const router = useRouter();
   const [motivation, setMotivation] = useState(data.motivation);
   const [saved, setSaved] = useState(false);
@@ -108,12 +110,18 @@ export function ApplicationHub({ data }: { data: HubDTO }) {
                 <p className="flex items-center gap-2 text-sm font-semibold text-ink"><Timer aria-hidden className="size-4" />{t('hub.minutes', { n: data.assessment.minutes })}{data.assessment.accommodationPct > 0 && ` ${t('hub.extra', { pct: data.assessment.accommodationPct })}`}</p>
                 <p className="max-w-[65ch] text-sm text-text">{data.assessment.instructions}</p>
                 <ul className="space-y-1 text-sm text-text"><li>{data.assessment.resources}</li><li>{data.assessment.language}</li></ul>
+                {/* D-20261214-2: the employer's AI rule and the candidate's pledge. Nothing on screen is tracked. */}
+                <p className="flex items-start gap-2 text-sm font-semibold text-ink"><Bot aria-hidden className="mt-0.5 size-4 shrink-0" />{ti(data.assessment.aiToolsPolicy === 'allowed' ? 'aiAllowed' : 'aiNotAllowed')}</p>
+                {!data.attempt && (
+                  <CheckBox id="pledge" checked={pledged} disabled={!data.identity || pending} onChange={(e) => setPledged(e.target.checked)}
+                    label={ti(data.assessment.aiToolsPolicy === 'allowed' ? 'pledgeAllowed' : 'pledgeNotAllowed')} hint={ti('pledgeHint')} />
+                )}
                 {attemptDone ? <p className="flex items-center gap-2 text-sm font-semibold text-positive-ink"><CircleCheck aria-hidden className="size-4" />{t('hub.assessmentDone')}</p>
                   : data.attempt ? <LinkButton href={`/student/attempts/${data.attempt.id}`} variant="primary">{t('hub.continueAssessment')}<ArrowRight aria-hidden className="size-4" /></LinkButton>
                   : (
-                    <Button variant="primary" disabled={!data.identity || pending} onClick={async () => {
+                    <Button variant="primary" disabled={!data.identity || !pledged || pending} onClick={async () => {
                       setPending(true); setError(null);
-                      const r = await apiPost<{ attemptId: string }>(`/applications/${data.id}/attempts`, {});
+                      const r = await apiPost<{ attemptId: string }>(`/applications/${data.id}/attempts`, { pledge: true });
                       if (!r.ok) { setPending(false); setError(te(r.code as never)); return; }
                       router.push(`/student/attempts/${r.data.attemptId}`);
                     }}>{t('hub.start')}<ArrowRight aria-hidden className="size-4" /></Button>

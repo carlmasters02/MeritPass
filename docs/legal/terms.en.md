@@ -2,7 +2,7 @@
 
 # Terms of Use
 
-Version 2026-12, updated 14 December 2026
+Version 2026-12.1, updated 14 December 2026
 
 > **Draft for the prototype.** meritPass is a prototype built for NextGen Hackacase 2026 and is not yet offered to the public. The demo uses fictional people and companies only. These documents are drafts written by the team; a qualified professional in Japan will review them before launch.
 
@@ -31,6 +31,7 @@ meritPass does not promise that anyone will be interviewed, hired or offered a j
 - You apply only to the opportunity whose link you opened, and your application goes only to that employer.
 - Your legal name is kept exactly as you write it. Other forms of your name are used only if you approve them.
 - Your answers must be your own work unless the assessment says otherwise. Do not share an assessment's questions or ask someone else to answer for you.
+- Before an assessment starts, you confirm a short honesty pledge that follows the employer's rule on AI tools. Nothing on your screen is tracked; the employer may ask you to explain your answers in an interview.
 - You see your results only after a person at the employer has reviewed them, and you can ask for a second human look.
 - The employer decides the outcome of your application. Questions about the outcome, work permission or working conditions go to the employer.
 
@@ -42,6 +43,7 @@ When you use meritPass to recruit, you agree to:
 - Recruit fairly and lawfully, following the Ministry of Health, Labour and Welfare's fair-recruitment guidance: judge candidates on their aptitude and ability for the job, and do not ask about unrelated matters such as birthplace, family, beliefs or religion.
 - Use candidates' information only for the recruitment they applied to, keep it confidential, and handle it as the Act on the Protection of Personal Information and the Employment Security Act require.
 - Consider reasonable accommodation when a candidate with a disability asks for it, as the Act on Employment Promotion of Persons with Disabilities requires. meritPass lets you give extra time on timed assessments.
+- Tell candidates whether AI tools are allowed in each assessment, and judge any doubt about how an answer was written by talking with the candidate, never by AI output alone.
 - Review each requirement flag and AI suggestion before you rely on it. A flag explains a possible barrier; whether a requirement is needed is your decision.
 - Meet your own legal obligations for recruiting, employment and work permission. meritPass does not check or advise on visas or status of residence.
 

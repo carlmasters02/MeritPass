@@ -8,17 +8,17 @@
     "note": "Machine-translated with ai&; native review pending. Missing keys fall back to English.",
     "machineVerified": {
       "model": "deepseek-ai/deepseek-v4-pro-0813",
-      "date": "2026-12-13",
+      "date": "2026-12-14",
       "method": "back-translation + meaning check + Unicode script check; corrections re-checked",
-      "checked": 18,
+      "checked": 5,
       "unreviewed": 0,
-      "ok": 18,
+      "ok": 5,
       "minor": 0,
       "major": 0,
       "corrected": 0,
       "removedToEnglish": 0,
       "minorKept": 0,
-      "scope": "namespaces: legal",
+      "scope": "namespaces: integrity",
       "history": [
         {
           "model": "deepseek-ai/deepseek-v4-pro-0813",
@@ -60,6 +60,20 @@
           "removedToEnglish": 0,
           "minorKept": 0,
           "scope": "namespaces: langMenu"
+        },
+        {
+          "model": "deepseek-ai/deepseek-v4-pro-0813",
+          "date": "2026-12-13",
+          "method": "back-translation + meaning check + Unicode script check; corrections re-checked",
+          "checked": 18,
+          "unreviewed": 0,
+          "ok": 18,
+          "minor": 0,
+          "major": 0,
+          "corrected": 0,
+          "removedToEnglish": 0,
+          "minorKept": 0,
+          "scope": "namespaces: legal"
         }
       ]
     }
@@ -458,5 +472,12 @@
       "readAi": "AI 활용 방식",
       "privacyHint": "수집 항목, 제공 대상 및 귀하의 권리에 관한 내용입니다."
     }
+  },
+  "integrity": {
+    "aiNotAllowed": "이 평가에서는 AI 도구(ChatGPT 등)를 사용할 수 없습니다. 다른 리소스는 위에 설명된 대로 이용 가능합니다.",
+    "aiAllowed": "이 평가에서는 AI 도구를 사용할 수 있지만, 답변에는 본인의 이해도가 나타나야 합니다.",
+    "pledgeNotAllowed": "AI 도구나 타인의 도움 없이 스스로 답변하겠습니다.",
+    "pledgeAllowed": "스스로 답변하겠으며, 답변에 저의 이해도를 반영하겠습니다.",
+    "pledgeHint": "화면의 어떤 내용도 추적되지 않습니다. 고용주가 면접에서 답변에 대한 설명을 요청할 수 있습니다."
   }
 }

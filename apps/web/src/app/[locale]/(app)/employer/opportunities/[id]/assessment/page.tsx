@@ -34,6 +34,7 @@ export default async function AssessmentPage({ params }: { params: Promise<{ id:
   const compName = new Map(v.competencies.map((c) => [c.id, pick(c.name as Txt)]));
   const dto: AssessmentDTO = {
     versionId: v.id, opportunityId: opp.id, status: v.status as AssessmentDTO['status'], timeLimit: v.time_limit_minutes,
+    aiToolsPolicy: v.ai_tools_policy === 'allowed' ? 'allowed' : 'not_allowed',
     instructions: pick(v.instructions as Txt),
     source: v.source.kind === 'template' ? { kind: 'template' } : v.source.provider === 'aiand' ? { kind: 'live', model: v.source.model } : v.source.provider === 'recorded' ? { kind: 'recorded' } : { kind: 'mock' },
     coverage: v.coverage.map((c) => ({ name: compName.get(c.competencyId) ?? c.key, essential: c.essential, items: c.items })),

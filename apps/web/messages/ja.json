@@ -5,17 +5,17 @@
     "note": "Team-written; native review pending.",
     "machineVerified": {
       "model": "deepseek-ai/deepseek-v4-pro-0813",
-      "date": "2026-12-13",
+      "date": "2026-12-14",
       "method": "back-translation + meaning check + Unicode script check; corrections re-checked",
-      "checked": 18,
+      "checked": 5,
       "unreviewed": 0,
-      "ok": 18,
+      "ok": 5,
       "minor": 0,
       "major": 0,
       "corrected": 0,
       "removedToEnglish": 0,
       "minorKept": 0,
-      "scope": "namespaces: legal",
+      "scope": "namespaces: integrity",
       "history": [
         {
           "model": "deepseek-ai/deepseek-v4-pro-0813",
@@ -70,6 +70,20 @@
           "removedToEnglish": 0,
           "minorKept": 0,
           "scope": "namespaces: langMenu"
+        },
+        {
+          "model": "deepseek-ai/deepseek-v4-pro-0813",
+          "date": "2026-12-13",
+          "method": "back-translation + meaning check + Unicode script check; corrections re-checked",
+          "checked": 18,
+          "unreviewed": 0,
+          "ok": 18,
+          "minor": 0,
+          "major": 0,
+          "corrected": 0,
+          "removedToEnglish": 0,
+          "minorKept": 0,
+          "scope": "namespaces: legal"
         }
       ]
     }
@@ -570,7 +584,13 @@
     "promptJa": "設問（日本語）",
     "saveText": "文章を保存",
     "cancel": "キャンセル",
-    "publishedTitle": "評価（{n}問）"
+    "publishedTitle": "評価（{n}問）",
+    "aiPolicy": {
+      "title": "課題中のAIツールの利用",
+      "not_allowed": "不可",
+      "allowed": "可",
+      "hint": "候補者は開始前にこのルールを確認し、守ることに同意します。画面の監視は一切行いません。理解度は各応募の面接用質問で直接確認してください。"
+    }
   },
   "asmList": {
     "title": "評価",
@@ -1023,5 +1043,22 @@
       "readAi": "AIの利用について",
       "privacyHint": "収集する情報、提供先、お客様の権利について。"
     }
+  },
+  "integrity": {
+    "aiNotAllowed": "この課題ではAIツール（ChatGPTなど）を使用できません。その他の資料は上記のとおりです。",
+    "aiAllowed": "この課題ではAIツールを使用できますが、回答はご自身の理解を示すものにしてください。",
+    "pledgeNotAllowed": "AIツールや他人の助けを使わず、自分の力で回答します。",
+    "pledgeAllowed": "自分の力で回答し、回答には自分自身の理解を反映させます。",
+    "pledgeHint": "画面は一切監視されません。面接で回答について説明を求められることがあります。"
+  },
+  "interviewGuide": {
+    "title": "面接での確認質問",
+    "intro": "課題は監督なしで行われます。これらの質問は、候補者が書いた内容を面接で本人に説明してもらい、理解度を確認するためのものです。あくまで提案であり、何を質問するかは貴社が決めます。候補者にこの一覧が表示されることはありません。",
+    "answer": "回答{n}",
+    "lookFor": "確認するポイント：",
+    "draft": "質問を作成",
+    "redraft": "再作成",
+    "drafting": "作成中…",
+    "note": "候補者自身の言葉をもとにAIが作成しました。"
   }
 }

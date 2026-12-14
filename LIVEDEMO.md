@@ -220,7 +220,7 @@ You are ready. Start in the **Employer tab**.
       - Leave the reason as it is.
       - Click **Confirm level**.
 
-      > **Say:** "The AI scored her written answers twice. Where it was unsure, it flagged the score. The employer has to resolve each flag individually."
+      > **Say:** "Two different AI models scored her written answers separately, without seeing each other's scores. Where they disagreed or were unsure, the score is flagged. The employer has to resolve each flag individually."
    3. At the bottom of the card, click **Save review**.
 4. When all four are saved, the right column shows **4 of 4 competencies reviewed**.
 5. In the right column, tick the box **"I reviewed the evidence for each competency myself. The decision is mine, not the AI's."**
@@ -229,6 +229,9 @@ You are ready. Start in the **Employer tab**.
 
 6. Click **Complete human review** and wait a few seconds. A message appears: **"Results are now visible to the candidate."**
 7. Click **Invite to interview**.
+8. *(Optional, 20 seconds.)* Scroll to the bottom of the page. Under **Interview follow-up questions**, click **Draft questions** and wait a few seconds.
+
+   > **Say:** "We don't spy on candidates: no camera, no screen lock, no tab tracking. Instead, meritPass drafts interview questions that quote the candidate's own answers, so the employer can check in person that she understands what she wrote. The candidate never sees this list."
 
 ### Step 6: The student sees the results (30 seconds)
 

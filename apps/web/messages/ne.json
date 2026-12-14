@@ -8,17 +8,17 @@
     "note": "Machine-translated with ai&; native review pending. Missing keys fall back to English.",
     "machineVerified": {
       "model": "deepseek-ai/deepseek-v4-pro-0813",
-      "date": "2026-12-13",
+      "date": "2026-12-14",
       "method": "back-translation + meaning check + Unicode script check; corrections re-checked",
-      "checked": 18,
+      "checked": 5,
       "unreviewed": 0,
-      "ok": 18,
+      "ok": 5,
       "minor": 0,
       "major": 0,
       "corrected": 0,
       "removedToEnglish": 0,
       "minorKept": 0,
-      "scope": "namespaces: legal",
+      "scope": "namespaces: integrity",
       "history": [
         {
           "model": "deepseek-ai/deepseek-v4-pro-0813",
@@ -73,6 +73,20 @@
           "removedToEnglish": 0,
           "minorKept": 0,
           "scope": "namespaces: langMenu"
+        },
+        {
+          "model": "deepseek-ai/deepseek-v4-pro-0813",
+          "date": "2026-12-13",
+          "method": "back-translation + meaning check + Unicode script check; corrections re-checked",
+          "checked": 18,
+          "unreviewed": 0,
+          "ok": 18,
+          "minor": 0,
+          "major": 0,
+          "corrected": 0,
+          "removedToEnglish": 0,
+          "minorKept": 0,
+          "scope": "namespaces: legal"
         }
       ]
     }
@@ -470,5 +484,12 @@
       "readAi": "हामी AI कसरी प्रयोग गर्छौं",
       "privacyHint": "हामीले के संकलन गर्छौं, यो कसले प्राप्त गर्छ र तपाईंका अधिकारहरू के हुन्।"
     }
+  },
+  "integrity": {
+    "aiNotAllowed": "यस मूल्याङ्कनमा AI उपकरणहरू (जस्तै ChatGPT) प्रयोग गर्न अनुमति छैन। अन्य स्रोतहरू माथि वर्णन गरिए अनुसार छन्।",
+    "aiAllowed": "यस मूल्याङ्कनमा AI उपकरणहरू प्रयोग गर्न अनुमति छ, तर तपाईंका उत्तरहरूले तपाईंको आफ्नै बुझाइ देखाउनुपर्छ।",
+    "pledgeNotAllowed": "म AI उपकरणहरू वा अन्य मानिसहरूको सहयोग बिना, आफ्नै प्रयासमा उत्तर दिनेछु।",
+    "pledgeAllowed": "म आफ्नै प्रयासमा उत्तर दिनेछु, र मेरा उत्तरहरूले मेरो आफ्नै बुझाइ प्रतिबिम्बित गर्नेछन्।",
+    "pledgeHint": "तपाईंको स्क्रिनमा भएको कुनै पनि कुरा ट्र्याक गरिएको छैन। रोजगारदाताले तपाईंलाई अन्तर्वार्तामा तपाईंका उत्तरहरूको व्याख्या गर्न भन्न सक्छन्।"
   }
 }

@@ -2,7 +2,7 @@
 
 # Accessibility
 
-Version 2026-12, updated 14 December 2026
+Version 2026-12.1, updated 14 December 2026
 
 > **Draft for the prototype.** meritPass is a prototype built for NextGen Hackacase 2026 and is not yet offered to the public. The demo uses fictional people and companies only. These documents are drafts written by the team; a qualified professional in Japan will review them before launch.
 
@@ -28,6 +28,7 @@ We have not run a conformance test under JIS X 8341-3:2016 and make no conforman
 - **Language:** every page declares its language, and candidate answers keep their own writing direction. Students can use meritPass in 15 languages.
 - **Names:** any script, single names and diacritics are accepted, and the legal name is never changed.
 - **Signing in:** password managers and pasting work, and there are no puzzles to solve.
+- **No proctoring:** assessments do not lock the screen, block copy and paste, or track tab switches, so screen readers, dictation and translation tools keep working.
 
 ## How we test
 

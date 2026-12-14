@@ -101,7 +101,7 @@ async function recordedFallback(s: OrgSession, oppId: string, input: AssessmentG
 
 export async function getVersionFull(s: OrgSession, versionId: string) {
   const { data: v, error } = await s.db.from('assessment_versions')
-    .select('id, opportunity_id, requirement_set_id, version, status, time_limit_minutes, instructions, permitted_resources, language_accommodations, generated_by_operation_id, content_hash, published_at, created_at')
+    .select('id, opportunity_id, requirement_set_id, version, status, time_limit_minutes, instructions, permitted_resources, language_accommodations, ai_tools_policy, generated_by_operation_id, content_hash, published_at, created_at')
     .eq('id', versionId).eq('org_id', s.orgId).maybeSingle();
   if (error) throw mapDbError(error);
   if (!v) throw new ApiError('NOT_FOUND');
@@ -136,13 +136,14 @@ async function draftVersion(s: OrgSession, versionId: string) {
   return v;
 }
 
-export async function updateVersion(s: OrgSession, versionId: string, patch: { timeLimitMinutes?: number; instructions?: JsonObj; permittedResources?: JsonObj; languageAccommodations?: JsonObj }) {
+export async function updateVersion(s: OrgSession, versionId: string, patch: { timeLimitMinutes?: number; instructions?: JsonObj; permittedResources?: JsonObj; languageAccommodations?: JsonObj; aiToolsPolicy?: 'allowed' | 'not_allowed' }) {
   await draftVersion(s, versionId);
   const { error } = await s.db.from('assessment_versions').update({
     ...(patch.timeLimitMinutes !== undefined ? { time_limit_minutes: patch.timeLimitMinutes } : {}),
     ...(patch.instructions !== undefined ? { instructions: patch.instructions } : {}),
     ...(patch.permittedResources !== undefined ? { permitted_resources: patch.permittedResources } : {}),
     ...(patch.languageAccommodations !== undefined ? { language_accommodations: patch.languageAccommodations } : {}),
+    ...(patch.aiToolsPolicy !== undefined ? { ai_tools_policy: patch.aiToolsPolicy } : {}),
   }).eq('id', versionId);
   if (error) throw mapDbError(error);
   return getVersionFull(s, versionId);

@@ -2,7 +2,7 @@
 
 # Privacy Policy
 
-Version 2026-12, updated 14 December 2026
+Version 2026-12.1, updated 14 December 2026
 
 > **Draft for the prototype.** meritPass is a prototype built for NextGen Hackacase 2026 and is not yet offered to the public. The demo uses fictional people and companies only. These documents are drafts written by the team; a qualified professional in Japan will review them before launch.
 
@@ -31,13 +31,14 @@ An employer that uses meritPass is also responsible for the applications it rece
 | Interface language | Showing meritPass in your language | No |
 | Employers: email address, organization name and company profile | The employer account and workspace | Candidates see the organization name and profile |
 | Consent records: what you agreed to, the version and the time | Proof of consent | No |
+| Your honesty pledge before an assessment: the version and the time | Record that you agreed to the assessment rules | No |
 | Sign-in cookies, and a one-way hash of your IP address | Security and preventing abuse | No |
 
 ## What we do not collect
 
 We do not ask for your date of birth or age, gender, photo, nationality, status of residence or visa, residence card or passport, address, phone number, family, religion, health, birthplace or registered domicile, political views or union membership. We do not collect special care-required personal information (要配慮個人情報). This follows the Ministry of Health, Labour and Welfare's fair-recruitment guidance.
 
-Assessments never use your camera or microphone.
+Assessments never use your camera or microphone, and nothing on your screen is tracked: no tab-switch, copy-and-paste or keystroke tracking.
 
 ## How we use it
 

@@ -1,9 +1,9 @@
 'use client';
 import { useState } from 'react';
 import { useTranslations } from 'next-intl';
-import { Check, CircleCheck, FileText, Languages, Sparkles, Timer, Trash2, TriangleAlert } from 'lucide-react';
+import { Bot, Check, CircleCheck, FileText, Languages, Sparkles, Timer, Trash2, TriangleAlert } from 'lucide-react';
 import { useRouter } from '@/i18n/navigation';
-import { apiPost } from '@/lib/api';
+import { apiPatch, apiPost } from '@/lib/api';
 import { cn } from '@/lib/cn';
 import { Button, Card, Chip, LinkButton, Notice, Panel, SectionTitle } from '@/components/ui/primitives';
 import { FormError, TextArea } from '@/components/ui/form';
@@ -12,6 +12,7 @@ import { ProvenanceBadge, type Provenance } from '@/components/ui/signals';
 type Txt = { en?: string; ja?: string };
 export interface AssessmentDTO {
   versionId: string; opportunityId: string; status: 'draft' | 'published' | 'retired'; timeLimit: number; instructions: string; source: Provenance;
+  aiToolsPolicy: 'allowed' | 'not_allowed';
   coverage: { name: string; essential: boolean; items: number }[];
   sections: { id: string; title: string; kind: string; stimulus: string; items: {
     id: string; type: string; prompt: string; promptRaw: Txt; policy: string; competency: string; points: number; maxChars: number | null;
@@ -85,6 +86,27 @@ export function AssessmentEditor({ data }: { data: AssessmentDTO }) {
           <Card className="flex flex-wrap items-center gap-x-8 gap-y-2">
             <p className="flex items-center gap-2 text-sm text-ink"><Timer aria-hidden className="size-4" /><span className="font-bold">{t('minutes', { n: data.timeLimit })}</span></p>
             <p className="max-w-[60ch] flex-1 text-sm text-text">{data.instructions}</p>
+          </Card>
+          {/* D-20261214-2: the employer's rule on AI tools. Candidates see it and pledge to follow it before starting. */}
+          <Card className="mt-3 space-y-2">
+            {draft ? (
+              <fieldset className="space-y-2">
+                <legend className="flex items-center gap-2 text-sm font-semibold text-ink"><Bot aria-hidden className="size-4" />{t('aiPolicy.title')}</legend>
+                <div className="flex flex-wrap gap-x-6 gap-y-1">
+                  {(['not_allowed', 'allowed'] as const).map((p) => (
+                    <label key={p} className="flex items-center gap-2 py-1 text-sm text-ink">
+                      <input type="radio" name="ai-tools-policy" value={p} checked={data.aiToolsPolicy === p} disabled={pending}
+                        className="size-4 accent-[var(--mp-primary)]"
+                        onChange={() => call(() => apiPatch(`/assessment-versions/${data.versionId}`, { aiToolsPolicy: p }))} />
+                      {t(`aiPolicy.${p}`)}
+                    </label>
+                  ))}
+                </div>
+                <p className="text-xs text-muted">{t('aiPolicy.hint')}</p>
+              </fieldset>
+            ) : (
+              <p className="flex items-center gap-2 text-sm text-ink"><Bot aria-hidden className="size-4" />{t('aiPolicy.title')}: <span className="font-semibold">{t(`aiPolicy.${data.aiToolsPolicy}`)}</span></p>
+            )}
           </Card>
         </Panel>
         {data.sections.map((sec, si) => (

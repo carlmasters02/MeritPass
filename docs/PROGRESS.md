@@ -74,6 +74,14 @@ Statuses: `todo`, `in_progress`, `review`, `done`, `blocked`, `deferred (HCT)`, 
 
 ## Daily log
 
+- 2026-12-14 (integrity, stage 3): "Verify, don't surveil" (D-20261214-2).
+  - Migrations 0007/0008 add `assessment_versions.ai_tools_policy`, the pledge on attempts with `start_attempt(uuid, text)` (the pledge-less variant is revoked from clients), and `interview_guides` (org-only RLS).
+  - New `interview_guide` prompt: quotes must be verbatim; personal topics and outcome recommendations are rejected.
+  - UI: the employer AI-tools setting, the student rule and pledge before starting, and the interview-questions panel on each application.
+  - Legal set v2026-12.1.
+  - `integrity` strings in 14 languages, all verified `ok`.
+  - Also fixed: candidate answers are now stripped of contact details before AI scoring, as the consent text already promised (commit d12dac9).
+  - Verified: pgTAP 96, unit 97, E2E (pledge required, AI rule shown, interview questions drafted, axe).
 - 2026-12-14 (injection, stage 2): Prompt-injection hardening:
   - Smuggled invisible characters (Unicode tags, encoding variation selectors, bidi overrides) are stripped before the models and flagged.
   - Detection runs on an NFKC-normalized copy, with patterns in 10 languages.

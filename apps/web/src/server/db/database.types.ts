@@ -115,14 +115,14 @@ isOneToOne: false
                   ]
                 },"assessment_attempts": {
                   Row: {
-                    "application_id": string,"deadline_at": string,"id": string,"started_at": string,"status": Database["public"]['Enums']["attempt_status"],"submitted_at": string | null,"version_id": string
+                    "application_id": string,"deadline_at": string,"id": string,"pledge_version": string | null,"pledged_at": string | null,"started_at": string,"status": Database["public"]['Enums']["attempt_status"],"submitted_at": string | null,"version_id": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "application_id": string,"deadline_at": string,"id"?: string,"started_at"?: string,"status"?: Database["public"]['Enums']["attempt_status"],"submitted_at"?: string | null,"version_id": string
+                    "application_id": string,"deadline_at": string,"id"?: string,"pledge_version"?: string | null,"pledged_at"?: string | null,"started_at"?: string,"status"?: Database["public"]['Enums']["attempt_status"],"submitted_at"?: string | null,"version_id": string
                   }
                   Update: {
-                    "application_id"?: string,"deadline_at"?: string,"id"?: string,"started_at"?: string,"status"?: Database["public"]['Enums']["attempt_status"],"submitted_at"?: string | null,"version_id"?: string
+                    "application_id"?: string,"deadline_at"?: string,"id"?: string,"pledge_version"?: string | null,"pledged_at"?: string | null,"started_at"?: string,"status"?: Database["public"]['Enums']["attempt_status"],"submitted_at"?: string | null,"version_id"?: string
                   }
                   Relationships: [
                     {
@@ -213,14 +213,14 @@ isOneToOne: false
                   ]
                 },"assessment_versions": {
                   Row: {
-                    "content_hash": string | null,"created_at": string,"generated_by_operation_id": string | null,"id": string,"instructions": NonNullable<Json>,"language_accommodations": NonNullable<Json>,"opportunity_id": string,"org_id": string,"permitted_resources": NonNullable<Json>,"published_at": string | null,"published_by": string | null,"requirement_set_id": string,"status": Database["public"]['Enums']["version_status"],"time_limit_minutes": number,"version": number
+                    "ai_tools_policy": string,"content_hash": string | null,"created_at": string,"generated_by_operation_id": string | null,"id": string,"instructions": NonNullable<Json>,"language_accommodations": NonNullable<Json>,"opportunity_id": string,"org_id": string,"permitted_resources": NonNullable<Json>,"published_at": string | null,"published_by": string | null,"requirement_set_id": string,"status": Database["public"]['Enums']["version_status"],"time_limit_minutes": number,"version": number
                   }
                   ComputedFields: never
                   Insert: {
-                    "content_hash"?: string | null,"created_at"?: string,"generated_by_operation_id"?: string | null,"id"?: string,"instructions": NonNullable<Json>,"language_accommodations": NonNullable<Json>,"opportunity_id": string,"org_id": string,"permitted_resources": NonNullable<Json>,"published_at"?: string | null,"published_by"?: string | null,"requirement_set_id": string,"status"?: Database["public"]['Enums']["version_status"],"time_limit_minutes": number,"version": number
+                    "ai_tools_policy"?: string,"content_hash"?: string | null,"created_at"?: string,"generated_by_operation_id"?: string | null,"id"?: string,"instructions": NonNullable<Json>,"language_accommodations": NonNullable<Json>,"opportunity_id": string,"org_id": string,"permitted_resources": NonNullable<Json>,"published_at"?: string | null,"published_by"?: string | null,"requirement_set_id": string,"status"?: Database["public"]['Enums']["version_status"],"time_limit_minutes": number,"version": number
                   }
                   Update: {
-                    "content_hash"?: string | null,"created_at"?: string,"generated_by_operation_id"?: string | null,"id"?: string,"instructions"?: NonNullable<Json>,"language_accommodations"?: NonNullable<Json>,"opportunity_id"?: string,"org_id"?: string,"permitted_resources"?: NonNullable<Json>,"published_at"?: string | null,"published_by"?: string | null,"requirement_set_id"?: string,"status"?: Database["public"]['Enums']["version_status"],"time_limit_minutes"?: number,"version"?: number
+                    "ai_tools_policy"?: string,"content_hash"?: string | null,"created_at"?: string,"generated_by_operation_id"?: string | null,"id"?: string,"instructions"?: NonNullable<Json>,"language_accommodations"?: NonNullable<Json>,"opportunity_id"?: string,"org_id"?: string,"permitted_resources"?: NonNullable<Json>,"published_at"?: string | null,"published_by"?: string | null,"requirement_set_id"?: string,"status"?: Database["public"]['Enums']["version_status"],"time_limit_minutes"?: number,"version"?: number
                   }
                   Relationships: [
                     {
@@ -515,6 +515,44 @@ isOneToOne: true
 isOneToOne: false
       referencedRelation: "identity_records"
       referencedColumns: ["user_id"]
+    }
+                  ]
+                },"interview_guides": {
+                  Row: {
+                    "created_at": string,"created_by": string | null,"evaluation_id": string,"operation_id": string | null,"org_id": string,"questions": NonNullable<Json>
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"created_by"?: string | null,"evaluation_id": string,"operation_id"?: string | null,"org_id": string,"questions": NonNullable<Json>
+                  }
+                  Update: {
+                    "created_at"?: string,"created_by"?: string | null,"evaluation_id"?: string,"operation_id"?: string | null,"org_id"?: string,"questions"?: NonNullable<Json>
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "interview_guides_created_by_fkey"
+      columns: ["created_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "interview_guides_evaluation_id_fkey"
+      columns: ["evaluation_id"]
+isOneToOne: true
+      referencedRelation: "evaluations"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "interview_guides_operation_id_fkey"
+      columns: ["operation_id"]
+isOneToOne: false
+      referencedRelation: "ai_operations"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "interview_guides_org_id_fkey"
+      columns: ["org_id"]
+isOneToOne: false
+      referencedRelation: "organizations"
+      referencedColumns: ["id"]
     }
                   ]
                 },"item_responses": {
@@ -1071,6 +1109,8 @@ isOneToOne: true
                            },
 "start_attempt":
 { Args: { "p_application": string }; Returns: string
+                           } |
+{ Args: { "p_application": string,"p_pledge_version": string }; Returns: string
                            },
 "store_analysis":
 { Args: { "p_competencies": Json,"p_operation": string,"p_opportunity": string,"p_requirements": Json,"p_summary": Json }; Returns: string
@@ -1107,7 +1147,7 @@ isOneToOne: true
                            }
           }
           Enums: {
-            "account_type": "student"|"employer"|"admin","ai_op_kind": "job_analysis"|"assessment_generation"|"item_regeneration"|"response_evaluation"|"katakana_suggestion","ai_op_status": "queued"|"running"|"succeeded"|"failed"|"cancelled","application_status": "draft"|"submitted"|"under_review"|"info_requested"|"interview_invited"|"declined"|"withdrawn","attempt_status": "in_progress"|"submitted"|"expired_submitted","competency_level": "demonstrated"|"partially_demonstrated"|"not_demonstrated"|"insufficient_evidence","competency_type": "technical"|"communication"|"language"|"judgment"|"domain","confidence_level": "high"|"medium"|"low","consent_kind": "terms"|"privacy"|"share_with_employer"|"ai_assisted_evaluation","eval_status": "queued"|"running"|"completed"|"partial"|"failed","item_type": "single_choice"|"multi_choice"|"short_text"|"long_text","opportunity_status": "draft"|"requirements_review"|"requirements_approved"|"assessment_draft"|"published"|"closed","org_role": "owner"|"recruiter","rep_kind": "nfc"|"fullwidth"|"halfwidth"|"ascii_folded"|"katakana"|"hiragana"|"custom","rep_source": "deterministic"|"ai_suggested"|"user_entered","rep_status": "suggested"|"approved"|"rejected","req_category": "technical_skill"|"communication"|"language"|"certification"|"education"|"experience"|"safety"|"regulatory"|"physical"|"work_condition"|"other","req_classification": "essential"|"preferred"|"unclear","req_decision": "keep_as_requirement"|"assess_instead"|"make_preferred"|"remove","review_req_status": "open"|"resolved","score_source": "deterministic"|"ai"|"human_override","set_status": "draft"|"approved"|"superseded","version_status": "draft"|"published"|"retired"
+            "account_type": "student"|"employer"|"admin","ai_op_kind": "job_analysis"|"assessment_generation"|"item_regeneration"|"response_evaluation"|"katakana_suggestion"|"interview_guide","ai_op_status": "queued"|"running"|"succeeded"|"failed"|"cancelled","application_status": "draft"|"submitted"|"under_review"|"info_requested"|"interview_invited"|"declined"|"withdrawn","attempt_status": "in_progress"|"submitted"|"expired_submitted","competency_level": "demonstrated"|"partially_demonstrated"|"not_demonstrated"|"insufficient_evidence","competency_type": "technical"|"communication"|"language"|"judgment"|"domain","confidence_level": "high"|"medium"|"low","consent_kind": "terms"|"privacy"|"share_with_employer"|"ai_assisted_evaluation","eval_status": "queued"|"running"|"completed"|"partial"|"failed","item_type": "single_choice"|"multi_choice"|"short_text"|"long_text","opportunity_status": "draft"|"requirements_review"|"requirements_approved"|"assessment_draft"|"published"|"closed","org_role": "owner"|"recruiter","rep_kind": "nfc"|"fullwidth"|"halfwidth"|"ascii_folded"|"katakana"|"hiragana"|"custom","rep_source": "deterministic"|"ai_suggested"|"user_entered","rep_status": "suggested"|"approved"|"rejected","req_category": "technical_skill"|"communication"|"language"|"certification"|"education"|"experience"|"safety"|"regulatory"|"physical"|"work_condition"|"other","req_classification": "essential"|"preferred"|"unclear","req_decision": "keep_as_requirement"|"assess_instead"|"make_preferred"|"remove","review_req_status": "open"|"resolved","score_source": "deterministic"|"ai"|"human_override","set_status": "draft"|"approved"|"superseded","version_status": "draft"|"published"|"retired"
           }
           CompositeTypes: {
             [_ in never]: never
@@ -1227,7 +1267,7 @@ export const Constants = {
           }
         },"public": {
           Enums: {
-            "account_type": ["student", "employer", "admin"],"ai_op_kind": ["job_analysis", "assessment_generation", "item_regeneration", "response_evaluation", "katakana_suggestion"],"ai_op_status": ["queued", "running", "succeeded", "failed", "cancelled"],"application_status": ["draft", "submitted", "under_review", "info_requested", "interview_invited", "declined", "withdrawn"],"attempt_status": ["in_progress", "submitted", "expired_submitted"],"competency_level": ["demonstrated", "partially_demonstrated", "not_demonstrated", "insufficient_evidence"],"competency_type": ["technical", "communication", "language", "judgment", "domain"],"confidence_level": ["high", "medium", "low"],"consent_kind": ["terms", "privacy", "share_with_employer", "ai_assisted_evaluation"],"eval_status": ["queued", "running", "completed", "partial", "failed"],"item_type": ["single_choice", "multi_choice", "short_text", "long_text"],"opportunity_status": ["draft", "requirements_review", "requirements_approved", "assessment_draft", "published", "closed"],"org_role": ["owner", "recruiter"],"rep_kind": ["nfc", "fullwidth", "halfwidth", "ascii_folded", "katakana", "hiragana", "custom"],"rep_source": ["deterministic", "ai_suggested", "user_entered"],"rep_status": ["suggested", "approved", "rejected"],"req_category": ["technical_skill", "communication", "language", "certification", "education", "experience", "safety", "regulatory", "physical", "work_condition", "other"],"req_classification": ["essential", "preferred", "unclear"],"req_decision": ["keep_as_requirement", "assess_instead", "make_preferred", "remove"],"review_req_status": ["open", "resolved"],"score_source": ["deterministic", "ai", "human_override"],"set_status": ["draft", "approved", "superseded"],"version_status": ["draft", "published", "retired"]
+            "account_type": ["student", "employer", "admin"],"ai_op_kind": ["job_analysis", "assessment_generation", "item_regeneration", "response_evaluation", "katakana_suggestion", "interview_guide"],"ai_op_status": ["queued", "running", "succeeded", "failed", "cancelled"],"application_status": ["draft", "submitted", "under_review", "info_requested", "interview_invited", "declined", "withdrawn"],"attempt_status": ["in_progress", "submitted", "expired_submitted"],"competency_level": ["demonstrated", "partially_demonstrated", "not_demonstrated", "insufficient_evidence"],"competency_type": ["technical", "communication", "language", "judgment", "domain"],"confidence_level": ["high", "medium", "low"],"consent_kind": ["terms", "privacy", "share_with_employer", "ai_assisted_evaluation"],"eval_status": ["queued", "running", "completed", "partial", "failed"],"item_type": ["single_choice", "multi_choice", "short_text", "long_text"],"opportunity_status": ["draft", "requirements_review", "requirements_approved", "assessment_draft", "published", "closed"],"org_role": ["owner", "recruiter"],"rep_kind": ["nfc", "fullwidth", "halfwidth", "ascii_folded", "katakana", "hiragana", "custom"],"rep_source": ["deterministic", "ai_suggested", "user_entered"],"rep_status": ["suggested", "approved", "rejected"],"req_category": ["technical_skill", "communication", "language", "certification", "education", "experience", "safety", "regulatory", "physical", "work_condition", "other"],"req_classification": ["essential", "preferred", "unclear"],"req_decision": ["keep_as_requirement", "assess_instead", "make_preferred", "remove"],"review_req_status": ["open", "resolved"],"score_source": ["deterministic", "ai", "human_override"],"set_status": ["draft", "approved", "superseded"],"version_status": ["draft", "published", "retired"]
           }
         }
 } as const

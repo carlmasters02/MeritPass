@@ -1,0 +1,166 @@
+{
+  "date": "2026-12-14",
+  "reviewer": "deepseek-ai/deepseek-v4-pro-0813",
+  "usage": {
+    "in": 10706,
+    "out": 3924
+  },
+  "summary": {
+    "ja": {
+      "checked": 5,
+      "unreviewed": 0,
+      "ok": 5,
+      "minor": 0,
+      "major": 0,
+      "corrected": 0,
+      "removedToEnglish": 0,
+      "minorKept": 0
+    },
+    "zh": {
+      "checked": 5,
+      "unreviewed": 0,
+      "ok": 5,
+      "minor": 0,
+      "major": 0,
+      "corrected": 0,
+      "removedToEnglish": 0,
+      "minorKept": 0
+    },
+    "ko": {
+      "checked": 5,
+      "unreviewed": 0,
+      "ok": 5,
+      "minor": 0,
+      "major": 0,
+      "corrected": 0,
+      "removedToEnglish": 0,
+      "minorKept": 0
+    },
+    "vi": {
+      "checked": 5,
+      "unreviewed": 0,
+      "ok": 5,
+      "minor": 0,
+      "major": 0,
+      "corrected": 0,
+      "removedToEnglish": 0,
+      "minorKept": 0
+    },
+    "ne": {
+      "checked": 5,
+      "unreviewed": 0,
+      "ok": 5,
+      "minor": 0,
+      "major": 0,
+      "corrected": 0,
+      "removedToEnglish": 0,
+      "minorKept": 0
+    },
+    "id": {
+      "checked": 5,
+      "unreviewed": 0,
+      "ok": 5,
+      "minor": 0,
+      "major": 0,
+      "corrected": 0,
+      "removedToEnglish": 0,
+      "minorKept": 0
+    },
+    "my": {
+      "checked": 5,
+      "unreviewed": 0,
+      "ok": 5,
+      "minor": 0,
+      "major": 0,
+      "corrected": 0,
+      "removedToEnglish": 0,
+      "minorKept": 0
+    },
+    "th": {
+      "checked": 5,
+      "unreviewed": 0,
+      "ok": 5,
+      "minor": 0,
+      "major": 0,
+      "corrected": 0,
+      "removedToEnglish": 0,
+      "minorKept": 0
+    },
+    "mn": {
+      "checked": 5,
+      "unreviewed": 0,
+      "ok": 5,
+      "minor": 0,
+      "major": 0,
+      "corrected": 0,
+      "removedToEnglish": 0,
+      "minorKept": 0
+    },
+    "si": {
+      "checked": 5,
+      "unreviewed": 0,
+      "ok": 5,
+      "minor": 0,
+      "major": 0,
+      "corrected": 0,
+      "removedToEnglish": 0,
+      "minorKept": 0
+    },
+    "bn": {
+      "checked": 5,
+      "unreviewed": 0,
+      "ok": 5,
+      "minor": 0,
+      "major": 0,
+      "corrected": 0,
+      "removedToEnglish": 0,
+      "minorKept": 0
+    },
+    "es": {
+      "checked": 5,
+      "unreviewed": 0,
+      "ok": 5,
+      "minor": 0,
+      "major": 0,
+      "corrected": 0,
+      "removedToEnglish": 0,
+      "minorKept": 0
+    },
+    "pt": {
+      "checked": 5,
+      "unreviewed": 0,
+      "ok": 5,
+      "minor": 0,
+      "major": 0,
+      "corrected": 0,
+      "removedToEnglish": 0,
+      "minorKept": 0
+    },
+    "fr": {
+      "checked": 5,
+      "unreviewed": 0,
+      "ok": 5,
+      "minor": 0,
+      "major": 0,
+      "corrected": 0,
+      "removedToEnglish": 0,
+      "minorKept": 0
+    }
+  },
+  "details": {
+    "ja": [],
+    "zh": [],
+    "ko": [],
+    "vi": [],
+    "ne": [],
+    "id": [],
+    "my": [],
+    "th": [],
+    "mn": [],
+    "si": [],
+    "bn": [],
+    "es": [],
+    "pt": [],
+    "fr": []
+  }
+}

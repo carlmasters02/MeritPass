@@ -12,7 +12,7 @@ const require = createRequire(join(ROOT, 'apps/web/package.json'));
 const { IntlMessageFormat } = require(require.resolve('intl-messageformat', { paths: [join(ROOT, 'node_modules/.pnpm/intl-messageformat@12.2.1/node_modules')] }));
 const MSG = join(ROOT, 'apps/web/messages');
 const en = JSON.parse(readFileSync(join(MSG, 'en.json'), 'utf8'));
-const ALL_NAMESPACES = ['common', 'shell', 'landing', 'auth', 'pub', 'student', 'player', 'results', 'levels', 'errors', 'provenance', 'transition', 'langMenu', 'legal'];
+const ALL_NAMESPACES = ['common', 'shell', 'landing', 'auth', 'pub', 'student', 'player', 'results', 'levels', 'errors', 'provenance', 'transition', 'langMenu', 'legal', 'integrity'];
 // I18N_NS=transition,... translates only those namespaces (keeps every other namespace, including earlier verified corrections, untouched).
 const NAMESPACES = process.env.I18N_NS ? process.env.I18N_NS.split(',').filter((n) => ALL_NAMESPACES.includes(n)) : ALL_NAMESPACES;
 const LANGS = { zh: 'Simplified Chinese', ko: 'Korean', vi: 'Vietnamese', ne: 'Nepali', id: 'Indonesian', my: 'Burmese (Myanmar)', th: 'Thai',

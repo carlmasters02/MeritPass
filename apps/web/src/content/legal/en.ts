@@ -44,6 +44,7 @@ export const en: LegalSet = {
             'You apply only to the opportunity whose link you opened, and your application goes only to that employer.',
             'Your legal name is kept exactly as you write it. Other forms of your name are used only if you approve them.',
             'Your answers must be your own work unless the assessment says otherwise. Do not share an assessment\'s questions or ask someone else to answer for you.',
+            'Before an assessment starts, you confirm a short honesty pledge that follows the employer\'s rule on AI tools. Nothing on your screen is tracked; the employer may ask you to explain your answers in an interview.',
             'You see your results only after a person at the employer has reviewed them, and you can ask for a second human look.',
             'The employer decides the outcome of your application. Questions about the outcome, work permission or working conditions go to the employer.',
           ] }],
@@ -58,6 +59,7 @@ export const en: LegalSet = {
               'Recruit fairly and lawfully, following the Ministry of Health, Labour and Welfare\'s fair-recruitment guidance: judge candidates on their aptitude and ability for the job, and do not ask about unrelated matters such as birthplace, family, beliefs or religion.',
               'Use candidates\' information only for the recruitment they applied to, keep it confidential, and handle it as the Act on the Protection of Personal Information and the Employment Security Act require.',
               'Consider reasonable accommodation when a candidate with a disability asks for it, as the Act on Employment Promotion of Persons with Disabilities requires. meritPass lets you give extra time on timed assessments.',
+              'Tell candidates whether AI tools are allowed in each assessment, and judge any doubt about how an answer was written by talking with the candidate, never by AI output alone.',
               'Review each requirement flag and AI suggestion before you rely on it. A flag explains a possible barrier; whether a requirement is needed is your decision.',
               'Meet your own legal obligations for recruiting, employment and work permission. meritPass does not check or advise on visas or status of residence.',
             ] },
@@ -178,6 +180,7 @@ export const en: LegalSet = {
               ['Interface language', 'Showing meritPass in your language', 'No'],
               ['Employers: email address, organization name and company profile', 'The employer account and workspace', 'Candidates see the organization name and profile'],
               ['Consent records: what you agreed to, the version and the time', 'Proof of consent', 'No'],
+              ['Your honesty pledge before an assessment: the version and the time', 'Record that you agreed to the assessment rules', 'No'],
               ['Sign-in cookies, and a one-way hash of your IP address', 'Security and preventing abuse', 'No'],
             ],
           } }],
@@ -187,7 +190,7 @@ export const en: LegalSet = {
           title: 'What we do not collect',
           blocks: [
             'We do not ask for your date of birth or age, gender, photo, nationality, status of residence or visa, residence card or passport, address, phone number, family, religion, health, birthplace or registered domicile, political views or union membership. We do not collect special care-required personal information (要配慮個人情報). This follows the Ministry of Health, Labour and Welfare\'s fair-recruitment guidance.',
-            'Assessments never use your camera or microphone.',
+            'Assessments never use your camera or microphone, and nothing on your screen is tracked: no tab-switch, copy-and-paste or keystroke tracking.',
           ],
         },
         {
@@ -335,6 +338,7 @@ export const en: LegalSet = {
             '**Language:** every page declares its language, and candidate answers keep their own writing direction. Students can use meritPass in 15 languages.',
             '**Names:** any script, single names and diacritics are accepted, and the legal name is never changed.',
             '**Signing in:** password managers and pasting work, and there are no puzzles to solve.',
+            '**No proctoring:** assessments do not lock the screen, block copy and paste, or track tab switches, so screen readers, dictation and translation tools keep working.',
           ] }],
         },
         {
@@ -394,6 +398,7 @@ export const en: LegalSet = {
                 ['Drafting the assessment', 'Drafts practical tasks and rubrics for the job', 'The employer reviews and edits everything before publishing'],
                 ['Scoring suggestions', 'Suggests a level for each competency, quoting the candidate\'s own words as evidence', 'The employer reviews each competency, resolves every flag one by one and confirms the review'],
                 ['Name suggestions', 'Suggests katakana forms of a name', 'The student approves or ignores them; the legal name never changes'],
+                ['Interview questions', 'Suggests follow-up questions that quote the candidate\'s own answers, so the employer can check understanding in person', 'The employer decides what to ask; the candidate never sees the list'],
               ],
             } },
             'Some checks are fixed rules, not AI. JLPT score gates, "native speaker" wording and fair-recruitment topics are always flagged by code.',

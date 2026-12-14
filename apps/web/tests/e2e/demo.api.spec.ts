@@ -111,7 +111,9 @@ test('H1 thin slice: employer → student → evaluation → human review → re
   expect(again.applicationId).toBe(app.applicationId);
 
   type View = { attemptId: string; status: string; remainingSeconds: number; sections: { items: { id: string; type: string; options: { id: string }[] | null; responseLanguagePolicy: string }[] }[] };
-  const view = await ok<View>(student.post(`/api/v1/applications/${app.applicationId}/attempts`, { data: {} }));
+  // D-20261214-2: an assessment cannot start without the honesty pledge.
+  expect((await student.post(`/api/v1/applications/${app.applicationId}/attempts`, { data: {} })).status()).toBe(422);
+  const view = await ok<View>(student.post(`/api/v1/applications/${app.applicationId}/attempts`, { data: { pledge: true } }));
   expect(view.remainingSeconds).toBeGreaterThan(60);
   expect(JSON.stringify(view)).not.toMatch(/correct_option_ids|rubric|keyExplanation/);
   for (const it of view.sections.flatMap((s) => s.items)) {
@@ -129,7 +131,7 @@ test('H1 thin slice: employer → student → evaluation → human review → re
   expect(early.status(), 'submit without consents → 422').toBe(422);
   await ok(student.post(`/api/v1/attempts/${view.attemptId}/submit`, { data: {} }));
   await ok(student.post(`/api/v1/applications/${app.applicationId}/consents`, {
-    data: { kinds: ['terms', 'privacy', 'share_with_employer', 'ai_assisted_evaluation'], policyVersion: '2026-12' },
+    data: { kinds: ['terms', 'privacy', 'share_with_employer', 'ai_assisted_evaluation'], policyVersion: '2026-12.1' },
   }));
   await ok(student.post(`/api/v1/applications/${app.applicationId}/submit`, { data: {} }));
   expect((await student.get(`/api/v1/applications/${app.applicationId}/results`)).status(), 'no results before review').toBe(404);

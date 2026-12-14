@@ -479,7 +479,7 @@ MeritPass MVP must not become, or include features of: a job marketplace or publ
 | One employer organization per employer user in MVP | Multi-org membership is supported by the schema but the UI assumes one. |
 | No email sending except Supabase Auth emails | Share links are copied by the employer. Notification emails are P1. |
 | No billing | Schema leaves room for `organizations.plan` (§28.6). |
-| Assessment is unproctored, open-resource by default | Matches the no-surveillance rule. Integrity relies on job-specific design, time limits and employer interview follow-up (§23.9). |
+| Assessment is unproctored, open-resource by default | Matches the no-surveillance rule. Integrity relies on job-specific design, time limits, the employer's stated rule on AI tools with the candidate's honesty pledge, and employer interview follow-up with AI-drafted questions anchored on the candidate's own answers (§23.9, D-20261214-2). |
 | Status changes are manual employer actions | No automatic rejection. Also reduces one identified regulatory risk factor; regulatory classification remains unresolved (§27.2). |
 
 ---
@@ -3210,6 +3210,7 @@ Thresholds are constants in `src/server/services/evaluation/aggregate.ts`, docum
 | Manipulating AI scoring via quotes | Quotes must be verbatim substrings; criteria fixed by rubric; output schema strict |
 | Inconsistent evaluations | Two passes, agreement rule, low temperature, benchmark consistency metric |
 | Answer leakage | Keys and rubrics in separate tables with no student RLS; attempt API never returns them; public page excludes items; results page shows evidence and rubric descriptors **only after** the employer completes human review (FR-REV-08; enforced by RLS, TST-SEC-09) |
+| Undisclosed AI use during an unproctored assessment (D-20261214-2) | No surveillance (FR-ATT-07 unchanged). The employer sets `ai_tools_policy` (allowed / not allowed, default not allowed) per version; the candidate sees it and must give an honesty pledge before `start_attempt(p_application, p_pledge_version)` (the pledge-less variant is not callable by clients); the employer can draft interview follow-up questions (`interview_guide` prompt) whose quotes must be verbatim from the answers, stored in `interview_guides` (org-only RLS; never visible to candidates). Suspicion is resolved by talking with the candidate, never by AI output alone |
 | Content sharing among candidates | Per-version item order shuffled per attempt (seeded by attempt ID) for choice options; employer can create a new version; integrity is primarily achieved by job-specific open-resource design plus interview follow-up — stated in limitations |
 | Unauthorized assessment modification | Published versions immutable (trigger); edits only by org members on drafts; publish audited; content hash stored and re-checked at evaluation |
 | Over-reliance on AI | No overall score; evidence first; limitations panel; override path; status changes manual |

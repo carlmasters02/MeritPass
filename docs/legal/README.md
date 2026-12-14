@@ -2,7 +2,7 @@
 
 # meritPass policies
 
-The same documents the app shows at `/[locale]/legal`. Version 2026-12, updated 14 December 2026.
+The same documents the app shows at `/[locale]/legal`. Version 2026-12.1, updated 14 December 2026.
 
 > **Draft for the prototype.** meritPass is a prototype built for NextGen Hackacase 2026 and is not yet offered to the public. The demo uses fictional people and companies only. These documents are drafts written by the team; a qualified professional in Japan will review them before launch.
 

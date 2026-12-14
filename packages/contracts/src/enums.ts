@@ -30,7 +30,7 @@ export const RepKind = z.enum(['nfc', 'fullwidth', 'halfwidth', 'ascii_folded', 
 export const RepSource = z.enum(['deterministic', 'ai_suggested', 'user_entered']);
 export const RepStatus = z.enum(['suggested', 'approved', 'rejected']);
 export const AiOpKind = z.enum([
-  'job_analysis', 'assessment_generation', 'item_regeneration', 'response_evaluation', 'katakana_suggestion',
+  'job_analysis', 'assessment_generation', 'item_regeneration', 'response_evaluation', 'katakana_suggestion', 'interview_guide',
 ]);
 export const AiOpStatus = z.enum(['queued', 'running', 'succeeded', 'failed', 'cancelled']);
 export const ConsentKind = z.enum(['terms', 'privacy', 'share_with_employer', 'ai_assisted_evaluation']);

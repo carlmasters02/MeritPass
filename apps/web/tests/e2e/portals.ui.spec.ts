@@ -86,6 +86,8 @@ test('employer and student portals, end to end in the browser', async ({ browser
   await e.getByRole('button', { name: ja.asm.generate }).click();
   await expect(e.getByRole('button', { name: ja.asm.publish })).toBeVisible({ timeout: 120_000 });
   await settle(e);
+  // D-20261214-2: the employer's AI-tools rule (default: not allowed) can be changed while the version is a draft.
+  await expect(e.getByRole('radio', { name: ja.asm.aiPolicy.not_allowed })).toBeChecked();
   await a11y(e, 'assessment editor');
   await e.getByRole('button', { name: ja.asm.publish }).click();
   await e.waitForURL(/\/share/);
@@ -126,6 +128,9 @@ test('employer and student portals, end to end in the browser', async ({ browser
   await a11y(s, 'identity');
   await s.getByRole('button', { name: en.student.id.saveContinue }).click();
   await s.waitForURL(appUrl);
+  await expect(s.getByText(en.integrity.aiNotAllowed)).toBeVisible();
+  await expect(s.getByRole('button', { name: en.student.hub.start })).toBeDisabled(); // pledge first (D-20261214-2)
+  await s.locator('#pledge').check();
   await s.getByRole('button', { name: en.student.hub.start }).click();
   await s.waitForURL(/\/student\/attempts\//);
   await settle(s);
@@ -164,6 +169,11 @@ test('employer and student portals, end to end in the browser', async ({ browser
   for (let i = 0; i < 30 && !(await e.locator('button[aria-controls^="c-"]').count()); i++) { await e.waitForTimeout(1500); await e.reload(); }
   await settle(e);
   await a11y(e, 'evidence review');
+  // Interview follow-up questions, anchored on the candidate's own words (employer only).
+  await e.getByRole('button', { name: ja.interviewGuide.draft }).click();
+  await expect(e.getByRole('button', { name: ja.interviewGuide.redraft })).toBeVisible({ timeout: 60_000 });
+  await expect(e.locator('#interview-guide').locator('xpath=ancestor::section[1]').locator('ol > li').first()).toBeVisible();
+  await a11y(e, 'interview questions');
   const comps = e.locator('button[aria-controls^="c-"]');
   const n = await comps.count();
   expect(n).toBeGreaterThan(0);
