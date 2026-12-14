@@ -41,7 +41,7 @@ What is never AI:
 
 ## Safety
 
-- **Input minimization:** emails, phone numbers and URLs become `[contact]` / `[link]` before sending, after NFKC normalization.
+- **Input minimization:** in job descriptions, emails, phone numbers and URLs become `[contact]` / `[link]` before sending, after NFKC normalization. In candidate answers, emails, links and phone numbers are replaced the same way without changing any other character, so IP addresses, dates and times stay intact (`minimizeAnswer`). Until 2026-12-14 answers were sent without this step, although the consent text said contact details were removed.
 - **Prompt injection.** Layers, each able to raise the `possible_injection` flag on its own. A flag never lowers a score; a person resolves it.
   1. **Smuggled text is removed before any model sees it.** This covers Unicode tag characters, variation selectors used to encode data, bidi overrides, invisible operators and Hangul fillers, all of which are invisible on screen but read by a model. Its presence is flagged. ZWJ/ZWNJ are kept because Sinhala, Bengali and emoji need them (`evaluation/injection.ts`).
   2. **Data is fenced.** Answers go inside `<untrusted_…_{nonce}>` blocks with tag escaping, so a fake closing tag cannot end the block. The system prompts treat the block as data.

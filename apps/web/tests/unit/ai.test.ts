@@ -113,3 +113,18 @@ describe('executeOperation', () => {
     expect(canonicalHash({ a: 1, b: [1, { c: 2, d: 3 }] })).toBe(canonicalHash({ b: [1, { d: 3, c: 2 }], a: 1 }));
   });
 });
+
+describe('§19.5 candidate answers: contact details removed, everything else kept', () => {
+  it('removes emails, links and phone numbers', async () => {
+    const { minimizeAnswer } = await import('@/server/ai/minimize');
+    expect(minimizeAnswer('Mail me at kalinda@example.com or call 090-1234-5678.')).toBe('Mail me at [contact] or call [contact].');
+    expect(minimizeAnswer('Tel: +81 90 1234 5678 / 03-1234-5678')).toBe('Tel: [contact] / [contact]');
+    expect(minimizeAnswer('電話：０９０－１２３４－５６７８まで')).toBe('電話：[contact]まで');
+    expect(minimizeAnswer('See https://linkedin.com/in/someone')).toBe('See [link]');
+  });
+  it('keeps IP addresses, dates, times, versions and ordinary numbers', async () => {
+    const { minimizeAnswer } = await import('@/server/ai/minimize');
+    const t = '203.0.113.45 failed 40 times at 2026-12-01 02:14:03 (OpenSSH 9.6p1); block port 22 for 3600 seconds. ＩＰアドレスは２０３．０．１１３．４５です。';
+    expect(minimizeAnswer(t)).toBe(t);
+  });
+});

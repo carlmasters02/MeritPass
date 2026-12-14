@@ -7,6 +7,7 @@ import { updateOperation } from '@/server/privileged/ai-operations';
 import { loadEvaluationContext, markEvaluation, storeEvaluation } from '@/server/privileged/store';
 import { aggregate, combinePasses, languagePolicyMismatch, scoreChoice, verifyQuotes, type ScoreRow } from './scoring';
 import { looksLikeInjection, stripSmuggled } from './injection';
+import { minimizeAnswer } from '@/server/ai/minimize';
 import '@/server/ai/mock-fixtures';
 
 type Txt = { en?: string; ja?: string };
@@ -59,8 +60,10 @@ export async function runEvaluation(evaluationId: string) {
   await pool(textItems, 4, async (item) => {
     const criteria = (item.rubric_criteria as unknown as { id: string; key: string; description: Txt; levels: { score: number; descriptor: Txt }[]; max_score: number }[]) ?? [];
     const raw = (responses.get(item.id)?.text_value ?? '').trim();
-    // Invisible "smuggled" characters never reach a model; quotes are verified against the same cleaned text.
-    const { clean: text, count: smuggled } = stripSmuggled(raw);
+    // Invisible "smuggled" characters never reach a model, nor do contact details (§19.5); quotes are verified against
+    // the same text that was sent.
+    const { clean, count: smuggled } = stripSmuggled(raw);
+    const text = minimizeAnswer(clean);
     if (!text) {
       reasons.add('blank_responses');
       for (const c of criteria) scores.push({ itemId: item.id, criterionId: c.id, source: 'ai', score: 0, maxScore: c.max_score, runScores: null, flags: [] });
