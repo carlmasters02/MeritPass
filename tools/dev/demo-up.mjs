@@ -39,6 +39,9 @@ if (run('pnpm', ['install', '--frozen-lockfile', '--prefer-offline'], { stdio: '
 // 3. Local database
 say('Starting the local database (the first time downloads a few GB and can take several minutes)…');
 if (run('pnpm', ['exec', 'supabase', 'start'], { stdio: 'inherit' }).status !== 0) fail('The local database did not start (see the messages above). Is Docker running?');
+// An existing local database keeps its data across `supabase start`, so apply any migrations pulled since (no-op if none).
+const mig = run('pnpm', ['exec', 'supabase', 'migration', 'up']);
+if (mig.status !== 0) fail(`The database update failed:\n${(mig.stderr || mig.stdout || '').toString().slice(-800)}`);
 const status = run('pnpm', ['exec', 'supabase', 'status', '-o', 'env']);
 const sb = {};
 for (const line of (status.stdout || '').split(/\r?\n/)) { const m = line.match(/^([A-Z_]+)="?([^"]*)"?$/); if (m) sb[m[1]] = m[2]; }
