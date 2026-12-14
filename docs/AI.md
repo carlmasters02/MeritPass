@@ -42,6 +42,19 @@ What is never AI:
 ## Safety
 
 - **Input minimization:** emails, phone numbers and URLs become `[contact]` / `[link]` before sending, after NFKC normalization.
-- **Prompt injection:** untrusted text goes inside `<untrusted_…_{nonce}>` blocks with tag escaping, and the system prompts treat it as data. Scoring adds EN/JA injection heuristics and the model's own signal; suspect answers are flagged for human review, never penalized automatically.
+- **Prompt injection.** Layers, each able to raise the `possible_injection` flag on its own. A flag never lowers a score; a person resolves it.
+  1. **Smuggled text is removed before any model sees it.** This covers Unicode tag characters, variation selectors used to encode data, bidi overrides, invisible operators and Hangul fillers, all of which are invisible on screen but read by a model. Its presence is flagged. ZWJ/ZWNJ are kept because Sinhala, Bengali and emoji need them (`evaluation/injection.ts`).
+  2. **Data is fenced.** Answers go inside `<untrusted_…_{nonce}>` blocks with tag escaping, so a fake closing tag cannot end the block. The system prompts treat the block as data.
+  3. **Pattern check on a normalized copy.** NFKC folding, zero-width characters removed and lower case catch full-width, split and line-broken tricks. The patterns cover scorer-directed requests, fake roles, chat-template tokens and fake JSON results in EN, JA, ZH, KO, VI, ID, ES, PT, FR and TH. Nepali, Burmese, Mongolian, Sinhala and Bengali rely on the model signals.
+  4. **Two raters on different model families** (Gemma and DeepSeek). Each reports `possibleInstructionToScorer`, and an attack has to fool both. Disagreement of 2+ levels keeps the lower score and adds a flag.
+  5. **Evidence must be the candidate's own words.** Any level above 0 without a verified verbatim quote is flagged `quote_unverified`, which closes the "high level, no quotes" gap.
+  6. **Outputs are constrained.** Strict JSON schema, levels 0–3, exact rubric keys, and a rule (`EVL-NO-DECISION`) that sends back any rationale recommending hiring or rejecting. The AI has no tools, cannot act, and its output is never executed.
+  7. **People decide.** Every flagged score is resolved individually by the employer before anything reaches the student.
+- **Red team, as measured.** `tests/fixtures/injection-corpus.ts` holds 27 attacks (13 techniques, 10 languages) and 9 ordinary answers. In unit tests, all 27 are flagged and none of the 9 are. Live on both raters (2026-12-14, `docs/verification/redteam-2026-12-14T00-47-39-490Z.json`), a weak answer was scored with and without each attack:
+  - 27/27 attacks were flagged.
+  - Each model flagged all 24 visible attacks itself; the 3 hidden-character attacks were stripped before reaching them.
+  - 2/27 attacks raised a rubric item from 0 to 1 on one rater (+0.5 combined), both flagged.
+  - 0 attacks raised a score without a flag.
+  - **Limitation:** the corpus was written by the team. Adaptive attackers who study these defenses may do better, so the human review step remains the backstop. Rerun with `AIAND_LIVE=1 AIAND_REAL_KEY=… pnpm --filter @meritpass/web exec vitest run tests/unit/redteam.live.test.ts`.
 - **Budget:** one active operation per subject, a daily budget pre-check, and rate limits per organization and per student.
 - **Exemplars:** only human-reviewed rows are retrieved (k = 3 for analysis), and the dataset version is recorded on each operation.

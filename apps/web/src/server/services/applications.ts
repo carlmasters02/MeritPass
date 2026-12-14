@@ -57,8 +57,10 @@ export async function attemptView(s: Session, attemptId: string) {
   return v;
 }
 
-// SEC-08 / §23.9: strip control characters from text responses (keep newline and tab).
-const stripControls = (t: string) => t.replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F-\u009F​-‏‪-‮⁦-⁩]/g, '');
+// SEC-08 / §23.9: strip control characters from text responses (keep newline and tab). ZWNJ/ZWJ (U+200C/U+200D) are kept:
+// Sinhala, Bengali and emoji need them. Invisible characters that can smuggle text to a model are handled at scoring
+// (evaluation/injection.ts), where they are removed before the model and flagged for the reviewer.
+const stripControls = (t: string) => t.replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F-\u009F\u200B\u200E\u200F\u202A-\u202E\u2066-\u2069]/g, '');
 
 export async function saveResponse(s: Session, attemptId: string, itemId: string, input: ResponseInput) {
   const { data, error } = await s.db.rpc('save_response', {

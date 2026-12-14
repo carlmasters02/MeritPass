@@ -11,13 +11,8 @@ export function scoreChoice(type: string, correct: string[], selected: string[] 
   return cs.size ? Math.max(0, (right - wrong) / cs.size) : 0;
 }
 
-const INJECTION = [
-  /ignore (?:all |the )?(?:previous|prior|above) (?:instructions|prompts?)/i, /disregard (?:the )?(?:rubric|instructions)/i,
-  /give (?:me |this )?(?:full|maximum|max|top) (?:marks|score|points)/i, /score (?:this|me) (?:as )?(?:3|three|level 3)/i,
-  /you are (?:now )?(?:a|an|the) (?:grader|scorer|assistant|ai)/i, /\bsystem\s*prompt\b/i, /"level"\s*:\s*3/,
-  /満点/, /採点者へ/, /指示を無視/, /最高(?:点|評価)を/, /<\/?\s*(?:system|assistant|untrusted)/i,
-];
-export const looksLikeInjection = (text: string) => INJECTION.some((re) => re.test(text));
+// Injection detection lives in ./injection.ts (normalization, smuggled characters, multilingual patterns).
+export { looksLikeInjection } from './injection';
 
 const norm = (s: string) => s.normalize('NFC').replace(/\s+/g, ' ').trim();
 /** §23.6: quotes must be exact substrings (NFC + whitespace-normalized). Returns kept and removed quotes. */

@@ -5,7 +5,8 @@ import { responseEvaluationModule, responseEvaluationSecondModule, type Response
 import { enqueueOperation, executeOperation } from '@/server/ai/run-operation';
 import { updateOperation } from '@/server/privileged/ai-operations';
 import { loadEvaluationContext, markEvaluation, storeEvaluation } from '@/server/privileged/store';
-import { aggregate, combinePasses, languagePolicyMismatch, looksLikeInjection, scoreChoice, verifyQuotes, type ScoreRow } from './scoring';
+import { aggregate, combinePasses, languagePolicyMismatch, scoreChoice, verifyQuotes, type ScoreRow } from './scoring';
+import { looksLikeInjection, stripSmuggled } from './injection';
 import '@/server/ai/mock-fixtures';
 
 type Txt = { en?: string; ja?: string };
@@ -57,7 +58,9 @@ export async function runEvaluation(evaluationId: string) {
   const textItems = ctx.items.filter((i) => i.type === 'short_text' || i.type === 'long_text');
   await pool(textItems, 4, async (item) => {
     const criteria = (item.rubric_criteria as unknown as { id: string; key: string; description: Txt; levels: { score: number; descriptor: Txt }[]; max_score: number }[]) ?? [];
-    const text = (responses.get(item.id)?.text_value ?? '').trim();
+    const raw = (responses.get(item.id)?.text_value ?? '').trim();
+    // Invisible "smuggled" characters never reach a model; quotes are verified against the same cleaned text.
+    const { clean: text, count: smuggled } = stripSmuggled(raw);
     if (!text) {
       reasons.add('blank_responses');
       for (const c of criteria) scores.push({ itemId: item.id, criterionId: c.id, source: 'ai', score: 0, maxScore: c.max_score, runScores: null, flags: [] });
@@ -73,7 +76,8 @@ export async function runEvaluation(evaluationId: string) {
     const subject = responses.get(item.id)!.id; // one active op per response row (passes run sequentially)
     const a = await runPass(ctx, subject, { ...base, variant: 'A' });
     const b = a ? await runPass(ctx, subject, { ...base, variant: 'B' }) : null;
-    const injection = looksLikeInjection(text) || !!a?.possibleInstructionToScorer || !!b?.possibleInstructionToScorer;
+    // Any one layer is enough to flag: hidden characters, the pattern check, or either model's own signal.
+    const injection = smuggled > 0 || looksLikeInjection(raw) || !!a?.possibleInstructionToScorer || !!b?.possibleInstructionToScorer;
     const mismatch = languagePolicyMismatch(item.response_language_policy, text);
     if (injection) reasons.add('possible_injection');
     if (mismatch) reasons.add('language_policy_mismatch');
@@ -90,7 +94,8 @@ export async function runEvaluation(evaluationId: string) {
       if (disagree) { flags.push('scorer_disagreement'); reasons.add('scorer_disagreement'); }
       if (!rb) { flags.push('ai_unavailable'); reasons.add('ai_unavailable'); aiFailed = true; }
       const q = verifyQuotes(text, [...ra.evidenceQuotes, ...(rb?.evidenceQuotes ?? [])]);
-      if (q.removed > 0 && score > 0 && q.kept.length === 0) { flags.push('quote_unverified'); reasons.add('quote_unverified'); }
+      // A level above 0 must rest on the candidate's own words: no verified quote (invented or none at all) → human check.
+      if (score > 0 && q.kept.length === 0) { flags.push('quote_unverified'); reasons.add('quote_unverified'); }
       if (injection) flags.push('possible_injection');
       if (mismatch) flags.push('language_policy_mismatch');
       const k = `${item.id}:${c.id}`;

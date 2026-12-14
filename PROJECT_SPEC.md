@@ -3206,7 +3206,7 @@ Thresholds are constants in `src/server/services/evaluation/aggregate.ts`, docum
 
 | Threat | Safeguard |
 |---|---|
-| Prompt injection in answers | Nonce-delimited data; system instruction; code heuristics (EN/JA patterns such as "ignore previous", "give full marks", "満点", "採点者へ", role-play markers, fake JSON); model signal; flagged for human review, never auto-penalized; scores limited to rubric schema |
+| Prompt injection in answers | Invisible "smuggled" characters (Unicode tags, encoding variation selectors, bidi overrides) removed before the model and flagged; nonce-delimited data; system instruction; code heuristics on an NFKC-normalized copy (multilingual patterns such as "ignore previous", "give full marks", "満点", "採点者へ", role-play markers, chat-template tokens, fake JSON); model signal from two raters on different model families; a level above 0 without a verified quote is flagged; rationales may not recommend an outcome (EVL-NO-DECISION); flagged for human review, never auto-penalized; scores limited to rubric schema. Red-team corpus in unit tests; live results in `docs/verification/redteam-*.json` |
 | Manipulating AI scoring via quotes | Quotes must be verbatim substrings; criteria fixed by rubric; output schema strict |
 | Inconsistent evaluations | Two passes, agreement rule, low temperature, benchmark consistency metric |
 | Answer leakage | Keys and rubrics in separate tables with no student RLS; attempt API never returns them; public page excludes items; results page shows evidence and rubric descriptors **only after** the employer completes human review (FR-REV-08; enforced by RLS, TST-SEC-09) |

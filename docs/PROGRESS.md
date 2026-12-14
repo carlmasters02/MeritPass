@@ -74,6 +74,15 @@ Statuses: `todo`, `in_progress`, `review`, `done`, `blocked`, `deferred (HCT)`, 
 
 ## Daily log
 
+- 2026-12-14 (injection, stage 2): Prompt-injection hardening:
+  - Smuggled invisible characters (Unicode tags, encoding variation selectors, bidi overrides) are stripped before the models and flagged.
+  - Detection runs on an NFKC-normalized copy, with patterns in 10 languages.
+  - Any level above 0 without a verified quote is flagged (closes the "level 3, no quotes" gap).
+  - Scoring rationales may not recommend hiring or rejecting (`EVL-NO-DECISION`, scoring prompt v1.1.0).
+  - Fixed: saving an answer no longer strips ZWJ/ZWNJ, which Sinhala and Bengali need.
+  - Red-team corpus: 27 attacks + 9 ordinary answers in unit tests; all attacks flagged, no false positives.
+  - Live on both raters: 27/27 flagged, 0 score increases without a flag, 2 small increases (+0.5), both flagged.
+  - Unit tests (90) and E2E pass.
 - 2026-12-14 (raters, stage 1): Scoring pass B now runs on a second model family (D-20261214-1): Gemma for pass A, DeepSeek V4 Pro for pass B. Neither pass sees the other; code reconciles them. Live on the 3 demo applications: 12/18 exact agreement, 6 one level apart, 0 flagged. Provenance badge and `demo:up` name both models. Unit tests for model routing and prompt independence. E2E passes.
 - 2026-12-14 (legal): Draft legal set added, EN/JA, in the app at `/[locale]/legal` and in `docs/legal/`. It covers the Terms of Use, a Privacy Policy structured for APPI, an accessibility statement (WCAG 2.2 AA target, no conformance claim) and an AI transparency notice. Changes in the app: policy links on every screen; a notice at sign-up; links beside each consent, which open in a new tab; the server now rejects consents to a non-current policy version; a machine-translation notice in the 13 student-only languages; the inaccurate consent hint "Your data stays in Japan-hosted services, except the AI step" removed. Also added: `THIRD_PARTY_NOTICES.md` (126 packages; LGPL libvips and CC-BY caniuse-lite noted) and `/.well-known/security.txt`. `docs/LEGAL.md` lists the placeholders to fill before launch and the questions that need a lawyer. `legal` strings machine-translated and verified (18 × 14; 3 minor corrections). Verified: unit tests (claims rule, EN/JA structure, links, Markdown sync, version), and E2E with axe on the consent step and 7 legal pages (OQ-46/47 drafts; P0-deferred).
 - 2026-12-14 (after the event): Placed 2nd at NextGen Hackacase 2026 (Case A). Post-event audit: lint, typecheck, unit (64), pgTAP (90), E2E (3, axe on every screen) and `pnpm audit --prod` (no known vulnerabilities) all pass. CI actions upgraded off the deprecated Node 20 runtime (checkout v7, setup-node v7, pnpm action-setup v6, gitleaks v3); the CI database job no longer starts the unused mail container (it failed intermittently on `dev`). README header uses the app's lockup in light and dark themes; roadmap rewritten as an honest list of open work.
