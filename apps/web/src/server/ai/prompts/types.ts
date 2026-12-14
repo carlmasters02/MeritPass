@@ -10,7 +10,7 @@ export interface Exemplar { id: string; payload: unknown }
 export interface PromptModule<I, O> {
   id: AiOpKindT;
   version: string;
-  modelEnv: 'AI_MODEL_ANALYSIS' | 'AI_MODEL_GENERATION' | 'AI_MODEL_EVALUATION' | 'AI_MODEL_SUGGEST';
+  modelEnv: 'AI_MODEL_ANALYSIS' | 'AI_MODEL_GENERATION' | 'AI_MODEL_EVALUATION' | 'AI_MODEL_EVALUATION_SECOND' | 'AI_MODEL_SUGGEST';
   temperature: number;
   seed: number;
   maxOutputTokens: number;

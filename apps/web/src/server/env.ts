@@ -15,6 +15,9 @@ const EnvSchema = z
     AI_MODEL_ANALYSIS: z.string().min(1),
     AI_MODEL_GENERATION: z.string().min(1),
     AI_MODEL_EVALUATION: z.string().min(1),
+    /** Second, independent rater for written answers (pass B). A different model family gives less correlated errors
+     *  and a second hurdle for prompt injection. Empty = same model as pass A. */
+    AI_MODEL_EVALUATION_SECOND: z.string().optional(),
     AI_MODEL_SUGGEST: z.string().min(1),
     AI_EXEMPLARS_ENABLED: z.enum(['true', 'false']).default('false').transform((v) => v === 'true'),
     AI_DAILY_BUDGET_USD: z.coerce.number().positive().default(5),
@@ -40,7 +43,8 @@ const EnvSchema = z
     if (env.AI_PROVIDER === 'aiand' && !env.AIAND_API_KEY) {
       ctx.addIssue({ code: 'custom', path: ['AIAND_API_KEY'], message: 'required when AI_PROVIDER=aiand' });
     }
-  });
+  })
+  .transform((e) => ({ ...e, AI_MODEL_EVALUATION_SECOND: e.AI_MODEL_EVALUATION_SECOND?.trim() || e.AI_MODEL_EVALUATION }));
 
 export type ServerEnv = z.infer<typeof EnvSchema>;
 

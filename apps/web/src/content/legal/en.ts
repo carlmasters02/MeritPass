@@ -414,7 +414,7 @@ export const en: LegalSet = {
           id: 'provider',
           title: 'Who runs the AI and what it receives',
           blocks: [
-            'AI requests go to ai&, an inference service in Japan that runs open-weight models (in the demo, Google\'s Gemma 4). According to ai&\'s documentation, it does not store prompts or responses by default, does not train on customer data, and keeps stored data in Japan. We keep its optional request logs switched off. This will be confirmed in a contract before launch.',
+            'AI requests go to ai&, an inference service in Japan that runs open-weight models. In the demo, written answers are scored by two different models, Google\'s Gemma 4 and DeepSeek V4, which never see each other\'s scores. According to ai&\'s documentation, it does not store prompts or responses by default, does not train on customer data, and keeps stored data in Japan. We keep its optional request logs switched off. This will be confirmed in a contract before launch.',
             'We send only the text a step needs: the job description, or the candidate\'s answers with contact details removed.',
             'Adaption, a dataset service, is used offline with made-up data only, to test our evaluation data. It never receives real personal information.',
             'We do not use candidates\' answers to train AI models.',

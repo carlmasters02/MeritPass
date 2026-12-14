@@ -58,7 +58,7 @@ Employer pastes job description → AI checks requirements against duties → co
 
 ## 10. Two AI passes score each written answer, and code verifies them
 - **Choice answers are scored by code**, with no AI involved.
-- **Each written answer is scored twice by ai&**, independently. Pass A sees the rubric in order; pass B sees it reversed and paraphrased, so the second pass doesn't simply copy the first.
+- **Each written answer is scored twice by ai&, by two different AI models**, independently. Pass A (Google Gemma) sees the rubric in order; pass B (DeepSeek, a different model family) sees it reversed with paraphrased instructions. Each pass is a separate request: neither sees the other's score. Our code compares them only after both have answered. Because the models were trained differently, one model's blind spot or a trick that fools one is less likely to fool both.
 - **Agreement rule:** if the two scores are within 1 point, the result is their average. Otherwise the lower score is kept and a **disagreement flag** is raised for a human.
 - **Quote check:** every quote the AI cites must be a word-for-word substring of the candidate's answer, or it is flagged as unverified. Checks for prompt-injection attempts and for answers in a different language than required also raise flags.
 - Code then aggregates the results into **a level and a confidence for each competency**. There is never an overall score or a ranking.

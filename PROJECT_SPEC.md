@@ -3145,7 +3145,7 @@ flowchart TB
     S["submit_application"] --> Q["evaluation queued<br/>(unique active per attempt)"]
     Q --> C1["Score choice items (code)"]
     Q --> INJ["Injection heuristics on each text response"]
-    C1 --> T["For each text item (concurrency 4):<br/>pass A prompt · pass B prompt"]
+    C1 --> T["For each text item (concurrency 4):<br/>pass A prompt (AI_MODEL_EVALUATION) · pass B prompt (AI_MODEL_EVALUATION_SECOND,<br/>a different model family; neither pass sees the other)"]
     INJ --> T
     T --> VQ["Verify evidence quotes are exact substrings<br/>(NFC + whitespace-normalized compare)"]
     VQ --> AG["Agreement check per criterion<br/>abs(A − B) ≤ 1 → score = mean of A and B<br/>abs(A − B) > 1 → needs_review, provisional score = min(A, B)"]

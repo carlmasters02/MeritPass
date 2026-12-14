@@ -89,7 +89,7 @@ export async function demoScoringProvenance(base, password) {
       out.evaluations++;
       if (['completed', 'partial', 'failed'].includes(r.evaluation.status)) out.done++;
       if (r.evaluation.status === 'failed') out.failed++;
-      for (const p of r.aiProvenance ?? []) out.providers[p.provider] = p.model ?? '';
+      for (const p of r.aiProvenance ?? []) out.providers[p.provider] = [...new Set([...(out.providers[p.provider]?.split(' + ').filter(Boolean) ?? []), p.model ?? ''])].filter(Boolean).join(' + ');
     }
   }
   return out;

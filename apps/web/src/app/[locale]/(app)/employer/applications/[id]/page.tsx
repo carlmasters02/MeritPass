@@ -38,6 +38,8 @@ export default async function ApplicantReviewPage({ params }: { params: Promise<
   };
   const comps = (r.competencies as Comp[]).sort((a, b) => Number(b.competencies.is_essential) - Number(a.competencies.is_essential) || b.competencies.weight - a.competencies.weight);
   const prov = r.aiProvenance[0];
+  // Scoring uses two raters; name every live model so the second rater is visible too.
+  const liveModels = [...new Set(r.aiProvenance.filter((p) => p.provider === 'aiand').map((p) => p.model).filter(Boolean))].join(' + ') || null;
   const dto: ReviewDTO = {
     applicationId: app.id,
     status: app.status,
@@ -56,7 +58,7 @@ export default async function ApplicantReviewPage({ params }: { params: Promise<
       id: r.evaluation.id, status: r.evaluation.status, reviewReasons: r.evaluation.review_reasons, completedAt: r.evaluation.human_review_completed_at,
       summary: r.evaluation.human_review_summary,
     } : null,
-    provenance: !prov ? null : prov.provider === 'aiand' ? { kind: 'live', model: prov.model } : prov.provider === 'recorded' ? { kind: 'recorded' } : { kind: 'mock' },
+    provenance: !prov ? null : prov.provider === 'aiand' ? { kind: 'live', model: liveModels } : prov.provider === 'recorded' ? { kind: 'recorded' } : { kind: 'mock' },
     remaining: r.remaining,
     reviewRequests: r.reviewRequests.map((q) => ({ id: q.id, reason: q.reason, status: q.status })),
     competencies: comps.map((c) => ({

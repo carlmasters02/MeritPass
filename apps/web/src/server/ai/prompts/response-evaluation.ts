@@ -66,3 +66,7 @@ export const responseEvaluationModule: PromptModule<ResponseEvaluationInput, z.i
     return v;
   },
 };
+
+/** Pass B: same task and schema, separate prompt, run on AI_MODEL_EVALUATION_SECOND (by default another model family).
+ *  It never sees pass A's output; code compares the two afterwards (§23.6 agreement rule). */
+export const responseEvaluationSecondModule: typeof responseEvaluationModule = { ...responseEvaluationModule, modelEnv: 'AI_MODEL_EVALUATION_SECOND' };

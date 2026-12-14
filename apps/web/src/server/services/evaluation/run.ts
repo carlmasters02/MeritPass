@@ -1,7 +1,7 @@
 import 'server-only';
 import { env } from '@/server/env';
 import { log } from '@/server/log';
-import { responseEvaluationModule, type ResponseEvaluationInput } from '@/server/ai/prompts/response-evaluation';
+import { responseEvaluationModule, responseEvaluationSecondModule, type ResponseEvaluationInput } from '@/server/ai/prompts/response-evaluation';
 import { enqueueOperation, executeOperation } from '@/server/ai/run-operation';
 import { updateOperation } from '@/server/privileged/ai-operations';
 import { loadEvaluationContext, markEvaluation, storeEvaluation } from '@/server/privileged/store';
@@ -15,12 +15,13 @@ const shown = (t: Txt | null | undefined, policy: string) =>
   !t ? '' : policy === 'required:ja' ? (t.ja ?? t.en ?? '') : [t.en, t.ja].filter(Boolean).join('\n');
 
 async function runPass(ctx: Ctx, responseRowKey: string, input: ResponseEvaluationInput) {
-  const op = await enqueueOperation(responseEvaluationModule, input, {
+  const promptModule = input.variant === 'A' ? responseEvaluationModule : responseEvaluationSecondModule;
+  const op = await enqueueOperation(promptModule, input, {
     orgId: ctx.evaluation.org_id, actorId: null, subjectType: 'evaluation', subjectId: responseRowKey,
     exemplarSetId: null, correlationId: `eval_${ctx.evaluation.id}`,
   });
   if (!op) return null;
-  const res = await executeOperation(op.id, responseEvaluationModule, input, []);
+  const res = await executeOperation(op.id, promptModule, input, []);
   if (res.ok) await updateOperation(op.id, { status: 'succeeded', stage: 'done', finished_at: new Date().toISOString() });
   return res.ok ? res.output : null;
 }
@@ -32,7 +33,8 @@ async function pool<T>(items: T[], limit: number, fn: (t: T) => Promise<void>) {
   }));
 }
 
-/** §23.6 pipeline: choice scoring (code) → two AI passes per text item → quote verification → agreement →
+/** §23.6 pipeline: choice scoring (code) → two independent AI passes per text item (A, then B on the second-rater
+ * model; neither sees the other's output) → quote verification → agreement →
  * deterministic aggregation → flags. Partial results are stored with ai_unavailable flags (FR-EVL-07). */
 export async function runEvaluation(evaluationId: string) {
   const ctx = await loadEvaluationContext(evaluationId);
@@ -107,13 +109,20 @@ export async function runEvaluation(evaluationId: string) {
   const anyFlags = scores.some((s) => s.flags.length > 0);
   await storeEvaluation(evaluationId, {
     status: aiFailed ? 'partial' : 'completed', needsReview: anyFlags || reasons.size > 0, reasons: [...reasons],
-    promptVersion: responseEvaluationModule.version, model: env().AI_PROVIDER === 'aiand' ? env().AI_MODEL_EVALUATION : `mock:${env().AI_MODEL_EVALUATION}`,
+    promptVersion: responseEvaluationModule.version, model: evaluationModels(),
     scores: scores.map((s) => ({
       ...s, evidenceQuotes: quotes.get(`${s.itemId}:${s.criterionId}`) ?? [], rationale: rationale.get(`${s.itemId}:${s.criterionId}`) ?? null,
     })),
     results,
   });
   log.info({ evaluationId, status: aiFailed ? 'partial' : 'completed', reasons: [...reasons] }, 'evaluation stored');
+}
+
+/** Both raters, e.g. "google/gemma-4-31b-it + deepseek-ai/…" (one name when both passes use the same model). */
+function evaluationModels() {
+  const e = env();
+  const names = [...new Set([e.AI_MODEL_EVALUATION, e.AI_MODEL_EVALUATION_SECOND])].join(' + ');
+  return e.AI_PROVIDER === 'aiand' ? names : `mock:${names}`;
 }
 
 export async function runEvaluationSafe(evaluationId: string) {
